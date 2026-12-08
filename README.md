@@ -2,6 +2,8 @@
 
 # Orizuru
 
+[Português (Brasil)](https://hiero.github.io/orizuru/pt-br/)
+
 An Android launcher with an empty home screen. Your apps are one swipe up, and a bar with your favorites waits at the edge of the screen, over any app. On a foldable, both screens work the same way.
 
 <p align="center">
@@ -20,6 +22,7 @@ An Android launcher with an empty home screen. Your apps are one swipe up, and a
 - **One layout for both screens of a foldable:** same order, same sizes, same distance from your thumb
 - **A wallpaper picker that frames one picture for both screens** around its important part
 - **Colors from your wallpaper**
+- **In English and Brazilian Portuguese.** [Another language](../../wiki/Translating) is one file.
 - **No internet permission, no ads, no account**
 
 ## Which phones

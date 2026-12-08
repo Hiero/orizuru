@@ -43,14 +43,14 @@ class MainActivity : Page() {
         try {
             if (request == SAVE) {
                 contentResolver.openOutputStream(file, "wt")!!.use { it.write(Backup.of(Apps(this), BarPrefs(this)).format().toByteArray()) }
-                say("Layout saved")
+                say(getString(R.string.layout_saved))
             } else {
-                val b = contentResolver.openInputStream(file)!!.use { Backup.parse(String(it.readNBytes(1_000_000))) } ?: return say("This is not an Orizuru layout")
-                ask("Load this layout?", "It has ${b.picked.size} apps in the drawer and ${b.items.size} items on the bar, and replaces what you have now.", "Load") {
-                    b.apply(Apps(this), BarPrefs(this)); show(); say("Layout loaded")
+                val b = contentResolver.openInputStream(file)!!.use { Backup.parse(String(it.readNBytes(1_000_000))) } ?: return say(getString(R.string.layout_wrong))
+                ask(getString(R.string.layout_question), getString(R.string.layout_question_more, count(R.plurals.apps, b.picked.size), count(R.plurals.items, b.items.size)), getString(R.string.load)) {
+                    b.apply(Apps(this), BarPrefs(this)); show(); say(getString(R.string.layout_loaded))
                 }
             }
-        } catch (e: Exception) { Log.w(TAG, "layout file", e); say("That did not work: ${e.message}") }
+        } catch (e: Exception) { Log.w(TAG, "layout file", e); say(getString(R.string.did_not_work, e.message)) }
     }
 
     private companion object { const val SAVE = 1; const val LOAD = 2 }
@@ -61,49 +61,49 @@ class MainActivity : Page() {
         val allowed = Settings.canDrawOverlays(this)
         page.removeAllViews()
         header("Orizuru")
-        group("Bar").apply {
-            if (!allowed) row(this, R.drawable.ic_layers, "Allow display over other apps", "The bar needs this. In a list of apps, choose Orizuru.") {
+        group(getString(R.string.bar)).apply {
+            if (!allowed) row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.overlay_more)) {
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
-            } else switch(this, R.drawable.ic_bar, "Show the bar",
-                if (BarService.running) "Swipe in from the handle" else if (BarService.failing(context)) "Off, because it kept failing" else "Off", BarService.running) {
+            } else switch(this, R.drawable.ic_bar, getString(R.string.show_bar),
+                if (BarService.running) getString(R.string.bar_on) else if (BarService.failing(context)) getString(R.string.bar_off_failing) else getString(R.string.bar_off), BarService.running) {
                 BarService.turn(context, it)
                 page.postDelayed({ if (!isDestroyed) show() }, 400)
             }
             if (Part.NOTICES.id in BarPrefs(context).items && !Notices.allowed(context))
-                row(this, R.drawable.ic_bell, "Count the notifications", "Optional. Allow Orizuru on Android's page for notification access.") { Notices.ask(context) }
-            row(this, R.drawable.ic_arrange, "Arrange the bar", "Items, handle and colors") { go(EditActivity::class.java) }
+                row(this, R.drawable.ic_bell, getString(R.string.count_notifications), getString(R.string.count_notifications_more)) { Notices.ask(context) }
+            row(this, R.drawable.ic_arrange, getString(R.string.arrange_bar), getString(R.string.arrange_bar_more)) { go(EditActivity::class.java) }
         }
-        group("Drawer").apply {
+        group(getString(R.string.drawer)).apply {
             val n = Apps(context).picked.count { k -> // uninstalled ones stay in the list
                 try { packageManager.getActivityInfo(ComponentName.unflattenFromString(k)!!, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
             }
-            row(this, R.drawable.ic_grid, "Choose apps", if (n == 1) "1 app" else "$n apps") { go(PickerActivity::class.java) }
+            row(this, R.drawable.ic_grid, getString(R.string.choose_apps), count(R.plurals.apps, n)) { go(PickerActivity::class.java) }
         }
-        group("Wallpaper").apply { row(this, R.drawable.ic_picture, "Choose a wallpaper", if (Screens.of(context).size > 1) "One picture that fits both screens" else "Framed around what matters") { go(WallpaperActivity::class.java) } }
+        group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), if (Screens.of(context).size > 1) getString(R.string.wallpaper_both) else getString(R.string.wallpaper_one)) { go(WallpaperActivity::class.java) } }
         // Nothing to do for someone who already uses it.
-        if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) group("Home screen").apply {
-            row(this, R.drawable.ic_play, "Try the home screen") { go(HomeActivity::class.java) }
-            row(this, R.drawable.ic_home, "Use it as the home app") {
+        if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) group(getString(R.string.home_screen)).apply {
+            row(this, R.drawable.ic_play, getString(R.string.try_home)) { go(HomeActivity::class.java) }
+            row(this, R.drawable.ic_home, getString(R.string.use_home)) {
                 SetupActivity.becomeHome(context)
             }
         }
-        group("CPU and GPU readings").apply {
+        group(getString(R.string.readings)).apply {
             val ask = { scope.launch {
-                if (!Helper.ask()) Toast.makeText(context, "Porter won't ask again. Allow Orizuru in Porter's app list.", Toast.LENGTH_LONG).show()
+                if (!Helper.ask()) Toast.makeText(context, getString(R.string.porter_silent), Toast.LENGTH_LONG).show()
             }; Unit }
             when (helperState) {
-                Helper.State.READY -> row(this, R.drawable.ic_cpu, "Porter", "Connected")
-                Helper.State.NOT_ALLOWED -> row(this, R.drawable.ic_cpu, "Allow Orizuru in Porter", "Porter is running, but Orizuru can't use it yet", ask)
-                Helper.State.STOPPED -> row(this, R.drawable.ic_cpu, "Porter", "Not installed or not running. Everything else works without it.")
-                Helper.State.INCOMPATIBLE -> row(this, R.drawable.ic_cpu, "Porter", "This version doesn't fit Orizuru")
+                Helper.State.READY -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_ready))
+                Helper.State.NOT_ALLOWED -> row(this, R.drawable.ic_cpu, getString(R.string.porter_allow), getString(R.string.porter_allow_more), ask)
+                Helper.State.STOPPED -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_stopped))
+                Helper.State.INCOMPATIBLE -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_incompatible))
             }
         }
-        group("Help").apply { row(this, R.drawable.ic_play, "Guided setup", "The first steps again. Nothing is reset.") { go(SetupActivity::class.java) } }
-        group("Layout file").apply {
-            row(this, R.drawable.ic_save, "Save the layout", "Drawer, bar, handle and colors") {
+        group(getString(R.string.help)).apply { row(this, R.drawable.ic_play, getString(R.string.setup), getString(R.string.setup_more)) { go(SetupActivity::class.java) } }
+        group(getString(R.string.layout_file)).apply {
+            row(this, R.drawable.ic_save, getString(R.string.layout_save), getString(R.string.layout_save_more)) {
                 startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, "orizuru-layout.json"), SAVE)
             }
-            row(this, R.drawable.ic_load, "Load a layout", "Asks before it replaces yours") {
+            row(this, R.drawable.ic_load, getString(R.string.layout_load), getString(R.string.layout_load_more)) {
                 startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), LOAD)
             }
         }

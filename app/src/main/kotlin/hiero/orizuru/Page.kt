@@ -50,6 +50,8 @@ abstract class Page : Activity() {
 
     protected fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     protected fun round(color: Int, radius: Int) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
+    /** "1 app", "5 apps" */
+    protected fun count(id: Int, n: Int) = resources.getQuantityString(id, n, n)
     protected fun label(s: CharSequence, size: Float, color: Int) = TextView(this).apply { text = s; textSize = size; setTextColor(color) }
     protected fun icon(res: Int, color: Int) = ImageView(this).apply { setImageResource(res); imageTintList = ColorStateList.valueOf(color) }
     protected fun ripple(content: Drawable? = null) =
@@ -87,7 +89,7 @@ abstract class Page : Activity() {
             addView(label(title, 22f, ink))
             addView(label(more, 15f, dim), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(24) })
             addView(LinearLayout(context).apply {
-                addView(pill("Cancel") { dismiss() }, LinearLayout.LayoutParams(0, dp(48), 1f))
+                addView(pill(getString(R.string.cancel)) { dismiss() }, LinearLayout.LayoutParams(0, dp(48), 1f))
                 addView(pill(yes, true) { dismiss(); action() }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginStart = dp(8) })
             })
         }, ViewGroup.LayoutParams(minOf(dp(360), resources.displayMetrics.widthPixels - dp(48)), -2))
@@ -100,7 +102,7 @@ abstract class Page : Activity() {
         page.addView(icon(R.drawable.ic_back, ink).apply {
             setPadding(dp(10), dp(10), dp(10), dp(10))
             background = ripple(round(raised, 22))
-            contentDescription = "Back"
+            contentDescription = getString(R.string.back)
             setOnClickListener { back() }
         }, LinearLayout.LayoutParams(dp(44), dp(44)))
         page.addView(label(title, 30f, ink).apply { isAccessibilityHeading = true }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(8), dp(20), dp(8), dp(4)) })
@@ -148,8 +150,8 @@ abstract class Page : Activity() {
         val knob = Toggle(this, on, accent, Ink.on(accent), dim, lifted)
         row.addView(knob, LinearLayout.LayoutParams(dp(50), dp(30)))
         row.background = ripple()
-        row.stateDescription = if (on) "On" else "Off"
-        row.setOnClickListener { knob.turn(); row.stateDescription = if (knob.on) "On" else "Off"; changed(knob.on) }
+        row.stateDescription = if (on) getString(R.string.on) else getString(R.string.off)
+        row.setOnClickListener { knob.turn(); row.stateDescription = if (knob.on) getString(R.string.on) else getString(R.string.off); changed(knob.on) }
     }
 
     protected fun note(to: LinearLayout, s: String) = to.addView(label(s, 13f, dim).apply { setPadding(dp(18), dp(2), dp(18), dp(10)) })
@@ -170,7 +172,7 @@ abstract class Page : Activity() {
                 typeface = medium
                 gravity = Gravity.CENTER
                 background = if (on) round(accent, 22) else null
-                stateDescription = if (on) "Chosen" else "Not chosen"
+                stateDescription = if (on) getString(R.string.chosen) else getString(R.string.not_chosen)
                 setOnClickListener { chosen(o) }
             }, LinearLayout.LayoutParams(0, dp(44), 1f))
         }
@@ -208,8 +210,8 @@ abstract class Page : Activity() {
             val shown: Int = c ?: tones.surface
             addView(label(if (now == c) "✓" else if (c == null) "A" else "", 16f, Ink.on(shown)).apply {
                 gravity = Gravity.CENTER
-                contentDescription = if (c == null) "From the wallpaper" else "#%06X".format(shown and 0xFFFFFF)
-                stateDescription = if (now == c) "Chosen" else "Not chosen"
+                contentDescription = if (c == null) getString(R.string.color_wallpaper) else "#%06X".format(shown and 0xFFFFFF)
+                stateDescription = if (now == c) getString(R.string.chosen) else getString(R.string.not_chosen)
                 background = round(shown, 20).apply { if (now == c) setStroke(dp(3), accent) else setStroke(dp(1), dim) }
                 setOnClickListener { chosen(c) }
             }, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(10) })

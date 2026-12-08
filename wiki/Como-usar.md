@@ -1,0 +1,55 @@
+# Como usar
+
+## Tela inicial
+
+| Faça isto | Para |
+|---|---|
+| Deslizar para cima | abrir a gaveta |
+| Deslizar para baixo | abrir as notificações |
+| Segurar um lugar vazio | mudar o papel de parede, a barra, a gaveta ou as configurações |
+| Deslizar a partir da alça, na borda | abrir a barra |
+
+## Gaveta
+
+- Ela mostra só os apps que você escolheu. **Pesquisar todos os apps** encontra qualquer app do celular.
+- **Segure um app e mova-o** para mudar o lugar dele.
+- **Segure um app sem mover** para ver as opções, como remover da gaveta, adicionar à barra ou desinstalar.
+- Puxe a gaveta para baixo para fechá-la.
+
+Escolha os apps nas configurações, em **Escolher apps**.
+
+## Barra
+
+Deslize a partir da alça, uma linha fina na borda da tela. Funciona sobre outros apps. Toque fora da barra para fechá-la.
+
+Segure algo na barra, ou abra **Organizar a barra** nas configurações, para mudar:
+
+- **Itens:** apps, relógio, bateria, RAM, velocidade da rede, armazenamento livre, notificações, lanterna, volume, gaveta de apps e separadores. Arraste-os para a ordem que quiser.
+- **Alça:** borda esquerda ou direita, altura, comprimento e visibilidade
+- **Apps antes de rolar:** com mais apps do que isso, só os apps rolam. O resto fica no lugar.
+- **Cor:** a do seu papel de parede, ou uma que você escolher
+- **Cores dos números:** a bateria, a CPU, a GPU e as temperaturas mudam de cor nos limites que você definir
+
+### Notificações
+
+O sino abre as notificações. Para ver quantas são, abra **Contar as notificações** nas configurações e permita o Orizuru na página do Android. As permanentes, como um download em andamento, não são contadas.
+
+## Papel de parede
+
+1. Abra **Escolher um papel de parede** nas configurações e escolha uma imagem.
+2. O Orizuru procura a parte importante e a enquadra nas suas telas. Se ele errar, toque no que mais importa, ou arraste as prévias e use dois dedos para ampliar.
+3. Escolha onde usar, depois toque em **Definir papel de parede**.
+
+Em um dobrável você vê as duas telas. Se faltar uma, dobre ou desdobre o celular uma vez para o Orizuru conhecer o tamanho dela. Os dobráveis da Samsung guardam uma imagem para cada tela, então você pode ajustar cada uma. Nos outros, a tela externa mostra o meio da mesma imagem, e as duas se movem juntas.
+
+As cores do Orizuru acompanham o papel de parede. O resto do celular mantém as cores dele.
+
+## CPU e GPU (opcional)
+
+O Android não deixa apps comuns lerem esses valores. O Orizuru pode obtê-los pelo [Porter](https://github.com/d4rken-org/porter), um app separado:
+
+1. Instale o Porter e inicie-o, seguindo as instruções dele.
+2. Nas configurações do Orizuru, em **Leituras de CPU e GPU**, permita o Orizuru no Porter.
+3. Adicione **CPU**, **GPU** ou **Temperatura da CPU** à barra.
+
+Depois que o celular reinicia, pode ser preciso iniciar o Porter de novo. Até lá, esses itens mostram "–". A leitura da GPU precisa de um chip Qualcomm Snapdragon. Todo o resto funciona sem o Porter.

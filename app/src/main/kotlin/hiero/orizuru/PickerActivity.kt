@@ -37,7 +37,7 @@ class PickerActivity : Page() {
             (row.getChildAt(0) as ImageView).setImageDrawable(apps.icon(all[i]))
             (row.getChildAt(1) as TextView).text = all[i].label
             val on = all[i].key in ticked
-            row.stateDescription = if (on) "Ticked" else "Not ticked"
+            row.stateDescription = if (on) getString(R.string.ticked) else getString(R.string.not_ticked)
             (row.getChildAt(2) as ImageView).apply {
                 imageAlpha = if (on) 255 else 0
                 background = round(if (on) accent else 0, 13).apply { if (!on) setStroke(dp(2), dim) }
@@ -61,7 +61,7 @@ class PickerActivity : Page() {
                 count()
             }
         }
-        val done = pill("Done", true) {
+        val done = pill(getString(R.string.done), true) {
             val keys = all.map { it.key }
             if (forBar) bar.items = BarItems.mergeApps(bar.items, keys, ticked) else { apps.picked = Order.merge(apps.picked, keys, ticked); bar.fill(apps.picked) }
             finish()
@@ -69,7 +69,7 @@ class PickerActivity : Page() {
         fun ready(on: Boolean) { done.isEnabled = on; done.alpha = if (on) 1f else 0.4f }
         ready(false)
         count = label("", 14f, dim).apply { setPadding(dp(8), 0, 0, dp(14)) }
-        header(if (forBar) "Apps on the bar" else "Apps in the drawer")
+        header(if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
         page.addView(count)
         page.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         page.addView(done, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(12) })
@@ -97,5 +97,5 @@ class PickerActivity : Page() {
         if (all.isNotEmpty()) out.putStringArrayList("ticked", ArrayList(ticked))
     }
 
-    private fun count() { count.text = "${ticked.size} chosen" }
+    private fun count() { count.text = count(R.plurals.apps_chosen, ticked.size) }
 }

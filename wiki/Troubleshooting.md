@@ -30,7 +30,7 @@ Some phones don't tell apps the colors of a wallpaper that was set elsewhere. Se
 ## Known limits
 
 - No widgets, folders, notification dots or work profile
-- English only
+- Available in English and Brazilian Portuguese. [You can add another language](Translating).
 
 ## Report a problem
 

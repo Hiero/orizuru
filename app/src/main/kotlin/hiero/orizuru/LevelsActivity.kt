@@ -16,27 +16,27 @@ class LevelsActivity : Page() {
     private fun show() {
         val now = bar.levels
         page.removeAllViews()
-        header("Colors for the numbers")
+        header(getString(R.string.number_colors))
         group().apply {
-            switch(this, R.drawable.ic_color, "Change colors", "At the first limit, and again at the second", now.on) { change(bar.levels.copy(on = it)) }
+            switch(this, R.drawable.ic_color, getString(R.string.change_colors), getString(R.string.change_colors_more), now.on) { change(bar.levels.copy(on = it)) }
         }
         if (!now.on) return
-        group("First color").apply { swatches(this, FIRST, now.colors.first) { c -> change(bar.levels.let { it.copy(colors = c to it.colors.second) }) } }
-        group("Second color").apply { swatches(this, SECOND, now.colors.second) { c -> change(bar.levels.let { it.copy(colors = it.colors.first to c) }) } }
+        group(getString(R.string.first_color)).apply { swatches(this, FIRST, now.colors.first) { c -> change(bar.levels.let { it.copy(colors = c to it.colors.second) }) } }
+        group(getString(R.string.second_color)).apply { swatches(this, SECOND, now.colors.second) { c -> change(bar.levels.let { it.copy(colors = it.colors.first to c) }) } }
         Level.entries.forEach { l ->
-            val card = group(l.label)
+            val card = group(getString(l.label))
             val sliders = ArrayList<SeekBar>()
             for (second in listOf(false, true)) {
                 val limit = now.limits(l).let { if (second) it.second else it.first }
                 val color = if (second) now.colors.second else now.colors.first
-                sliders += slider(card, l.min..l.max, limit, if (second) "Second limit" else "First limit", { "$it${l.unit} or ${if (l.falling) "less" else "more"}" }, color) { v ->
+                sliders += slider(card, l.min..l.max, limit, if (second) getString(R.string.second_limit) else getString(R.string.first_limit), { getString(if (l.falling) R.string.or_less else R.string.or_more, "$it${l.unit}") }, color) { v ->
                     bar.levels = bar.levels.with(l, second, v)
                     // The other limit may have moved along.
                     bar.levels.limits(l).let { (a, b) -> if (second) sliders[0].progress = a else sliders[1].progress = b }
                 }
             }
         }
-        page.addView(pill("Back to the starting values") { change(Levels()) }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(24) })
+        page.addView(pill(getString(R.string.starting_values)) { change(Levels()) }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(24) })
     }
 
     private companion object {

@@ -62,7 +62,7 @@ class Notices : NotificationListenerService() {
         @Suppress("WrongConstant")
         fun open(c: Context) {
             try { c.getSystemService("statusbar").let { it.javaClass.getMethod("expandNotificationsPanel").invoke(it) } }
-            catch (e: Exception) { Log.w(TAG, "notifications", e); Toast.makeText(c, "Swipe down from the top edge instead", Toast.LENGTH_SHORT).show() }
+            catch (e: Exception) { Log.w(TAG, "notifications", e); Toast.makeText(c, c.getString(R.string.swipe_instead), Toast.LENGTH_SHORT).show() }
         }
     }
 }

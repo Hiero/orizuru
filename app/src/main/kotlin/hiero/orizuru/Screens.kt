@@ -12,7 +12,7 @@ import kotlin.math.abs
  * A screen for the wallpaper. [mode] is Samsung's number for it, 0 elsewhere. [follows] means that Android cuts this screen's wallpaper
  * out of the middle of the main one by itself, because only Samsung keeps one wallpaper per screen.
  */
-data class Screen(val label: String, val size: Size, val mode: Int = 0, val follows: Boolean = false)
+data class Screen(val label: Int, val size: Size, val mode: Int = 0, val follows: Boolean = false)
 
 /**
  * The phone's screens. Android only tells the size of the one in use, so each one is remembered when it has been seen. A phone whose
@@ -30,9 +30,9 @@ object Screens {
 
     /** The main screen is the last one. Of three or more, only the smallest and the largest count. */
     fun roles(known: List<Size>, samsung: Boolean): List<Screen> {
-        if (known.size < 2) return known.map { Screen("Screen", it) }
-        return listOf(Screen("Cover screen", known.minBy { it.area() }, if (samsung) COVER else 0, !samsung),
-            Screen("Inner screen", known.maxBy { it.area() }, if (samsung) INNER else 0))
+        if (known.size < 2) return known.map { Screen(R.string.screen, it) }
+        return listOf(Screen(R.string.cover_screen, known.minBy { it.area() }, if (samsung) COVER else 0, !samsung),
+            Screen(R.string.inner_screen, known.maxBy { it.area() }, if (samsung) INNER else 0))
     }
 
     private fun prefs(c: Context) = c.getSharedPreferences("screens", Context.MODE_PRIVATE)

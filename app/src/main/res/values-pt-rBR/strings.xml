@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brazilian Portuguese. The notes for translators are in values/strings.xml. -->
+<resources>
+    <!-- Used in several places -->
+    <string name="back">Voltar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Concluir</string>
+    <string name="next">Avançar</string>
+    <string name="on">Ativado</string>
+    <string name="off">Desativado</string>
+    <string name="chosen">Selecionado</string>
+    <string name="not_chosen">Não selecionado</string>
+    <string name="ticked">Marcado</string>
+    <string name="not_ticked">Não marcado</string>
+    <string name="one_moment">Um momento…</string>
+    <string name="cannot_open">Não foi possível abrir: %1$s</string>
+    <plurals name="apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
+    <plurals name="apps_chosen">
+        <item quantity="one">%1$d escolhido</item>
+        <item quantity="other">%1$d escolhidos</item>
+    </plurals>
+
+    <!-- Home screen and drawer -->
+    <string name="search">Pesquisar todos os apps</string>
+    <string name="nothing_found">Nada encontrado</string>
+    <string name="drawer_empty">Toque aqui para escolher seus apps</string>
+    <string name="drawer_remove">Remover da gaveta</string>
+    <string name="drawer_add">Adicionar à gaveta</string>
+    <string name="bar_remove">Remover da barra</string>
+    <string name="bar_add">Adicionar à barra</string>
+    <string name="app_info">Informações do app</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="choose_apps">Escolher apps</string>
+    <string name="arrange_bar">Organizar a barra</string>
+    <string name="change_wallpaper">Mudar o papel de parede</string>
+    <string name="orizuru_settings">Configurações do Orizuru</string>
+    <string name="bar_failed">A barra falhou várias vezes e foi desativada. Ative-a de novo nas configurações do Orizuru.</string>
+    <string name="swipe_instead">Deslize para baixo a partir da borda superior</string>
+
+    <!-- What the bar can show -->
+    <string name="clock">Relógio</string>
+    <string name="battery">Bateria</string>
+    <string name="ram">RAM</string>
+    <string name="cpu">CPU</string>
+    <string name="gpu">GPU</string>
+    <string name="cpu_heat">Temperatura da CPU</string>
+    <string name="network">Velocidade da rede</string>
+    <string name="storage">Armazenamento livre</string>
+    <string name="notifications">Notificações</string>
+    <string name="flashlight">Lanterna</string>
+    <string name="volume">Volume</string>
+    <string name="app_drawer">Gaveta de apps</string>
+    <string name="separator">Separador</string>
+    <string name="cpu_heat_short">Temp.</string>
+    <string name="network_short">Rede</string>
+    <string name="storage_short">Livre</string>
+    <string name="bar_empty">Adicionar\nitens</string>
+    <string name="bar">Barra</string>
+    <string name="bar_available">A barra está disponível</string>
+    <string name="bar_cannot_open">Não foi possível abrir a barra: %1$s</string>
+    <string name="no_flashlight">A lanterna não está disponível agora</string>
+
+    <!-- Settings -->
+    <string name="layout_saved">Layout salvo</string>
+    <string name="layout_loaded">Layout carregado</string>
+    <string name="layout_wrong">Este arquivo não é um layout do Orizuru</string>
+    <string name="layout_question">Carregar este layout?</string>
+    <string name="layout_question_more">Ele tem %1$s na gaveta e %2$s na barra, e substitui o que você tem agora.</string>
+    <string name="load">Carregar</string>
+    <string name="did_not_work">Não funcionou: %1$s</string>
+    <string name="overlay">Permitir sobreposição a outros apps</string>
+    <string name="overlay_more">A barra precisa disso. Se aparecer uma lista de apps, escolha o Orizuru.</string>
+    <string name="show_bar">Mostrar a barra</string>
+    <string name="bar_on">Deslize a partir da alça</string>
+    <string name="bar_off">Desativada</string>
+    <string name="bar_off_failing">Desativada, porque falhou várias vezes</string>
+    <string name="count_notifications">Contar as notificações</string>
+    <string name="count_notifications_more">Opcional. Permita o Orizuru na página de acesso às notificações do Android.</string>
+    <string name="arrange_bar_more">Itens, alça e cores</string>
+    <string name="drawer">Gaveta</string>
+    <string name="wallpaper">Papel de parede</string>
+    <string name="choose_wallpaper">Escolher um papel de parede</string>
+    <string name="wallpaper_both">Uma imagem que serve nas duas telas</string>
+    <string name="wallpaper_one">Enquadrado no que importa</string>
+    <string name="home_screen">Tela inicial</string>
+    <string name="try_home">Experimentar a tela inicial</string>
+    <string name="use_home">Usar como app de início</string>
+    <string name="readings">Leituras de CPU e GPU</string>
+    <string name="porter_silent">O Porter não vai perguntar de novo. Permita o Orizuru na lista de apps do Porter.</string>
+    <string name="porter_ready">Conectado</string>
+    <string name="porter_allow">Permitir o Orizuru no Porter</string>
+    <string name="porter_allow_more">O Porter está em execução, mas o Orizuru ainda não pode usá-lo</string>
+    <string name="porter_stopped">Não instalado ou não iniciado. Todo o resto funciona sem ele.</string>
+    <string name="porter_incompatible">Esta versão não é compatível com o Orizuru</string>
+    <string name="help">Ajuda</string>
+    <string name="setup">Configuração guiada</string>
+    <string name="setup_more">Os primeiros passos de novo. Nada é redefinido.</string>
+    <string name="layout_file">Arquivo de layout</string>
+    <string name="layout_save">Salvar o layout</string>
+    <string name="layout_save_more">Gaveta, barra, alça e cores</string>
+    <string name="layout_load">Carregar um layout</string>
+    <string name="layout_load_more">Pergunta antes de substituir o seu</string>
+
+    <!-- Choosing apps -->
+    <string name="apps_on_bar">Apps na barra</string>
+    <string name="apps_in_drawer">Apps na gaveta</string>
+
+    <!-- Arranging the bar -->
+    <string name="the_bar">A barra</string>
+    <string name="bar_items">Itens, de cima para baixo</string>
+    <string name="add_apps">Adicionar apps</string>
+    <string name="add_parts">Outros itens</string>
+    <string name="not_installed">Não instalado</string>
+    <string name="through_porter">Pelo Porter</string>
+    <string name="tap_to_count">Toque para mostrar quantas são</string>
+    <string name="remove_item">Remover %1$s</string>
+    <string name="move_item">Mover %1$s</string>
+    <string name="handle">Alça</string>
+    <string name="left_edge">Borda esquerda</string>
+    <string name="right_edge">Borda direita</string>
+    <string name="handle_height">Altura na tela</string>
+    <string name="handle_length">Comprimento</string>
+    <string name="handle_visibility">Visibilidade</string>
+    <string name="apps_group">Apps</string>
+    <string name="apps_before_scrolling">Apps antes de rolar</string>
+    <string name="apps_before_scrolling_more">Com mais apps do que isso, só os apps rolam.</string>
+    <string name="color">Cor</string>
+    <string name="color_more">O botão A usa a cor do seu papel de parede.</string>
+    <string name="color_wallpaper">Do papel de parede</string>
+
+    <!-- Colors for the numbers on the bar -->
+    <string name="number_colors">Cores dos números</string>
+    <string name="change_colors">Mudar as cores</string>
+    <string name="change_colors_more">No primeiro limite, e de novo no segundo</string>
+    <string name="first_color">Primeira cor</string>
+    <string name="second_color">Segunda cor</string>
+    <string name="first_limit">Primeiro limite</string>
+    <string name="second_limit">Segundo limite</string>
+    <string name="battery_heat">Temperatura da bateria</string>
+    <string name="or_less">%1$s ou menos</string>
+    <string name="or_more">%1$s ou mais</string>
+    <string name="starting_values">Voltar aos valores iniciais</string>
+
+    <!-- Wallpaper -->
+    <string name="picture_unreadable">Não foi possível ler esta imagem</string>
+    <string name="picture_size">%1$d x %2$d</string>
+    <string name="picture_size_soft">%1$d x %2$d. Ampliada %3$.1f vezes, então vai parecer menos nítida.</string>
+    <string name="choose_picture">Escolher uma imagem</string>
+    <string name="choose_picture_both">Para as duas telas</string>
+    <string name="choose_picture_one">A parte importante é encontrada para você</string>
+    <string name="screen">Tela</string>
+    <string name="cover_screen">Tela externa</string>
+    <string name="inner_screen">Tela interna</string>
+    <string name="adjust_incomplete">Dobre ou desdobre o celular para adicionar a outra tela.</string>
+    <string name="adjust_one">Arraste ou use dois dedos para ajustar.</string>
+    <string name="adjust_together">Arraste ou use dois dedos. As duas telas se movem juntas.</string>
+    <string name="adjust_each">Arraste ou use dois dedos em uma tela para mudar só essa.</string>
+    <string name="tap_what_matters">Toque no que mais importa</string>
+    <string name="whole_picture">A imagem inteira</string>
+    <string name="automatic">Automático</string>
+    <string name="other_picture">Outra imagem</string>
+    <string name="use_on">Usar em</string>
+    <string name="use_on_both">Ambas</string>
+    <string name="use_on_home">Início</string>
+    <string name="use_on_lock">Bloqueio</string>
+    <string name="set_wallpaper">Definir papel de parede</string>
+    <string name="wallpaper_set">Papel de parede definido</string>
+    <string name="wallpaper_not_set">Não definido: %1$s</string>
+
+    <!-- Guided setup -->
+    <string name="welcome">Boas-vindas</string>
+    <string name="your_apps">Seus apps</string>
+    <string name="extras">Extras</string>
+    <string name="step">%1$d de %2$d</string>
+    <string name="welcome_text">Uma tela inicial sem nada. Tudo de que você precisa está a um deslize de distância.</string>
+    <string name="swipe_up">Deslize para cima</string>
+    <string name="swipe_up_more">Seus apps, e uma pesquisa para todos os outros</string>
+    <string name="swipe_in">Deslize a partir da borda</string>
+    <string name="swipe_in_more">Uma barra com apps e leituras, sobre qualquer app</string>
+    <string name="hold_home">Segure a tela inicial</string>
+    <string name="hold_home_more">Papel de parede, barra, gaveta e configurações</string>
+    <string name="welcome_skip">As próximas páginas configuram tudo isso. Você pode pular qualquer uma.</string>
+    <string name="setup_drawer">A gaveta mostra só os apps que você escolher.</string>
+    <string name="suggested">Seus apps mais usados já estão marcados</string>
+    <string name="suggested_more">Depois você pode retirar o acesso</string>
+    <string name="suggest">Sugerir os apps que mais uso</string>
+    <string name="suggest_more">Opcional. Permita o Orizuru na página de acesso ao uso do Android. Nada sai deste celular.</string>
+    <string name="some_ticked">Alguns já vêm marcados</string>
+    <string name="setup_drawer_later">Depois, segure um app na gaveta para movê-lo ou ver as opções dele.</string>
+    <string name="setup_bar">A barra abre com um deslize a partir da borda da tela, onde fica a alça. Ela funciona sobre outros apps, por isso o Android pede a sua permissão.</string>
+    <string name="setup_overlay_more">Se aparecer uma lista de apps, escolha o Orizuru</string>
+    <string name="setup_bar_on">Experimente: deslize a partir da alça</string>
+    <string name="setup_bar_hold">Segure algo na barra para organizá-la.</string>
+    <string name="setup_home">Ao escolher o Orizuru, você vai para a tela inicial vazia dele. Deslize para cima para ver seus apps, e segure a tela para todo o resto.</string>
+    <string name="setup_home_back">Você pode voltar ao seu app de início antigo quando quiser, nas configurações do Android, em Apps padrão.</string>
+    <string name="is_home">O Orizuru é o seu app de início</string>
+    <string name="use_home_more">Escolha o Orizuru na página do Android</string>
+    <string name="setup_extras">Mais algumas coisas que podem interessar, agora ou depois.</string>
+    <string name="setup_wallpaper_more">As cores do Orizuru acompanham a imagem</string>
+    <string name="setup_counting">A barra conta as suas notificações</string>
+    <string name="setup_count">Contar as notificações na barra</string>
+    <string name="setup_count_more">Opcional. Permita o Orizuru na página de acesso às notificações do Android. Nada sai deste celular.</string>
+    <string name="setup_readings">CPU e GPU na barra</string>
+    <string name="setup_readings_more">Opcional, com o app separado Porter. Veja nas configurações.</string>
+</resources>

@@ -31,5 +31,8 @@ class OrderTest {
         assertEquals(1, Order.rank("Google Play", "play"))
         assertEquals(2, Order.rank("WhatsApp", "app"))
         assertNull(Order.rank("Clock", "x"))
+        assertEquals(0, Order.rank("Relógio", "relo"))
+        assertEquals(0, Order.rank("Relógio", "relogio"))
+        assertEquals(1, Order.rank("Minha Câmera", "câm"))
     }
 }

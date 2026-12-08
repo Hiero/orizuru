@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Every text of the app. To translate it, copy this file to values-<language>/strings.xml (values-de, values-fr, values-pt-rBR) and
+  translate what stands between the tags. Nothing else has to change. How-to: wiki/Translating.md
+
+  - Keep the names and the placeholders (%1$s, %1$d). They may change their order in the sentence.
+  - Write \' for an apostrophe, \n for a new line, &amp; for & and %% for a percent sign in a text with placeholders.
+  - Leave out a line to show it in English.
+  - Where a text names something in Android's settings, use the words Android uses in your language.
+-->
+<resources>
+    <!-- Used in several places -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="next">Next</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <!-- For screen readers: one of several options, and an app in the list -->
+    <string name="chosen">Chosen</string>
+    <string name="not_chosen">Not chosen</string>
+    <string name="ticked">Ticked</string>
+    <string name="not_ticked">Not ticked</string>
+    <string name="one_moment">One moment…</string>
+    <!-- %1$s is Android's own message -->
+    <string name="cannot_open">Could not open it: %1$s</string>
+    <plurals name="apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <!-- Things on the bar -->
+    <plurals name="items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <!-- Apps the user has chosen -->
+    <plurals name="apps_chosen">
+        <item quantity="one">%1$d chosen</item>
+        <item quantity="other">%1$d chosen</item>
+    </plurals>
+
+    <!-- Home screen and drawer -->
+    <string name="search">Search all apps</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="drawer_empty">Tap here to choose your apps</string>
+    <string name="drawer_remove">Remove from the drawer</string>
+    <string name="drawer_add">Add to the drawer</string>
+    <string name="bar_remove">Remove from the bar</string>
+    <string name="bar_add">Add to the bar</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="choose_apps">Choose apps</string>
+    <string name="arrange_bar">Arrange the bar</string>
+    <string name="change_wallpaper">Change the wallpaper</string>
+    <string name="orizuru_settings">Orizuru settings</string>
+    <string name="bar_failed">The bar kept failing and is off. Turn it on again in Orizuru settings.</string>
+    <string name="swipe_instead">Swipe down from the top edge instead</string>
+
+    <!-- What the bar can show -->
+    <string name="clock">Clock</string>
+    <!-- Also stands on the narrow bar: about 9 letters fit -->
+    <string name="battery">Battery</string>
+    <string name="ram">RAM</string>
+    <string name="cpu">CPU</string>
+    <string name="gpu">GPU</string>
+    <string name="cpu_heat">CPU temperature</string>
+    <string name="network">Network speed</string>
+    <string name="storage">Free storage</string>
+    <string name="notifications">Notifications</string>
+    <string name="flashlight">Flashlight</string>
+    <string name="volume">Volume</string>
+    <string name="app_drawer">App drawer</string>
+    <string name="separator">Separator</string>
+    <!-- Short names on the narrow bar for temperature, network and free storage: about 9 letters fit -->
+    <string name="cpu_heat_short">Temp</string>
+    <string name="network_short">Net</string>
+    <string name="storage_short">Free</string>
+    <!-- On the bar when it is empty. Two short lines. -->
+    <string name="bar_empty">Add\nitems</string>
+    <!-- The name of the bar's notification channel, and its notification -->
+    <string name="bar">Bar</string>
+    <string name="bar_available">The bar is available</string>
+    <string name="bar_cannot_open">The bar could not be opened: %1$s</string>
+    <string name="no_flashlight">The flashlight is not available now</string>
+
+    <!-- Settings. The group "Bar" uses the text above. -->
+    <string name="layout_saved">Layout saved</string>
+    <string name="layout_loaded">Layout loaded</string>
+    <string name="layout_wrong">This is not an Orizuru layout</string>
+    <string name="layout_question">Load this layout?</string>
+    <!-- %1$s is "12 apps", %2$s is "9 items" -->
+    <string name="layout_question_more">It has %1$s in the drawer and %2$s on the bar, and replaces what you have now.</string>
+    <string name="load">Load</string>
+    <string name="did_not_work">That did not work: %1$s</string>
+    <string name="overlay">Allow display over other apps</string>
+    <string name="overlay_more">The bar needs this. In a list of apps, choose Orizuru.</string>
+    <string name="show_bar">Show the bar</string>
+    <string name="bar_on">Swipe in from the handle</string>
+    <string name="bar_off">Off</string>
+    <string name="bar_off_failing">Off, because it kept failing</string>
+    <string name="count_notifications">Count the notifications</string>
+    <string name="count_notifications_more">Optional. Allow Orizuru on Android\'s page for notification access.</string>
+    <string name="arrange_bar_more">Items, handle and colors</string>
+    <string name="drawer">Drawer</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="choose_wallpaper">Choose a wallpaper</string>
+    <string name="wallpaper_both">One picture that fits both screens</string>
+    <string name="wallpaper_one">Framed around what matters</string>
+    <string name="home_screen">Home screen</string>
+    <string name="try_home">Try the home screen</string>
+    <string name="use_home">Use it as the home app</string>
+    <string name="readings">CPU and GPU readings</string>
+    <!-- Porter is the name of another app -->
+    <string name="porter_silent">Porter won\'t ask again. Allow Orizuru in Porter\'s app list.</string>
+    <string name="porter_ready">Connected</string>
+    <string name="porter_allow">Allow Orizuru in Porter</string>
+    <string name="porter_allow_more">Porter is running, but Orizuru can\'t use it yet</string>
+    <string name="porter_stopped">Not installed or not running. Everything else works without it.</string>
+    <string name="porter_incompatible">This version doesn\'t fit Orizuru</string>
+    <string name="help">Help</string>
+    <string name="setup">Guided setup</string>
+    <string name="setup_more">The first steps again. Nothing is reset.</string>
+    <string name="layout_file">Layout file</string>
+    <string name="layout_save">Save the layout</string>
+    <string name="layout_save_more">Drawer, bar, handle and colors</string>
+    <string name="layout_load">Load a layout</string>
+    <string name="layout_load_more">Asks before it replaces yours</string>
+
+    <!-- Choosing apps -->
+    <string name="apps_on_bar">Apps on the bar</string>
+    <string name="apps_in_drawer">Apps in the drawer</string>
+
+    <!-- Arranging the bar -->
+    <string name="the_bar">The bar</string>
+    <string name="bar_items">Items, from top to bottom</string>
+    <!-- Two buttons next to each other -->
+    <string name="add_apps">Add apps</string>
+    <string name="add_parts">Add other items</string>
+    <string name="not_installed">Not installed</string>
+    <string name="through_porter">Through Porter</string>
+    <string name="tap_to_count">Tap to show how many</string>
+    <!-- For screen readers. %1$s is an app or something else on the bar. -->
+    <string name="remove_item">Remove %1$s</string>
+    <string name="move_item">Move %1$s</string>
+    <!-- The thin line at the screen's edge that opens the bar -->
+    <string name="handle">Handle</string>
+    <string name="left_edge">Left edge</string>
+    <string name="right_edge">Right edge</string>
+    <string name="handle_height">Height on the screen</string>
+    <string name="handle_length">Length</string>
+    <string name="handle_visibility">Visibility</string>
+    <string name="apps_group">Apps</string>
+    <string name="apps_before_scrolling">Apps before scrolling</string>
+    <string name="apps_before_scrolling_more">With more apps than this, only the apps scroll.</string>
+    <string name="color">Color</string>
+    <!-- A is the letter on one of the color buttons. It is the same in every language. -->
+    <string name="color_more">A takes the color from your wallpaper.</string>
+    <string name="color_wallpaper">From the wallpaper</string>
+
+    <!-- Colors for the numbers on the bar -->
+    <string name="number_colors">Colors for the numbers</string>
+    <string name="change_colors">Change colors</string>
+    <string name="change_colors_more">At the first limit, and again at the second</string>
+    <string name="first_color">First color</string>
+    <string name="second_color">Second color</string>
+    <string name="first_limit">First limit</string>
+    <string name="second_limit">Second limit</string>
+    <string name="battery_heat">Battery temperature</string>
+    <!-- %1$s is a limit like 30% or 40° -->
+    <string name="or_less">%1$s or less</string>
+    <string name="or_more">%1$s or more</string>
+    <string name="starting_values">Back to the starting values</string>
+
+    <!-- Wallpaper -->
+    <string name="picture_unreadable">This picture can\'t be read</string>
+    <!-- Width and height of the picture in pixels -->
+    <string name="picture_size">%1$d x %2$d</string>
+    <!-- The same, and how many times it is enlarged -->
+    <string name="picture_size_soft">%1$d x %2$d. Enlarged %3$.1f times, so it will look soft.</string>
+    <string name="choose_picture">Choose a picture</string>
+    <string name="choose_picture_both">For both screens</string>
+    <string name="choose_picture_one">The important part is found for you</string>
+    <string name="screen">Screen</string>
+    <!-- The outer and the large screen of a foldable phone -->
+    <string name="cover_screen">Cover screen</string>
+    <string name="inner_screen">Inner screen</string>
+    <string name="adjust_incomplete">Fold or unfold the phone to add its other screen.</string>
+    <string name="adjust_one">Drag or pinch to adjust it.</string>
+    <string name="adjust_together">Drag or pinch. Both screens move together on this phone.</string>
+    <string name="adjust_each">Drag or pinch a screen to change only that one.</string>
+    <string name="tap_what_matters">Tap what matters most</string>
+    <string name="whole_picture">The whole picture</string>
+    <!-- Two buttons next to each other -->
+    <string name="automatic">Automatic</string>
+    <string name="other_picture">Other picture</string>
+    <!-- Three short options next to each other: home and lock screen, only home, only lock screen -->
+    <string name="use_on">Use it on</string>
+    <string name="use_on_both">Both</string>
+    <string name="use_on_home">Home</string>
+    <string name="use_on_lock">Lock screen</string>
+    <string name="set_wallpaper">Set wallpaper</string>
+    <string name="wallpaper_set">Wallpaper set</string>
+    <!-- %1$s is one or more screens -->
+    <string name="wallpaper_not_set">Not set: %1$s</string>
+
+    <!-- Guided setup: the titles of its five pages. The third is "The bar", the last "Home screen". -->
+    <string name="welcome">Welcome</string>
+    <string name="your_apps">Your apps</string>
+    <string name="extras">Extras</string>
+    <!-- Page 2 of 5 -->
+    <string name="step">%1$d of %2$d</string>
+    <string name="welcome_text">A home screen with nothing on it. What you need is one swipe away.</string>
+    <string name="swipe_up">Swipe up</string>
+    <string name="swipe_up_more">Your apps, and a search for all the others</string>
+    <string name="swipe_in">Swipe in from the edge</string>
+    <string name="swipe_in_more">A bar with apps and readings, over every app</string>
+    <string name="hold_home">Hold the home screen</string>
+    <string name="hold_home_more">Wallpaper, bar, drawer and settings</string>
+    <string name="welcome_skip">The next pages set this up. You can skip any of them.</string>
+    <string name="setup_drawer">The drawer only shows the apps you choose.</string>
+    <string name="suggested">Your most used apps are ticked for you</string>
+    <string name="suggested_more">You can take the access away again afterwards</string>
+    <string name="suggest">Suggest the apps I use most</string>
+    <string name="suggest_more">Optional. Allow Orizuru on Android\'s page for usage access. Nothing leaves this phone.</string>
+    <string name="some_ticked">Some are ticked to start with</string>
+    <string name="setup_drawer_later">Later, hold an app in the drawer to move it or to see its options.</string>
+    <string name="setup_bar">The bar opens with a swipe from the edge of the screen, where its handle is. It works over other apps, so Android asks for your permission.</string>
+    <string name="setup_overlay_more">If you get a list of apps, choose Orizuru there</string>
+    <string name="setup_bar_on">Try it: swipe in from the handle</string>
+    <string name="setup_bar_hold">Hold something on the bar to arrange it.</string>
+    <string name="setup_home">Once you choose Orizuru, you land on its empty home screen. Swipe up for your apps, and hold the screen for everything else.</string>
+    <string name="setup_home_back">You can go back to your old home app at any time, in Android\'s settings under default apps.</string>
+    <string name="is_home">Orizuru is your home app</string>
+    <string name="use_home_more">Choose Orizuru on Android\'s page</string>
+    <string name="setup_extras">More things you may like, now or later.</string>
+    <string name="setup_wallpaper_more">The colors of Orizuru follow it</string>
+    <string name="setup_counting">The bar counts your notifications</string>
+    <string name="setup_count">Count the notifications on the bar</string>
+    <string name="setup_count_more">Optional. Allow Orizuru on Android\'s page for notification access. Nothing leaves this phone.</string>
+    <string name="setup_readings">CPU and GPU on the bar</string>
+    <string name="setup_readings_more">Optional, with the separate app Porter. See the settings.</string>
+</resources>

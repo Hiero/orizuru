@@ -68,9 +68,9 @@ class BarService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        val channel = NotificationChannel("bar", "Bar", NotificationManager.IMPORTANCE_MIN)
+        val channel = NotificationChannel("bar", getString(R.string.bar), NotificationManager.IMPORTANCE_MIN)
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-        try { startForeground(1, Notification.Builder(this, "bar").setSmallIcon(R.drawable.ic_crane).setContentTitle("The bar is available").build(),
+        try { startForeground(1, Notification.Builder(this, "bar").setSmallIcon(R.drawable.ic_crane).setContentTitle(getString(R.string.bar_available)).build(),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         } catch (e: IllegalStateException) { Log.w(TAG, "start refused", e); stopSelf(); return } // the home screen tries again
         if (!countStart(this)) { Log.e(TAG, "the bar failed too often"); stopSelf(); return }
@@ -187,7 +187,7 @@ class BarService : Service() {
             // The home screen lives in the same process, so this must not take it down.
             Log.e(TAG, "bar", e)
             close()
-            Toast.makeText(this, "The bar could not be opened: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.bar_cannot_open, e.message), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -220,7 +220,7 @@ class BarService : Service() {
         val pad = dp(12)
         val (first, middle, last) = BarItems.split(choices.items).toList().map(::column)
         if (first.childCount + middle.childCount + last.childCount == 0)
-            first.addView(text(12f, ink).apply { text = "Add\nitems"; setOnClickListener { go(Intent(context, EditActivity::class.java)) } }, LinearLayout.LayoutParams(-1, dp(60)))
+            first.addView(text(12f, ink).apply { text = getString(R.string.bar_empty); setOnClickListener { go(Intent(context, EditActivity::class.java)) } }, LinearLayout.LayoutParams(-1, dp(60)))
         val ends = tall(first) to tall(last)
         val apps = tall(middle)
         val window = placement().scrolling(apps, ends.first + pad, ends.second + pad, choices.number(BarPrefs.Number.APPS), dp(APP))
@@ -275,7 +275,7 @@ class BarService : Service() {
             layoutParams = LinearLayout.LayoutParams(dp(40), dp(2)).apply { topMargin = dp(8); bottomMargin = dp(8) }
         }
         Part.NOTICES, Part.TORCH, Part.VOLUME, Part.DRAWER -> FrameLayout(ctx).apply {
-            contentDescription = part.label
+            contentDescription = getString(part.label)
             val on = part == Part.TORCH && torch
             background = round(if (on) ink else raised, 18)
             addView(Glyph(ctx, part, if (on) surface else ink), FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
@@ -303,7 +303,7 @@ class BarService : Service() {
             setPadding(0, dp(4), 0, dp(4))
             layoutParams = LinearLayout.LayoutParams(-1, -2)
             if (part != Part.CLOCK) addView(text(10f, Ink.mix(ink, surface, 0.35f)).apply {
-                text = when (part) { Part.HEAT -> "Temp"; Part.NETWORK -> "Net"; Part.STORAGE -> "Free"; else -> part.label }
+                text = getString(part.short)
             })
             // As many lines as it will have, because the bar's height is measured before the first reading.
             addView(text(if (part == Part.CLOCK) 16f else 14f, ink).apply {
@@ -321,7 +321,7 @@ class BarService : Service() {
         try {
             val cameras = getSystemService(CameraManager::class.java)
             cameras.setTorchMode(torchCamera ?: return, !torch)
-        } catch (e: Exception) { Log.w(TAG, "torch", e); Toast.makeText(this, "The flashlight is not available now", Toast.LENGTH_SHORT).show() }
+        } catch (e: Exception) { Log.w(TAG, "torch", e); Toast.makeText(this, getString(R.string.no_flashlight), Toast.LENGTH_SHORT).show() }
     }
 
     private val torchesOn = HashSet<String>()
@@ -347,7 +347,7 @@ class BarService : Service() {
     private fun go(start: Intent) {
         try { ctx.startActivity(Intent(start).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {
             Log.w(TAG, "launch", e)
-            Toast.makeText(this, "Could not open it: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.cannot_open, e.message), Toast.LENGTH_LONG).show()
         }
         // Android allows the launch because this window is visible, so it goes away after it.
         close()
@@ -378,7 +378,7 @@ class BarService : Service() {
                     v.text = now[p]?.let { colored(it, levels) } ?: if (p == Part.NOTICES) "" else "–"
                     if (p == Part.NOTICES) {
                         v.visibility = if (v.text.isEmpty()) View.GONE else View.VISIBLE
-                        (v.parent as View).contentDescription = listOf(p.label, v.text).filter { it.isNotEmpty() }.joinToString(", ")
+                        (v.parent as View).contentDescription = listOf(getString(p.label), v.text).filter { it.isNotEmpty() }.joinToString(", ")
                     }
                 } }
                 h.postDelayed(this, if (quick-- > 0 && now.values.any { it == null }) 250 else 1000)

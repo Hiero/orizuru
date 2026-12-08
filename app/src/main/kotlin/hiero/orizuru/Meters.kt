@@ -37,10 +37,10 @@ object Parse {
     fun degrees(thousandths: String?) = thousandths?.trim()?.toIntOrNull()?.takeIf { it > 0 }?.let { it / 1000 }
 
     /** Short enough for the bar: "850K", "1.2M", "34M". */
-    fun size(bytes: Long): String {
+    fun size(bytes: Long, locale: Locale = Locale.getDefault()): String {
         var v = bytes / 1000.0
         for (unit in listOf("K", "M", "G")) {
-            if (v < 999.5 || unit == "G") return (if (v < 9.95 && unit != "K") "%.1f" else "%.0f").format(Locale.ENGLISH, v) + unit
+            if (v < 999.5 || unit == "G") return (if (v < 9.95 && unit != "K") "%.1f" else "%.0f").format(locale, v) + unit
             v /= 1000
         }
         error("unreachable")

@@ -20,7 +20,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import kotlin.concurrent.thread
-import kotlin.math.roundToInt
 
 /** One picture for all screens. Each screen gets its own part of it, chosen automatically and adjustable. */
 class WallpaperActivity : Page() {
@@ -43,14 +42,14 @@ class WallpaperActivity : Page() {
         where = state?.getInt("where") ?: where
         val before = state?.getParcelable("uri", Uri::class.java)
         if (before == null) { if (state == null) choose() }
-        else load(before, screens.mapNotNull { s -> state.getFloatArray(s.label)?.let { s to Framing(it[0], it[1], it[2]) } }.toMap())
+        else load(before, screens.mapNotNull { s -> state.getFloatArray("screen ${s.label}")?.let { s to Framing(it[0], it[1], it[2]) } }.toMap())
     }
 
     override fun onSaveInstanceState(out: Bundle) {
         super.onSaveInstanceState(out)
         out.putInt("where", where)
         out.putParcelable("uri", uri)
-        framings.forEach { (s, f) -> out.putFloatArray(s.label, floatArrayOf(f.zoom, f.x, f.y)) }
+        framings.forEach { (s, f) -> out.putFloatArray("screen ${s.label}", floatArrayOf(f.zoom, f.x, f.y)) }
     }
 
     /** Folding may show a screen for the first time. */
@@ -83,7 +82,7 @@ class WallpaperActivity : Page() {
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 busy = false
-                if (p == null) say("This picture can't be read") else { uri = from; painting = p; framings.putAll(p.sketch.frames(screens) + kept.filterKeys { it in screens }) }
+                if (p == null) say(getString(R.string.picture_unreadable)) else { uri = from; painting = p; framings.putAll(p.sketch.frames(screens) + kept.filterKeys { it in screens }) }
                 show()
             }
         }
@@ -104,16 +103,16 @@ class WallpaperActivity : Page() {
         val p = painting ?: return
         // How much the file's own pixels are enlarged on the screen that needs it most.
         val larger = screens.maxOf { framings.getValue(it).scale(p.original, it.size) }
-        sharpness?.text = "${p.original.w} x ${p.original.h}" + if (larger > 1.5f) ". Enlarged ${(larger * 10).roundToInt() / 10f} times, so it will look soft." else ""
+        sharpness?.text = if (larger > 1.5f) getString(R.string.picture_size_soft, p.original.w, p.original.h, larger) else getString(R.string.picture_size, p.original.w, p.original.h)
     }
 
     private fun show() {
         page.removeAllViews()
         views.clear()
-        header("Wallpaper")
+        header(getString(R.string.wallpaper))
         val p = painting
         if (p == null || busy) {
-            group().apply { if (busy) note(this, "One moment…") else row(this, R.drawable.ic_picture, "Choose a picture", if (screens.size > 1) "For both screens" else "The important part is found for you") { choose() } }
+            group().apply { if (busy) note(this, getString(R.string.one_moment)) else row(this, R.drawable.ic_picture, getString(R.string.choose_picture), if (screens.size > 1) getString(R.string.choose_picture_both) else getString(R.string.choose_picture_one)) { choose() } }
             return
         }
         // All screens at the same scale, standing on the same line.
@@ -125,29 +124,29 @@ class WallpaperActivity : Page() {
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
                     addView(Preview(context, p, s, scale).also { views += it }, LinearLayout.LayoutParams((s.size.w * scale).toInt(), (s.size.h * scale).toInt()))
-                    if (screens.size > 1) addView(label(s.label, 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+                    if (screens.size > 1) addView(label(getString(s.label), 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
                 }, LinearLayout.LayoutParams((s.size.w * scale).toInt(), -2).apply { if (i > 0) marginStart = gap })
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
-        page.addView(label(if (Screens.incomplete(this)) "Fold or unfold the phone to add its other screen." else if (screens.size == 1) "Drag or pinch to adjust it."
-            else if (screens.any { it.follows }) "Drag or pinch. Both screens move together on this phone." else "Drag or pinch a screen to change only that one.", 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        group("Tap what matters most").apply {
+        page.addView(label(if (Screens.incomplete(this)) getString(R.string.adjust_incomplete) else if (screens.size == 1) getString(R.string.adjust_one)
+            else if (screens.any { it.follows }) getString(R.string.adjust_together) else getString(R.string.adjust_each), 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        group(getString(R.string.tap_what_matters)).apply {
             val w = minOf(dp(430), resources.displayMetrics.widthPixels) - dp(64)
             val fit = minOf(w / p.size.w.toFloat(), dp(260) / p.size.h.toFloat())
             addView(Whole(context, p).also { views += it }, LinearLayout.LayoutParams((p.size.w * fit).toInt(), (p.size.h * fit).toInt()).apply { gravity = Gravity.CENTER_HORIZONTAL; setMargins(0, dp(10), 0, dp(8)) })
             sharpness = label("", 13f, dim).apply { setPadding(dp(18), 0, dp(18), dp(8)) }.also { addView(it) }
             addView(LinearLayout(context).apply {
                 setPadding(dp(16), 0, dp(16), dp(10))
-                addView(pill("Automatic") { framings.putAll(p.sketch.frames(screens)); changed() }, LinearLayout.LayoutParams(0, dp(44), 1f))
-                addView(pill("Other picture") { choose() }, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
+                addView(pill(getString(R.string.automatic)) { framings.putAll(p.sketch.frames(screens)); changed() }, LinearLayout.LayoutParams(0, dp(44), 1f))
+                addView(pill(getString(R.string.other_picture)) { choose() }, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
             })
         }
-        group("Use it on").apply {
+        group(getString(R.string.use_on)).apply {
             val home = WallpaperManager.FLAG_SYSTEM
             val lock = WallpaperManager.FLAG_LOCK
-            choice(this, listOf((home or lock) to "Both", home to "Home", lock to "Lock screen"), where) { where = it; show() }
+            choice(this, listOf((home or lock) to getString(R.string.use_on_both), home to getString(R.string.use_on_home), lock to getString(R.string.use_on_lock)), where) { where = it; show() }
         }
-        page.addView(pill("Set wallpaper", true) { v -> setting = true; v.isEnabled = false; v.alpha = 0.4f; (v as TextView).text = "One moment…"; set(p) },
+        page.addView(pill(getString(R.string.set_wallpaper), true) { v -> setting = true; v.isEnabled = false; v.alpha = 0.4f; (v as TextView).text = getString(R.string.one_moment); set(p) },
             LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(20) })
         changed()
     }
@@ -158,14 +157,14 @@ class WallpaperActivity : Page() {
         val to = where
         thread {
             val failed = chosen.keys.filterNot { s ->
-                try { p.set(applicationContext, s, chosen.getValue(s), to) } catch (e: Exception) { Log.w(TAG, "wallpaper ${s.label}", e); false }
+                try { p.set(applicationContext, s, chosen.getValue(s), to) } catch (e: Exception) { Log.w(TAG, "wallpaper ${s.size}", e); false }
             }
             if (to and WallpaperManager.FLAG_SYSTEM != 0 && main !in failed) Palette.remember(applicationContext, p.small)
             runOnUiThread {
                 setting = false
                 Palette.refresh(this)
-                if (failed.isEmpty()) { say("Wallpaper set"); finish() }
-                else { say("Not set: " + failed.joinToString { it.label.lowercase() }); if (!isDestroyed) show() }
+                if (failed.isEmpty()) { say(getString(R.string.wallpaper_set)); finish() }
+                else { say(getString(R.string.wallpaper_not_set, failed.joinToString { getString(it.label) })); if (!isDestroyed) show() }
             }
         }
     }
@@ -179,7 +178,7 @@ class WallpaperActivity : Page() {
             override fun onScale(d: ScaleGestureDetector): Boolean { framings.getValue(s).let { move(s, it.copy(zoom = it.zoom * d.scaleFactor)) }; return true }
         })
 
-        init { background = round(Color.BLACK, 16); clipToOutline = true; contentDescription = s.label }
+        init { background = round(Color.BLACK, 16); clipToOutline = true; contentDescription = getString(s.label) }
 
         override fun onTouchEvent(e: MotionEvent): Boolean {
             parent.requestDisallowInterceptTouchEvent(true)
@@ -206,7 +205,7 @@ class WallpaperActivity : Page() {
         private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = dp(2).toFloat(); color = accent }
         private val picture = Paint(Paint.FILTER_BITMAP_FLAG)
 
-        init { background = round(Color.BLACK, 12); clipToOutline = true; contentDescription = "The whole picture" }
+        init { background = round(Color.BLACK, 12); clipToOutline = true; contentDescription = getString(R.string.whole_picture) }
 
         override fun onTouchEvent(e: MotionEvent): Boolean {
             if (e.actionMasked == MotionEvent.ACTION_UP) {

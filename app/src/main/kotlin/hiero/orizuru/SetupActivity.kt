@@ -48,7 +48,7 @@ class SetupActivity : Page() {
 
     private fun show() {
         page.removeAllViews()
-        header(TITLES[step]) { if (step == 0) finish() else go(step - 1) }
+        header(getString(TITLES[step])) { if (step == 0) finish() else go(step - 1) }
         when (step) {
             0 -> welcome()
             1 -> drawer()
@@ -57,75 +57,75 @@ class SetupActivity : Page() {
             else -> home()
         }
         val last = step == TITLES.lastIndex
-        page.addView(pill(if (last) "Done" else "Next", true) { if (last) finish() else go(step + 1) }, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(28) })
-        page.addView(label("${step + 1} of ${TITLES.size}", 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        page.addView(pill(if (last) getString(R.string.done) else getString(R.string.next), true) { if (last) finish() else go(step + 1) }, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(28) })
+        page.addView(label(getString(R.string.step, step + 1, TITLES.size), 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
     }
 
     private fun text(s: String) = page.addView(label(s, 15f, dim), LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(8), dp(8), dp(8), dp(4)) })
 
     private fun welcome() {
-        text("A home screen with nothing on it. What you need is one swipe away.")
+        text(getString(R.string.welcome_text))
         group().apply {
-            row(this, R.drawable.ic_grid, "Swipe up", "Your apps, and a search for all the others")
-            row(this, R.drawable.ic_bar, "Swipe in from the edge", "A bar with apps and readings, over every app")
-            row(this, R.drawable.ic_arrange, "Hold the home screen", "Wallpaper, bar, drawer and settings")
+            row(this, R.drawable.ic_grid, getString(R.string.swipe_up), getString(R.string.swipe_up_more))
+            row(this, R.drawable.ic_bar, getString(R.string.swipe_in), getString(R.string.swipe_in_more))
+            row(this, R.drawable.ic_arrange, getString(R.string.hold_home), getString(R.string.hold_home_more))
         }
-        text("The next pages set this up. You can skip any of them.")
+        text(getString(R.string.welcome_skip))
     }
 
     private fun drawer() {
-        text("The drawer only shows the apps you choose.")
+        text(getString(R.string.setup_drawer))
         group().apply {
             if (!apps.chosen) {
-                if (apps.mayCount) row(this, R.drawable.ic_check, "Your most used apps are ticked for you", "You can take the access away again afterwards")
-                else row(this, R.drawable.ic_clock, "Suggest the apps I use most", "Optional. Allow Orizuru on Android's page for usage access. Nothing leaves this phone.") {
+                if (apps.mayCount) row(this, R.drawable.ic_check, getString(R.string.suggested), getString(R.string.suggested_more))
+                else row(this, R.drawable.ic_clock, getString(R.string.suggest), getString(R.string.suggest_more)) {
                     open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.fromParts("package", packageName, null)), Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
             }
-            row(this, R.drawable.ic_grid, "Choose apps", if (apps.chosen) "${apps.picked.size} chosen" else "Some are ticked to start with") {
+            row(this, R.drawable.ic_grid, getString(R.string.choose_apps), if (apps.chosen) count(R.plurals.apps_chosen, apps.picked.size) else getString(R.string.some_ticked)) {
                 startActivity(Intent(this@SetupActivity, PickerActivity::class.java))
             }
         }
-        text("Later, hold an app in the drawer to move it or to see its options.")
+        text(getString(R.string.setup_drawer_later))
     }
 
     private fun edge() {
-        text("The bar opens with a swipe from the edge of the screen, where its handle is. It works over other apps, so Android asks for your permission.")
+        text(getString(R.string.setup_bar))
         val allowed = Settings.canDrawOverlays(this)
         group().apply {
-            if (!allowed) row(this, R.drawable.ic_layers, "Allow display over other apps", "If you get a list of apps, choose Orizuru there") {
+            if (!allowed) row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.setup_overlay_more)) {
                 open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
-            } else switch(this, R.drawable.ic_bar, "Show the bar", if (BarService.running) "Try it: swipe in from the handle" else "Off", BarService.running) {
+            } else switch(this, R.drawable.ic_bar, getString(R.string.show_bar), if (BarService.running) getString(R.string.setup_bar_on) else getString(R.string.bar_off), BarService.running) {
                 BarService.turn(context, it)
                 page.postDelayed({ if (!isDestroyed) show() }, 400)
             }
         }
-        if (allowed) group("Handle").apply {
-            choice(this, listOf(Side.LEFT to "Left edge", Side.RIGHT to "Right edge"), bar.side) { bar.side = it; show() }
-            note(this, "Hold something on the bar to arrange it.")
+        if (allowed) group(getString(R.string.handle)).apply {
+            choice(this, listOf(Side.LEFT to getString(R.string.left_edge), Side.RIGHT to getString(R.string.right_edge)), bar.side) { bar.side = it; show() }
+            note(this, getString(R.string.setup_bar_hold))
         }
     }
 
     private fun home() {
         // Last, because Android then shows the new home screen instead of this page.
-        text("Once you choose Orizuru, you land on its empty home screen. Swipe up for your apps, and hold the screen for everything else.")
-        text("You can go back to your old home app at any time, in Android's settings under default apps.")
+        text(getString(R.string.setup_home))
+        text(getString(R.string.setup_home_back))
         group().apply {
-            if (getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) row(this, R.drawable.ic_check, "Orizuru is your home app")
+            if (getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) row(this, R.drawable.ic_check, getString(R.string.is_home))
             else {
-                row(this, R.drawable.ic_play, "Try the home screen") { startActivity(Intent(this@SetupActivity, HomeActivity::class.java)) }
-                row(this, R.drawable.ic_home, "Use it as the home app", "Choose Orizuru on Android's page") { done(this@SetupActivity); becomeHome(this@SetupActivity) }
+                row(this, R.drawable.ic_play, getString(R.string.try_home)) { startActivity(Intent(this@SetupActivity, HomeActivity::class.java)) }
+                row(this, R.drawable.ic_home, getString(R.string.use_home), getString(R.string.use_home_more)) { done(this@SetupActivity); becomeHome(this@SetupActivity) }
             }
         }
     }
 
     private fun extras() {
-        text("More things you may like, now or later.")
+        text(getString(R.string.setup_extras))
         group().apply {
-            row(this, R.drawable.ic_picture, "Choose a wallpaper", "The colors of Orizuru follow it") { startActivity(Intent(this@SetupActivity, WallpaperActivity::class.java)) }
-            if (Notices.allowed(context)) row(this, R.drawable.ic_check, "The bar counts your notifications")
-            else row(this, R.drawable.ic_bell, "Count the notifications on the bar", "Optional. Allow Orizuru on Android's page for notification access. Nothing leaves this phone.") { Notices.ask(context) }
-            row(this, R.drawable.ic_cpu, "CPU and GPU on the bar", "Optional, with the separate app Porter. See the settings.")
+            row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.setup_wallpaper_more)) { startActivity(Intent(this@SetupActivity, WallpaperActivity::class.java)) }
+            if (Notices.allowed(context)) row(this, R.drawable.ic_check, getString(R.string.setup_counting))
+            else row(this, R.drawable.ic_bell, getString(R.string.setup_count), getString(R.string.setup_count_more)) { Notices.ask(context) }
+            row(this, R.drawable.ic_cpu, getString(R.string.setup_readings), getString(R.string.setup_readings_more))
         }
     }
 
@@ -133,7 +133,7 @@ class SetupActivity : Page() {
     private fun open(vararg pages: Intent) { pages.firstOrNull { try { startActivity(it); true } catch (e: android.content.ActivityNotFoundException) { false } } }
 
     companion object {
-        private val TITLES = listOf("Welcome", "Your apps", "The bar", "Extras", "Home screen")
+        private val TITLES = listOf(R.string.welcome, R.string.your_apps, R.string.the_bar, R.string.extras, R.string.home_screen)
         private fun prefs(c: Context) = c.getSharedPreferences("setup", Context.MODE_PRIVATE)
 
         private fun done(c: Context) = prefs(c).edit().putBoolean("done", true).apply()

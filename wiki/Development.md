@@ -21,6 +21,7 @@ A build of your own has a different signature from the releases, so save your la
 - **`Screens`** learns the size of each screen when it sees it. Two shapes make a foldable.
 - **`Framing`** finds the important part of a picture, and **`Tones`** makes readable colors from it.
 - **`ReadingsService`** runs through Porter and returns the CPU and GPU readings.
+- **The texts** are in `app/src/main/res/values/strings.xml`, with one file for each translation. See [Translating](Translating).
 
 `CLAUDE.md` has the rules the code follows and the reasons for them.
 

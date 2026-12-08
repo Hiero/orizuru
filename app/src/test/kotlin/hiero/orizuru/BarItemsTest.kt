@@ -1,5 +1,6 @@
 package hiero.orizuru
 
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -32,12 +33,13 @@ class BarItemsTest {
     }
 
     @Test fun sizes() {
-        assertEquals("0K", Parse.size(0))
-        assertEquals("850K", Parse.size(850_000))
-        assertEquals("1.0M", Parse.size(999_900))
-        assertEquals("1.2M", Parse.size(1_200_000))
-        assertEquals("34M", Parse.size(34_000_000))
-        assertEquals("120G", Parse.size(120_000_000_000))
+        assertEquals("0K", Parse.size(0, Locale.ENGLISH))
+        assertEquals("850K", Parse.size(850_000, Locale.ENGLISH))
+        assertEquals("1.0M", Parse.size(999_900, Locale.ENGLISH))
+        assertEquals("1.2M", Parse.size(1_200_000, Locale.ENGLISH))
+        assertEquals("34M", Parse.size(34_000_000, Locale.ENGLISH))
+        assertEquals("120G", Parse.size(120_000_000_000, Locale.ENGLISH))
+        assertEquals("1,2M", Parse.size(1_200_000, Locale.forLanguageTag("pt-BR")))
     }
 
     @Test fun textStaysReadable() {

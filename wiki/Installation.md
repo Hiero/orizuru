@@ -14,6 +14,10 @@ The last page makes Orizuru your home app. You can use it as an ordinary app fir
 
 To see the guided setup again, open **Guided setup** in the settings. Nothing is reset.
 
+## Language
+
+Orizuru uses the phone's language if there is a translation, and English if not. To choose another one only for Orizuru, open Android's settings, find **App languages** and choose Orizuru.
+
 ## Go back to your old launcher
 
 Open Android's settings, find **Default apps**, then **Home app**, and choose the old one.

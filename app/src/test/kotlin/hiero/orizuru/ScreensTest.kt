@@ -11,7 +11,7 @@ class ScreensTest {
 
     @Test fun aNormalPhoneHasOneScreen() {
         val known = Screens.add(Screens.add(emptyList(), Size(1440, 3120)), Size(1080, 2340)) // another resolution
-        assertEquals(listOf(Screen("Screen", Size(1080, 2340))), Screens.roles(known, true))
+        assertEquals(listOf(Screen(R.string.screen, Size(1080, 2340))), Screens.roles(known, true))
     }
 
     @Test fun aFoldableIsKnownWhenBothWereSeen() {

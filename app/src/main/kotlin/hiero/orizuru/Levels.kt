@@ -4,12 +4,12 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /** Numbers that can change color. [falling] ones are worse when low. [first] and [second] are the limits to start with. */
-enum class Level(val label: String, val unit: String, val min: Int, val max: Int, val first: Int, val second: Int, val falling: Boolean = false) {
-    CHARGE("Battery", "%", 0, 100, 30, 15, true),
-    BATTERY_HEAT("Battery temperature", "°", 25, 60, 40, 45),
-    CPU("CPU", "%", 0, 100, 60, 85),
-    GPU("GPU", "%", 0, 100, 60, 85),
-    CPU_HEAT("CPU temperature", "°", 30, 110, 70, 85),
+enum class Level(val label: Int, val unit: String, val min: Int, val max: Int, val first: Int, val second: Int, val falling: Boolean = false) {
+    CHARGE(R.string.battery, "%", 0, 100, 30, 15, true),
+    BATTERY_HEAT(R.string.battery_heat, "°", 25, 60, 40, 45),
+    CPU(R.string.cpu, "%", 0, 100, 60, 85),
+    GPU(R.string.gpu, "%", 0, 100, 60, 85),
+    CPU_HEAT(R.string.cpu_heat, "°", 30, 110, 70, 85),
 }
 
 /** When the bar's numbers change color, and to which: one color from the first limit, another from the second. */

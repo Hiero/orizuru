@@ -3,21 +3,21 @@ package hiero.orizuru
 import android.content.Context
 import android.content.SharedPreferences
 
-/** What the bar can show besides apps. [helper] ones need Porter. */
-enum class Part(val id: String, val label: String, val helper: Boolean = false) {
-    CLOCK("clock", "Clock"),
-    BATTERY("battery", "Battery"),
-    RAM("ram", "RAM"),
-    CPU("cpu", "CPU", true),
-    GPU("gpu", "GPU", true),
-    HEAT("heat", "CPU temperature", true),
-    NETWORK("network", "Network speed"),
-    STORAGE("storage", "Free storage"),
-    NOTICES("notices", "Notifications"),
-    TORCH("torch", "Flashlight"),
-    VOLUME("volume", "Volume"),
-    DRAWER("drawer", "App drawer"),
-    LINE("line", "Separator");
+/** What the bar can show besides apps. [helper] ones need Porter. [short] is the name on the bar itself. */
+enum class Part(val id: String, val label: Int, val helper: Boolean = false, val short: Int = label) {
+    CLOCK("clock", R.string.clock),
+    BATTERY("battery", R.string.battery),
+    RAM("ram", R.string.ram),
+    CPU("cpu", R.string.cpu, true),
+    GPU("gpu", R.string.gpu, true),
+    HEAT("heat", R.string.cpu_heat, true, R.string.cpu_heat_short),
+    NETWORK("network", R.string.network, short = R.string.network_short),
+    STORAGE("storage", R.string.storage, short = R.string.storage_short),
+    NOTICES("notices", R.string.notifications),
+    TORCH("torch", R.string.flashlight),
+    VOLUME("volume", R.string.volume),
+    DRAWER("drawer", R.string.app_drawer),
+    LINE("line", R.string.separator);
 
     companion object { fun of(id: String) = entries.find { it.id == id } }
 }
@@ -84,11 +84,11 @@ class BarPrefs(c: Context) {
 
     val layout get() = BarLayout(side = side, handleBottom = number(Number.BOTTOM), handleLength = number(Number.LENGTH))
 
-    enum class Number(val label: String, val min: Int, val max: Int, val start: Int) {
-        BOTTOM("Height on the screen", 60, 700, 330),
-        LENGTH("Length", 60, Placement.MAX_LENGTH, 140),
-        OPACITY("Visibility", 0, 100, 60),
-        APPS("Apps before scrolling", 2, 10, 5),
+    enum class Number(val label: Int, val min: Int, val max: Int, val start: Int) {
+        BOTTOM(R.string.handle_height, 60, 700, 330),
+        LENGTH(R.string.handle_length, 60, Placement.MAX_LENGTH, 140),
+        OPACITY(R.string.handle_visibility, 0, 100, 60),
+        APPS(R.string.apps_before_scrolling, 2, 10, 5),
     }
 
     companion object {

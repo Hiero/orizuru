@@ -43,12 +43,7 @@ class ReadingsService : IReadings.Stub() {
 
 /** The app's side of the optional helper, which Porter starts. Main thread, except [read]. */
 object Helper {
-    enum class State(val label: String) {
-        STOPPED("Porter is not installed or not running"),
-        INCOMPATIBLE("this version of Porter does not fit Orizuru"),
-        NOT_ALLOWED("Porter is running, but Orizuru is not allowed to use it yet"),
-        READY("ready, through Porter"),
-    }
+    enum class State { STOPPED, INCOMPATIBLE, NOT_ALLOWED, READY }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     @Volatile private var service: IReadings? = null

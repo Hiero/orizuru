@@ -11,8 +11,8 @@ android {
         applicationId = "hiero.orizuru"
         minSdk = 35
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
     // Release builds are signed with the key in ORIZURU_KEYSTORE (a .jks file) and ORIZURU_KEYSTORE_PASSWORD, taken from the environment
     // or ~/.gradle/gradle.properties. One key for every release lets a new APK install over the old one.
@@ -29,6 +29,10 @@ android {
         release { signingConfig = signingConfigs.findByName("release") }
     }
     buildFeatures { aidl = true }
+    // Every values-<language> folder appears by itself under Android's "App languages".
+    androidResources { generateLocaleConfig = true }
+    // A translation may have gaps: they are shown in English. LanguagesTest checks the rest.
+    lint { disable += "MissingTranslation" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

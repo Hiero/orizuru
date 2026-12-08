@@ -14,6 +14,8 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.provider.Telephony
 import android.telecom.TelecomManager
+import java.text.Collator
+import java.text.Normalizer
 import java.util.concurrent.ConcurrentHashMap
 
 /** One launcher icon. [key] is its activity, so an app with two icons has two entries. */
@@ -39,12 +41,19 @@ object Order {
         times.filter { it.key in offered && it.value >= 5 * 60_000 }.entries.sortedByDescending { it.value }.take(limit).map { it.key }
 
     /** Names that start with the text come first, then names with a word that does, then the rest. */
-    fun rank(label: String, query: String): Int? = when {
-        label.startsWith(query, true) -> 0
-        label.split(' ', '-', '.').any { it.startsWith(query, true) } -> 1
-        label.contains(query, true) -> 2
-        else -> null
+    fun rank(label: String, query: String): Int? {
+        val name = plain(label)
+        val q = plain(query)
+        return when {
+            name.startsWith(q, true) -> 0
+            name.split(' ', '-', '.').any { it.startsWith(q, true) } -> 1
+            name.contains(q, true) -> 2
+            else -> null
+        }
     }
+
+    /** Without accents, so that "relogio" finds "Relógio". */
+    private fun plain(s: String) = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
 }
 
 class Apps(private val ctx: Context) {
@@ -55,7 +64,7 @@ class Apps(private val ctx: Context) {
         val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         return pm.queryIntentActivities(main, PackageManager.ResolveInfoFlags.of(0))
             .map { App(ComponentName(it.activityInfo.packageName, it.activityInfo.name), it.loadLabel(pm).toString().trim()) }
-            .distinctBy { it.key }.sortedBy { it.label.lowercase() }
+            .distinctBy { it.key }.sortedWith(compareBy(Collator.getInstance()) { it.label })
     }
 
     /** Apps that came with the phone can't be uninstalled, and the home screen shouldn't offer to remove itself. */

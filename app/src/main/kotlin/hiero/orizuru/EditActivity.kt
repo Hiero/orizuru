@@ -21,13 +21,13 @@ class EditActivity : Page() {
         super.onCreate(state)
         rows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         look = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        header("The bar")
-        group("Items, from top to bottom").apply {
+        header(getString(R.string.the_bar))
+        group(getString(R.string.bar_items)).apply {
             addView(rows)
             addView(LinearLayout(context).apply {
                 setPadding(dp(16), dp(8), dp(16), dp(10))
-                addView(pill("Add apps") { startActivity(Intent(context, PickerActivity::class.java).putExtra("bar", true)) }, LinearLayout.LayoutParams(0, dp(44), 1f))
-                addView(pill("Add other items", action = ::addPart), LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
+                addView(pill(getString(R.string.add_apps)) { startActivity(Intent(context, PickerActivity::class.java).putExtra("bar", true)) }, LinearLayout.LayoutParams(0, dp(44), 1f))
+                addView(pill(getString(R.string.add_parts), action = ::addPart), LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
             })
         }
         page.addView(look)
@@ -49,7 +49,7 @@ class EditActivity : Page() {
         val part = Part.of(item)
         val component = BarItems.appKey(item)?.let(ComponentName::unflattenFromString)
         val info = try { component?.let { packageManager.getActivityInfo(it, 0) } } catch (e: Exception) { null }
-        val name = part?.label ?: info?.loadLabel(packageManager)?.toString() ?: "Not installed"
+        val name = part?.let { getString(it.label) } ?: info?.loadLabel(packageManager)?.toString() ?: getString(R.string.not_installed)
         setPadding(dp(16), 0, dp(4), 0)
         addView(FrameLayout(context).apply {
             if (info != null) addView(ImageView(context).apply { setImageDrawable(apps.icon(App(component!!, name))) })
@@ -57,16 +57,16 @@ class EditActivity : Page() {
         }, LinearLayout.LayoutParams(dp(32), dp(32)))
         val silent = part == Part.NOTICES && !Notices.allowed(context)
         if (silent) setOnClickListener { Notices.ask(context) }
-        addView(texts(name, if (part?.helper == true) "Through Porter" else if (silent) "Tap to show how many" else null, if (part == null && info == null) dim else ink),
+        addView(texts(name, if (part?.helper == true) getString(R.string.through_porter) else if (silent) getString(R.string.tap_to_count) else null, if (part == null && info == null) dim else ink),
             LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16) })
         addView(icon(R.drawable.ic_close, dim).apply {
             setPadding(dp(13), dp(17), dp(13), dp(17))
-            contentDescription = "Remove $name"
+            contentDescription = getString(R.string.remove_item, name)
             setOnClickListener { bar.items = bar.items.filterIndexed { n, _ -> n != i }; showItems() }
         }, LinearLayout.LayoutParams(dp(48), -1))
         addView(icon(R.drawable.ic_grip, ink).apply {
             setPadding(dp(12), dp(16), dp(12), dp(16))
-            contentDescription = "Move $name"
+            contentDescription = getString(R.string.move_item, name)
             setOnTouchListener(Mover(this, i))
         }, LinearLayout.LayoutParams(dp(48), -1))
     }
@@ -121,26 +121,26 @@ class EditActivity : Page() {
 
     private fun addPart(anchor: View) {
         val free = Part.entries.filter { it == Part.LINE || it.id !in bar.items }
-        menu(anchor, free.map { p -> p.label + (if (p.helper) "  (Porter)" else "") to { bar.items = bar.items + p.id; showItems() } })
+        menu(anchor, free.map { p -> getString(p.label) + (if (p.helper) "  (Porter)" else "") to { bar.items = bar.items + p.id; showItems() } })
     }
 
     private fun slider(to: LinearLayout, n: BarPrefs.Number) =
-        slider(to, n.min..n.max, bar.number(n), n.label, { "$it" + if (n == BarPrefs.Number.OPACITY) "%" else "" }) { bar.set(n, it) }
+        slider(to, n.min..n.max, bar.number(n), getString(n.label), { "$it" + if (n == BarPrefs.Number.OPACITY) "%" else "" }) { bar.set(n, it) }
 
     private fun showLook() {
         look.removeAllViews()
-        group("Handle", look).apply {
-            choice(this, listOf(Side.LEFT to "Left edge", Side.RIGHT to "Right edge"), bar.side) { bar.side = it; showLook() }
+        group(getString(R.string.handle), look).apply {
+            choice(this, listOf(Side.LEFT to getString(R.string.left_edge), Side.RIGHT to getString(R.string.right_edge)), bar.side) { bar.side = it; showLook() }
             (BarPrefs.Number.entries - BarPrefs.Number.APPS).forEach { slider(this, it) }
         }
-        group("Apps", look).apply {
+        group(getString(R.string.apps_group), look).apply {
             slider(this, BarPrefs.Number.APPS)
-            note(this, "With more apps than this, only the apps scroll.")
+            note(this, getString(R.string.apps_before_scrolling_more))
         }
-        group("Color", look).apply {
+        group(getString(R.string.color), look).apply {
             swatches(this, COLORS, bar.color) { bar.color = it; showLook() }
-            note(this, "A takes the color from your wallpaper.")
-            row(this, R.drawable.ic_color, "Colors for the numbers", if (bar.levels.on) "On" else "Off") { startActivity(Intent(this@EditActivity, LevelsActivity::class.java)) }
+            note(this, getString(R.string.color_more))
+            row(this, R.drawable.ic_color, getString(R.string.number_colors), if (bar.levels.on) getString(R.string.on) else getString(R.string.off)) { startActivity(Intent(this@EditActivity, LevelsActivity::class.java)) }
         }
     }
 

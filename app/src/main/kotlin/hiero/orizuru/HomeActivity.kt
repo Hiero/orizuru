@@ -128,7 +128,7 @@ class HomeActivity : Activity() {
         Screens.see(this)
         Palette.refresh(this) // another app may have set a wallpaper
         place() // the side may have changed
-        if (BarService.failing(this)) Toast.makeText(this, "The bar kept failing and is off. Turn it on again in Orizuru settings.", Toast.LENGTH_LONG).show()
+        if (BarService.failing(this)) Toast.makeText(this, getString(R.string.bar_failed), Toast.LENGTH_LONG).show()
     }
 
     /** Only here: other apps keep theirs. A swipe down from the top edge shows it for a moment. */
@@ -179,7 +179,7 @@ class HomeActivity : Activity() {
             // Text fields otherwise catch the icon being moved.
             override fun onDragEvent(e: DragEvent) = false
         }.apply {
-            hint = "Search all apps"
+            hint = getString(R.string.search)
             textSize = 15f
             setTextColor(ink)
             setHintTextColor(dim)
@@ -261,7 +261,7 @@ class HomeActivity : Activity() {
         grid.removeAllViews()
         list.forEach { a -> grid.addView(cell(a), GridLayout.LayoutParams().apply { width = dp(CELL); height = dp(CELL) }) }
         empty.visibility = if (list.isEmpty() && all.isNotEmpty()) View.VISIBLE else View.GONE
-        empty.text = if (search.text.isNotBlank()) "Nothing found" else "Tap here to choose your apps"
+        empty.text = if (search.text.isNotBlank()) getString(R.string.nothing_found) else getString(R.string.drawer_empty)
         empty.setOnClickListener { if (search.text.isBlank()) go(Intent(this, PickerActivity::class.java)) }
         place()
     }
@@ -388,7 +388,7 @@ class HomeActivity : Activity() {
 
     private fun go(intent: Intent): Boolean = try { startActivity(intent); true } catch (e: Exception) {
         Log.w(TAG, "open $intent", e)
-        Toast.makeText(this, "Could not open it: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, getString(R.string.cannot_open, e.message), Toast.LENGTH_LONG).show()
         false
     }
 
@@ -401,13 +401,13 @@ class HomeActivity : Activity() {
         val pkg = app.component.packageName
         anchor.background = round(accent, 18) // like the place for a moved icon
         menu(anchor, listOfNotNull(
-            if (app.key in apps.picked) "Remove from the drawer" to { apps.picked = apps.picked - app.key }
-            else "Add to the drawer" to { apps.picked = apps.picked + app.key },
-            if (BarItems.app(app.key) in bar.items) "Remove from the bar" to { bar.items = bar.items - BarItems.app(app.key) }
-            else "Add to the bar" to { bar.items = BarItems.mergeApps(bar.items, listOf(app.key), setOf(app.key)) },
-            "App info" to { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))) },
+            if (app.key in apps.picked) getString(R.string.drawer_remove) to { apps.picked = apps.picked - app.key }
+            else getString(R.string.drawer_add) to { apps.picked = apps.picked + app.key },
+            if (BarItems.app(app.key) in bar.items) getString(R.string.bar_remove) to { bar.items = bar.items - BarItems.app(app.key) }
+            else getString(R.string.bar_add) to { bar.items = BarItems.mergeApps(bar.items, listOf(app.key), setOf(app.key)) },
+            getString(R.string.app_info) to { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))) },
             // Android asks before it does it.
-            if (apps.removable(pkg)) "Uninstall" to { open(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))) } else null,
+            if (apps.removable(pkg)) getString(R.string.uninstall) to { open(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))) } else null,
         )) { anchor.background = null }
     }
 
@@ -419,10 +419,10 @@ class HomeActivity : Activity() {
         // Menus need a laid out view to stand next to.
         spot.post {
             menu(spot, listOf(
-                "Choose apps" to { open(Intent(this, PickerActivity::class.java)) },
-                "Arrange the bar" to { open(Intent(this, EditActivity::class.java)) },
-                "Change the wallpaper" to { open(Intent(this, WallpaperActivity::class.java)) },
-                "Orizuru settings" to { open(Intent(this, MainActivity::class.java)) },
+                getString(R.string.choose_apps) to { open(Intent(this, PickerActivity::class.java)) },
+                getString(R.string.arrange_bar) to { open(Intent(this, EditActivity::class.java)) },
+                getString(R.string.change_wallpaper) to { open(Intent(this, WallpaperActivity::class.java)) },
+                getString(R.string.orizuru_settings) to { open(Intent(this, MainActivity::class.java)) },
             )) { root.removeView(spot) }
         }
     }
