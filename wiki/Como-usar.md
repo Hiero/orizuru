@@ -36,9 +36,9 @@ O sino abre as notificações. Para ver quantas são, abra **Contar as notifica�
 
 ## Papel de parede
 
-1. Abra **Escolher um papel de parede** nas configurações e escolha uma imagem.
+1. Abra **Escolher um papel de parede** nas configurações. Diga se é para a tela inicial, a de bloqueio ou ambas, e escolha uma imagem.
 2. O Orizuru procura a parte importante e a enquadra nas suas telas. Se ele errar, arraste a prévia ou use dois dedos para ampliar.
-3. Escolha onde usar, depois toque em **Definir papel de parede**.
+3. Toque em **Definir papel de parede**. Logo acima, você ainda pode mudar onde a imagem será usada.
 
 Em um dobrável você vê as duas telas e, abaixo delas, a imagem inteira, onde pode tocar no que mais importa. Se faltar uma, dobre ou desdobre o celular uma vez para o Orizuru conhecer o tamanho dela. Os dobráveis da Samsung guardam uma imagem para cada tela, então você pode ajustar cada uma. Nos outros, a tela externa mostra o meio da mesma imagem, e as duas se movem juntas.
 

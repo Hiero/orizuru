@@ -41,8 +41,7 @@ class WallpaperActivity : Page() {
         show()
         where = state?.getInt("where") ?: where
         val before = state?.getParcelable("uri", Uri::class.java)
-        if (before == null) { if (state == null) choose() }
-        else load(before, screens.mapNotNull { s -> state.getFloatArray("screen ${s.label}")?.let { s to Framing(it[0], it[1], it[2]) } }.toMap())
+        if (before != null) load(before, screens.mapNotNull { s -> state.getFloatArray("screen ${s.label}")?.let { s to Framing(it[0], it[1], it[2]) } }.toMap())
     }
 
     override fun onSaveInstanceState(out: Bundle) {
@@ -112,7 +111,15 @@ class WallpaperActivity : Page() {
         header(getString(R.string.wallpaper))
         val p = painting
         if (p == null || busy) {
-            group().apply { if (busy) note(this, getString(R.string.one_moment)) else row(this, R.drawable.ic_picture, getString(R.string.choose_picture), if (screens.size > 1) getString(R.string.choose_picture_both) else getString(R.string.choose_picture_one)) { choose() } }
+            if (busy) group().apply { note(this, getString(R.string.one_moment)) }
+            else group(getString(R.string.picture_for)).apply {
+                // Asked before the photos, so that someone who only wants a new lock screen sees that this is the right place.
+                fun option(picture: Int, title: Int, to: Int) = row(this, picture, getString(title)) { where = to; choose() }
+                option(R.drawable.ic_picture, R.string.picture_for_both, WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK)
+                option(R.drawable.ic_home, R.string.picture_for_home, WallpaperManager.FLAG_SYSTEM)
+                option(R.drawable.ic_lock, R.string.picture_for_lock, WallpaperManager.FLAG_LOCK)
+                note(this, getString(R.string.picture_for_more))
+            }
             return
         }
         // All screens at the same scale, standing on the same line.

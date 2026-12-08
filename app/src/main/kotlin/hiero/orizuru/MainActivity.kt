@@ -79,7 +79,7 @@ class MainActivity : Page() {
             }
             row(this, R.drawable.ic_grid, getString(R.string.choose_apps), count(R.plurals.apps, n)) { go(PickerActivity::class.java) }
         }
-        group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), if (Screens.of(context).size > 1) getString(R.string.wallpaper_both) else getString(R.string.wallpaper_one)) { go(WallpaperActivity::class.java) } }
+        group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.choose_wallpaper_more)) { go(WallpaperActivity::class.java) } }
         // Nothing to do for someone who already uses it.
         if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) group(getString(R.string.home_screen)).apply {
             row(this, R.drawable.ic_play, getString(R.string.try_home)) { go(HomeActivity::class.java) }

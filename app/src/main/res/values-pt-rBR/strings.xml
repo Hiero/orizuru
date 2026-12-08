@@ -87,8 +87,7 @@
     <string name="drawer">Gaveta</string>
     <string name="wallpaper">Papel de parede</string>
     <string name="choose_wallpaper">Escolher um papel de parede</string>
-    <string name="wallpaper_both">Uma imagem que serve nas duas telas</string>
-    <string name="wallpaper_one">Enquadrado no que importa</string>
+    <string name="choose_wallpaper_more">Para a tela inicial, a de bloqueio ou ambas</string>
     <string name="home_screen">Tela inicial</string>
     <string name="try_home">Experimentar a tela inicial</string>
     <string name="use_home">Usar como app de início</string>
@@ -152,9 +151,11 @@
     <string name="picture_unreadable">Não foi possível ler esta imagem</string>
     <string name="picture_size">%1$d x %2$d</string>
     <string name="picture_size_soft">%1$d x %2$d. Ampliada %3$.1f vezes, então vai parecer menos nítida.</string>
-    <string name="choose_picture">Escolher uma imagem</string>
-    <string name="choose_picture_both">Para as duas telas</string>
-    <string name="choose_picture_one">A parte importante é encontrada para você</string>
+    <string name="picture_for">Escolher uma imagem para</string>
+    <string name="picture_for_both">Tela inicial e de bloqueio</string>
+    <string name="picture_for_home">Só a tela inicial</string>
+    <string name="picture_for_lock">Só a tela de bloqueio</string>
+    <string name="picture_for_more">Você ainda pode mudar isso antes de definir.</string>
     <string name="screen">Tela</string>
     <string name="cover_screen">Tela externa</string>
     <string name="inner_screen">Tela interna</string>

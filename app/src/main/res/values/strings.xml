@@ -104,8 +104,7 @@
     <string name="drawer">Drawer</string>
     <string name="wallpaper">Wallpaper</string>
     <string name="choose_wallpaper">Choose a wallpaper</string>
-    <string name="wallpaper_both">One picture that fits both screens</string>
-    <string name="wallpaper_one">Framed around what matters</string>
+    <string name="choose_wallpaper_more">For the home screen, the lock screen or both</string>
     <string name="home_screen">Home screen</string>
     <string name="try_home">Try the home screen</string>
     <string name="use_home">Use it as the home app</string>
@@ -177,9 +176,12 @@
     <string name="picture_size">%1$d x %2$d</string>
     <!-- The same, and how many times it is enlarged -->
     <string name="picture_size_soft">%1$d x %2$d. Enlarged %3$.1f times, so it will look soft.</string>
-    <string name="choose_picture">Choose a picture</string>
-    <string name="choose_picture_both">For both screens</string>
-    <string name="choose_picture_one">The important part is found for you</string>
+    <!-- The title above the next three, which lead to the photos -->
+    <string name="picture_for">Choose a picture for</string>
+    <string name="picture_for_both">Home and lock screen</string>
+    <string name="picture_for_home">Only the home screen</string>
+    <string name="picture_for_lock">Only the lock screen</string>
+    <string name="picture_for_more">You can change this again before you set it.</string>
     <string name="screen">Screen</string>
     <!-- The outer and the large screen of a foldable phone -->
     <string name="cover_screen">Cover screen</string>
