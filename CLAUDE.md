@@ -7,6 +7,7 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
 - `./gradlew testDebugUnitTest assembleDebug` with JDK 21. Log tag: Orizuru.
 - Releases are signed with the key in ORIZURU_KEYSTORE / ORIZURU_KEYSTORE_PASSWORD (`app/build.gradle.kts`). A version tag makes the release (`release.yml`).
 - `site/` is the website and `wiki/` the wiki; both are published from main. Keep them in step with the app's texts.
+  The website is in English (`site/index.html`) and Brazilian Portuguese (`site/pt-br/index.html`), with a shared `style.css`: change both texts together.
 
 ## Rules
 - No feature may need a PC, adb or root. Only permissions that can be given on the phone itself. No internet permission, no accessibility service.
