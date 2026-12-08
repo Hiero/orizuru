@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Usage](Usage)
+- [Privacy and Permissions](Privacy-and-Permissions)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)

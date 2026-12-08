@@ -1,0 +1,8 @@
+/build
+/app/build
+/.gradle
+/local.properties
+/private
+/CLAUDE.local.md
+*.apk
+.kotlin

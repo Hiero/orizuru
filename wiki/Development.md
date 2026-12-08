@@ -1,0 +1,29 @@
+# Development
+
+## Build
+
+You need JDK 21 and the Android SDK (platform 35). Set `ANDROID_HOME` to the SDK, or put `sdk.dir=` in `local.properties`.
+
+```sh
+git clone https://github.com/Hiero/orizuru
+cd orizuru
+./gradlew testDebugUnitTest assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+A build of your own has a different signature from the releases, so save your layout and uninstall the release first.
+
+## How it works
+
+- **Home and drawer** are one activity, `HomeActivity`. It handles size changes itself, so an open drawer survives folding.
+- **The bar** is a "display over other apps" window that belongs to `BarService`.
+- **`Placement`** decides where everything goes. It measures in dp from the bottom and the chosen side, never in percent, so that both screens feel the same.
+- **`Screens`** learns the size of each screen when it sees it. Two shapes make a foldable.
+- **`Framing`** finds the important part of a picture, and **`Tones`** makes readable colors from it.
+- **`ReadingsService`** runs through Porter and returns the CPU and GPU readings.
+
+`CLAUDE.md` has the rules the code follows and the reasons for them.
+
+## Contributing
+
+Issues and pull requests are welcome, above all from other foldables. Say which phone you tested on. The parts without Android code have unit tests; please keep them passing.

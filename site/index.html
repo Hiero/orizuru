@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orizuru, an Android launcher with an empty home screen</title>
+<meta name="description" content="An empty home screen, a drawer with only your apps, and a bar over any app. The same on both screens of a foldable. Free and open source.">
+<link rel="icon" href="media/icon.svg">
+<style>
+  :root {
+    --night: #0b1620; --deep: #0f1e2b; --card: #1b2d3c; --line: #2b4154;
+    --ink: #f3f6f9; --soft: #a9bac9; --ice: #9ccbfb; --violet: #9ccbfb;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 17px/1.6 var(--sans); }
+  a { color: var(--ice); }
+  a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.015em; }
+  h1 { font-size: clamp(2rem, 3.9vw, 2.9rem); font-weight: 750; }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  p { margin: 0 0 1em; }
+  .soft { color: var(--soft); }
+
+  header { position: sticky; top: 0; z-index: 2; background: #000; }
+  header .wrap { display: flex; align-items: center; gap: 8px; height: 56px; }
+  header a { text-decoration: none; color: var(--ink); padding: 5px 14px; border-radius: 18px; font-size: .95rem; }
+  header a:hover { background: var(--card); }
+  header .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; padding-left: 0; margin-right: auto; }
+  header .brand:hover { background: none; }
+  header .brand img { width: 32px; }
+  @media (max-width: 620px) { header .opt { display: none; } }
+
+  .hero { background: radial-gradient(90% 80% at 72% 18%, #1f5a86 0, #12304a 42%, var(--night) 78%); padding: 72px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+  .lead { font-size: 1.2rem; color: #cfdef5; margin: 20px 0 28px; max-width: 32em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { padding: 12px 22px; border-radius: 24px; font-weight: 650; text-decoration: none; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  .btn.main { background: var(--violet); border-color: var(--violet); color: #101014; }
+  .btn:hover { filter: brightness(1.12); }
+  .hero small { display: block; margin-top: 20px; color: var(--soft); }
+
+  .phones { display: flex; align-items: center; gap: 16px; }
+  .phones img { border-radius: 18px; border: 6px solid #05090d; box-shadow: 0 24px 60px rgb(0 0 0 / 45%); min-width: 0; }
+  .phones .cover { width: 30.5%; }
+  .phones .inner { width: 67%; }
+
+  section { padding: 80px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 64px; }
+  .row.flip { grid-template-columns: 1fr 1fr; }
+  .row.flip > :first-child { order: 2; }
+  .row > img { border-radius: 18px; border: 1px solid var(--line); width: 300px; justify-self: center; }
+  .row > img.wide { width: 100%; }
+  kbd { font: 600 .85em var(--sans); background: #2b3a5c; border-radius: 8px; padding: 2px 9px; white-space: nowrap; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 72px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .more p { margin: 0; color: var(--soft); }
+
+  .deep { background: var(--deep); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .two > *, .row > * { min-width: 0; }
+  ol, ul { padding-left: 1.25em; margin: 18px 0; }
+  li { margin-bottom: 10px; }
+  pre { background: #05070d; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font: 14.5px/1.6 var(--mono); margin: 18px 0; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--soft); font-size: .92rem; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 880px) {
+    .hero { padding: 44px 0 60px; }
+    .hero .wrap, .row, .row.flip, .two, .more { grid-template-columns: 1fr; gap: 28px; }
+    .row.flip > :first-child { order: 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="media/icon.svg" alt="">Orizuru</a>
+    <a class="opt" href="#features">Features</a>
+    <a class="opt" href="#install">Install</a>
+    <a href="https://github.com/Hiero/orizuru/wiki">Docs</a>
+    <a href="https://github.com/Hiero/orizuru">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>An empty home screen.<br>Everything one swipe away.</h1>
+        <p class="lead">Orizuru is an Android launcher that shows your wallpaper and nothing else. Swipe up for your apps, or in from the edge for a bar that works over any app. Fold or unfold your phone, and it all stays in the same place.</p>
+        <div class="buttons">
+          <a class="btn main" href="https://github.com/Hiero/orizuru/releases/latest">Download the APK</a>
+          <a class="btn" href="https://github.com/Hiero/orizuru/wiki/Usage">How to use it</a>
+        </div>
+        <small>For any phone with Android 15 or newer. Free and open source.</small>
+      </div>
+      <div class="phones">
+        <img class="cover" src="media/drawer.webp" width="756" height="1464" alt="Cover screen of a foldable with the drawer open">
+        <img class="inner" src="media/inner-drawer.webp" width="1546" height="1288" alt="Inner screen with the same drawer, the same size, in the same corner">
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Only what you use</h2>
+      <div class="row">
+        <div>
+          <h3>A drawer you fill yourself</h3>
+          <p class="soft">Choose the apps you want to see and put them in your order. All the others are still there when you search. Hold an app to move it or to see its options.</p>
+        </div>
+        <img src="media/menu.webp" width="756" height="1464" loading="lazy" alt="The options of an app in the drawer, opened beside its icon">
+      </div>
+      <div class="row flip">
+        <div>
+          <h3>A bar over any app</h3>
+          <p class="soft">Swipe in from the edge for your favorite apps, the clock, battery, RAM, network speed, notifications, flashlight and volume. You decide what is on it, in which order, and on which side.</p>
+        </div>
+        <img src="media/over-app.webp" width="756" height="1464" loading="lazy" alt="The bar open over the Clock app">
+      </div>
+      <div class="row">
+        <div>
+          <h3>One picture, both screens</h3>
+          <p class="soft">Pick a wallpaper and Orizuru frames its important part for the cover and the inner screen. Tap what matters most if you see it differently. The colors of the launcher follow the picture.</p>
+        </div>
+        <img src="media/wallpaper.webp" width="756" height="1464" loading="lazy" alt="The wallpaper page with previews of both screens">
+      </div>
+      <div class="row flip">
+        <div>
+          <h3>Made for folding</h3>
+          <p class="soft">There is one layout, not two. Icons keep their size, their order and their distance from your thumb, and the bigger screen shows more of your wallpaper.</p>
+        </div>
+        <img class="wide" src="media/inner-bar.webp" width="1546" height="1288" loading="lazy" alt="The bar on the inner screen of a foldable">
+      </div>
+      <div class="more">
+        <div><h3>Not only for foldables</h3><p>On a phone with one screen, Orizuru is simply a quiet launcher.</p></div>
+        <div><h3>Nothing leaves your phone</h3><p>It has no internet permission, no ads and no account.</p></div>
+        <div><h3>Easy to leave</h3><p>Your old launcher stays installed. Choose it again in Android's settings whenever you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="deep">
+    <div class="wrap two">
+      <div>
+        <h2>Get started</h2>
+        <ol class="soft">
+          <li>Install the APK from the <a href="https://github.com/Hiero/orizuru/releases/latest">latest release</a>.</li>
+          <li>Open Orizuru. A short guided setup helps you choose your apps and turn on the bar.</li>
+          <li>Make it your home app on the last page, or try it first.</li>
+        </ol>
+        <p><a href="https://github.com/Hiero/orizuru/wiki/Installation">The install guide</a></p>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <ul class="soft">
+          <li><strong>Tested on a Galaxy Z Fold6.</strong> It was also tried on an emulated Pixel Fold and an emulated small phone. Other models should work.</li>
+          <li><strong>No root and no PC needed.</strong> The bar needs permission to display over other apps.</li>
+          <li><strong>It is an early version.</strong> If something is wrong on your phone, <a href="https://github.com/Hiero/orizuru/issues">tell us</a>.</li>
+        </ul>
+        <p><a href="https://github.com/Hiero/orizuru/wiki/Privacy-and-Permissions">What each permission is for</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/Hiero/orizuru/wiki">Documentation</a> · <a href="https://github.com/Hiero/orizuru/issues">Report a problem</a> · <a href="https://github.com/Hiero/orizuru/blob/main/LICENSE">GPL-3.0-or-later</a>, without any warranty</p>
+    <p>Wallpaper in the pictures: M45 The Pleiades. Credit: <a href="https://esahubble.org/projects/fits_liberator/fitsimages/davidedemartin_5/">Davide De Martin &amp; the ESA/ESO/NASA Photoshop FITS Liberator</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
+    <p>Developed with the help of AI coding assistants and tested on a real phone. The icon was drawn with AI too.</p>
+    <p>Not affiliated with Samsung or Google.</p>
+  </div>
+</footer>
+</body>
+</html>

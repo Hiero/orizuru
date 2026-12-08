@@ -1,0 +1,31 @@
+# Orizuru: notes for Claude
+
+Android launcher (Kotlin, plain Views, package hiero.orizuru, Android 15+). Empty home screen, drawer with only the chosen apps,
+bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other phones only on emulators.
+
+## Build
+- `./gradlew testDebugUnitTest assembleDebug` with JDK 21. Log tag: Orizuru.
+- Releases are signed with the key in ORIZURU_KEYSTORE / ORIZURU_KEYSTORE_PASSWORD (`app/build.gradle.kts`). A version tag makes the release (`release.yml`).
+- `site/` is the website and `wiki/` the wiki; both are published from main. Keep them in step with the app's texts.
+
+## Rules
+- No feature may need a PC, adb or root. Only permissions that can be given on the phone itself. No internet permission, no accessibility service.
+- One layout for both screens. `Placement` (pure, unit tested) measures in dp from the bottom and the chosen side, never in percent.
+- CPU / GPU only through the optional Porter helper (`ReadingsService`: fixed readings, no commands). Unknown values show "–", never an estimate.
+  Readings are taken only while the bar is open.
+- The home role sits on the disabled alias `.Home`, enabled when the user asks for it: a new home candidate can make Android forget the default.
+- Settings pages extend `Page` (`row`, `switch`, `slider`, `choice`, `pill`, `ask`), all menus are `Menu`. No stock dialogs or buttons.
+- Menus never cover their icon (`Placement.beside`).
+- Colors come from `Palette` / `Tones`, never from `system_neutral*` / `system_accent*` directly. `getWallpaperColors` can be null (Samsung), so the
+  picker stores the picture's color with the wallpaper's id.
+
+## Good to know
+- `Notices` counts notifications only when the open bar asks, and never reads their text. Without the access there is only the bell.
+- `Screens` learns each screen's size when it is seen: two shapes = foldable, one = normal phone.
+- Samsung keeps one wallpaper per screen: the public `setBitmap(.., which)` accepts FLAG_SYSTEM / FLAG_LOCK combined with 4 (inner) or 16 (cover).
+  Elsewhere the cover shows the middle of the main wallpaper (`Screen.follows`, seen on an emulated Pixel Fold with Android 15).
+- `SetupActivity` has the home role last, because Android leaves the page when the home app changes.
+- `Restarts`: after 4 starts without a clean end in 2 minutes the bar stays off.
+- `Backup` files from before `numberColors` existed must still load.
+- Android hides the bar over its Settings app. Don't test it there.
+- Emulated foldable: `cmd device_state state 0` / `2` folds and unfolds; `screencap` needs `-d <display id>`.

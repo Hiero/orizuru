@@ -1,0 +1,37 @@
+# Troubleshooting
+
+**The bar doesn't open over some screens.**
+Android hides such bars on the lock screen, in its own settings, on permission questions, and in apps that ask for it, such as some banking apps. This is a protection, and Orizuru doesn't work around it.
+
+**Android says "Restricted setting" or a permission can't be turned on.**
+Android can block some permissions for apps that were not installed from a store. Open Android's page about Orizuru (**App info**), tap the three dots at the top, choose **Allow restricted settings**, then try again.
+
+**The bell shows no number.**
+There are no notifications to count, or Orizuru has no notification access. See [Usage](Usage#notifications).
+
+**The bar disappears after a while.**
+Some phones close apps in the background to save battery. In Android's settings for Orizuru, set the battery use to **Unrestricted**.
+
+**The swipe goes back instead of opening the bar.**
+Start on the handle. Above and below it, the edge still belongs to Android's Back gesture. You can make the handle longer, move it or make it more visible under **Arrange the bar**.
+
+**Another edge panel opens.**
+Samsung's Edge panel uses the same place. Turn it off, or put Orizuru's handle on the other side.
+
+**The bar turned itself off.**
+If it stops several times within two minutes, it stays off. Turn it on again in the settings. If it keeps happening, please report it.
+
+**CPU, GPU or temperature show "–".**
+Porter isn't running, Orizuru isn't allowed in it, or your phone doesn't offer that reading. See [Usage](Usage#cpu-and-gpu-optional).
+
+**The colors don't match the wallpaper.**
+Some phones don't tell apps the colors of a wallpaper that was set elsewhere. Set it with Orizuru's own picker.
+
+## Known limits
+
+- No widgets, folders, notification dots or work profile
+- English only
+
+## Report a problem
+
+[Open an issue](https://github.com/Hiero/orizuru/issues) with your phone's model, its Android version and what you did. For a foldable, say which screen it was on.

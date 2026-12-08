@@ -1,0 +1,43 @@
+package hiero.orizuru
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BackupTest {
+    private val b = Backup(listOf("a.b/.Main", "c/c.Shell\$Home"), listOf("clock", "app:a.b/.Main", "line", "drawer"), Side.LEFT,
+        mapOf(BarPrefs.Number.BOTTOM to 362, BarPrefs.Number.OPACITY to 15), 0xFF16213A.toInt())
+
+    @Test fun readsWhatItWrites() {
+        assertEquals(b, Backup.parse(b.format()))
+        assertEquals(b.copy(color = null), Backup.parse(b.copy(color = null).format()))
+    }
+
+    @Test fun numberColorsAreOptional() {
+        assertNull(Backup.parse(b.format())!!.levels) // files from before they existed
+        val l = b.copy(levels = Levels().with(Level.CPU, true, 90))
+        assertEquals(l.levels!!.limits(Level.CPU), Backup.parse(l.format())!!.levels!!.limits(Level.CPU))
+    }
+
+    @Test fun refusesOtherFiles() {
+        assertNull(Backup.parse(""))
+        assertNull(Backup.parse("hello"))
+        assertNull(Backup.parse("{}"))
+        assertNull(Backup.parse(b.format().replace("\"orizuru\": 1", "\"orizuru\": 99")))
+    }
+
+    @Test fun leavesOutWhatMakesNoSense() {
+        val odd = b.copy(picked = b.picked + "no app", items = b.items + "weather" + "app:", numbers = mapOf(BarPrefs.Number.OPACITY to 900))
+        assertEquals(b.copy(numbers = mapOf(BarPrefs.Number.OPACITY to 100)), Backup.parse(odd.format()))
+    }
+
+    @Test fun stopsAfterManyFailures() {
+        val now = 10_000_000L
+        assertTrue(Restarts.allowed(emptyList(), now))
+        assertTrue(Restarts.allowed(listOf(now - 3, now - 2, now - 1), now))
+        assertFalse(Restarts.allowed(listOf(now - 4, now - 3, now - 2, now - 1), now))
+        assertTrue(Restarts.allowed(List(9) { now - Restarts.WINDOW - 1 }, now))
+    }
+}
