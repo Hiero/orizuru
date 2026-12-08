@@ -46,7 +46,7 @@ Segure algo na barra, ou abra **Organizar a barra** nas configurações, para mu
 
 ### Notificações
 
-O sino abre as notificações. Para ver quantas são, abra **Contar as notificações** nas configurações e permita o Orizuru na página do Android. As permanentes, como um download em andamento, não são contadas.
+O sino abre as notificações. Para ver quantas são, você precisa da [versão com a contagem de notificações](Instalação#a-versão-com-a-contagem-de-notificações). Nela, abra **Contar as notificações** nas configurações e permita o Orizuru na página do Android. As permanentes, como um download em andamento, não são contadas.
 
 ## Papel de parede
 

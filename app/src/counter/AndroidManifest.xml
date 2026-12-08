@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the "counter" flavor: Play Protect can block a downloaded APK that declares notification access. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Optional: counts the notifications for the bar. Only Android can bind it, after the user allowed it. -->
+        <service
+            android:name=".Notices"
+            android:exported="true"
+            android:label="Orizuru"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+        </service>
+    </application>
+</manifest>

@@ -11,8 +11,8 @@ android {
         applicationId = "hiero.orizuru"
         minSdk = 35
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.3.0"
+        versionCode = 6
+        versionName = "0.3.1"
     }
     // Release builds are signed with the key in ORIZURU_KEYSTORE (a .jks file) and ORIZURU_KEYSTORE_PASSWORD, taken from the environment
     // or ~/.gradle/gradle.properties. One key for every release lets a new APK install over the old one.
@@ -28,7 +28,21 @@ android {
     buildTypes {
         release { signingConfig = signingConfigs.findByName("release") }
     }
-    buildFeatures { aidl = true }
+    // The same app twice, with the same id and key, so that one installs over the other. Only "counter" declares notification access
+    // (src/counter/AndroidManifest.xml), because Play Protect can block a downloaded APK that does.
+    flavorDimensions += "notifications"
+    productFlavors {
+        create("standard") {
+            dimension = "notifications"
+            isDefault = true
+            buildConfigField("boolean", "COUNTS", "false")
+        }
+        create("counter") {
+            dimension = "notifications"
+            buildConfigField("boolean", "COUNTS", "true")
+        }
+    }
+    buildFeatures { aidl = true; buildConfig = true }
     // Every values-<language> folder appears by itself under Android's "App languages".
     androidResources { generateLocaleConfig = true }
     // A translation may have gaps: they are shown in English. LanguagesTest checks the rest.

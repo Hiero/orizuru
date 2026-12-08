@@ -7,11 +7,13 @@ You need JDK 21 and the Android SDK (platform 35). Set `ANDROID_HOME` to the SDK
 ```sh
 git clone https://github.com/Hiero/orizuru
 cd orizuru
-./gradlew testDebugUnitTest assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+./gradlew testStandardDebugUnitTest assembleDebug
+adb install -r app/build/outputs/apk/standard/debug/app-standard-debug.apk
 ```
 
 A build of your own has a different signature from the releases, so save your layout and uninstall the release first.
+
+This builds two versions: `standard`, and `counter` with the [notification count](Installation#the-version-with-the-notification-count).
 
 ## How it works
 

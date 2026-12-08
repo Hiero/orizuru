@@ -13,7 +13,7 @@ import android.widget.Toast
 /** What counting needs to know about one notification. */
 data class Notice(val group: String, val summary: Boolean, val clearable: Boolean, val hidden: Boolean = false)
 
-/** Counts the notifications for the bar, only when the open bar asks. Optional: the user gives the access on an Android page. */
+/** Counts the notifications for the bar, only when the open bar asks. Only in the "counter" flavor, where the user gives the access on an Android page. */
 class Notices : NotificationListenerService() {
     override fun onListenerConnected() { live = this }
     override fun onListenerDisconnected() { live = null }
@@ -32,7 +32,10 @@ class Notices : NotificationListenerService() {
         @Volatile private var live: Notices? = null
         private fun me(c: Context) = ComponentName(c, Notices::class.java)
 
-        fun allowed(c: Context) = c.getSystemService(NotificationManager::class.java).isNotificationListenerAccessGranted(me(c))
+        fun allowed(c: Context) = BuildConfig.COUNTS && c.getSystemService(NotificationManager::class.java).isNotificationListenerAccessGranted(me(c))
+
+        /** This flavor can count, but the user has not allowed it. */
+        fun missing(c: Context) = BuildConfig.COUNTS && !allowed(c)
 
         /** Lasting ones, such as a running download, don't count. Nor does the summary of a group whose notifications are there. */
         fun count(all: List<Notice>): Int {

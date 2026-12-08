@@ -1,5 +1,8 @@
 # Troubleshooting
 
+**Play Protect says "App blocked to protect your device".**
+This can happen with Orizuru 0.3.0 or older, and with the [version with the notification count](Installation#the-version-with-the-notification-count). Use the normal version, from 0.3.1 on. If that one is blocked too, please [open an issue](https://github.com/Hiero/orizuru/issues).
+
 **The bar doesn't open over some screens.**
 Android hides such bars on the lock screen, in its own settings, on permission questions, and in apps that ask for it, such as some banking apps. This is a protection, and Orizuru doesn't work around it.
 
@@ -7,7 +10,7 @@ Android hides such bars on the lock screen, in its own settings, on permission q
 Android can block some permissions for apps that were not installed from a store. Open Android's page about Orizuru (**App info**), tap the three dots at the top, choose **Allow restricted settings**, then try again.
 
 **The bell shows no number.**
-There are no notifications to count, or Orizuru has no notification access. See [Usage](Usage#notifications).
+Only the version with the notification count shows one. There, either there are no notifications to count, or Orizuru has no notification access. See [Usage](Usage#notifications).
 
 **The bar disappears after a while.**
 Some phones close apps in the background to save battery. In Android's settings for Orizuru, set the battery use to **Unrestricted**.

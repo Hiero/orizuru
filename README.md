@@ -33,7 +33,7 @@ It is an early version, so expect rough edges.
 
 ## Quick start
 
-1. Download the APK from the [latest release](../../releases/latest) and install it.
+1. Download the APK from the [latest release](../../releases/latest) and install it. Take the one without `notification-count` in its name ([what is the other one?](../../wiki/Installation#the-version-with-the-notification-count)).
 2. Open Orizuru. A short guided setup helps you choose your apps and turn on the bar.
 3. When you like it, make it your home app on the last page.
 

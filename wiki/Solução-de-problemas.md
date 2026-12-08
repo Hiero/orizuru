@@ -1,5 +1,8 @@
 # Solução de problemas
 
+**O Play Protect diz que o app foi bloqueado para proteger o dispositivo.**
+Isso pode acontecer com o Orizuru 0.3.0 ou mais antigo, e com a [versão com a contagem de notificações](Instalação#a-versão-com-a-contagem-de-notificações). Use a versão normal, a partir da 0.3.1. Se ela também for bloqueada, [abra uma issue](https://github.com/Hiero/orizuru/issues).
+
 **A barra não abre sobre algumas telas.**
 O Android esconde barras assim na tela de bloqueio, nas configurações dele, em pedidos de permissão e em apps que pedem isso, como alguns apps de banco. É uma proteção, e o Orizuru não tenta contorná-la.
 
@@ -7,7 +10,7 @@ O Android esconde barras assim na tela de bloqueio, nas configurações dele, em
 O Android pode bloquear algumas permissões para apps que não foram instalados por uma loja. Abra a página do Android sobre o Orizuru (**Informações do app**), toque nos três pontos no alto, escolha **Permitir configurações restritas** e tente de novo.
 
 **O sino não mostra nenhum número.**
-Não há notificações para contar, ou o Orizuru não tem acesso às notificações. Veja [Como usar](Como-usar#notificações).
+Só a versão com a contagem de notificações mostra um. Nela, ou não há notificações para contar, ou o Orizuru não tem acesso às notificações. Veja [Como usar](Como-usar#notificações).
 
 **A barra some depois de um tempo.**
 Alguns celulares fecham apps em segundo plano para economizar bateria. Nas configurações do Android para o Orizuru, mude o uso da bateria para **Sem restrições**.

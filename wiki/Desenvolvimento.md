@@ -7,11 +7,13 @@ Você precisa do JDK 21 e do SDK do Android (plataforma 35). Defina `ANDROID_HOM
 ```sh
 git clone https://github.com/Hiero/orizuru
 cd orizuru
-./gradlew testDebugUnitTest assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+./gradlew testStandardDebugUnitTest assembleDebug
+adb install -r app/build/outputs/apk/standard/debug/app-standard-debug.apk
 ```
 
 Um APK compilado por você tem uma assinatura diferente da das versões publicadas, então salve o seu layout e desinstale antes a versão publicada.
+
+Isso compila duas versões: `standard`, e `counter`, com a [contagem de notificações](Instalação#a-versão-com-a-contagem-de-notificações).
 
 ## Como funciona
 

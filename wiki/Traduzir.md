@@ -33,7 +33,7 @@ Não é preciso traduzir tudo. As linhas que você deixar de fora aparecem em in
 ## Conferir
 
 ```sh
-./gradlew testDebugUnitTest assembleDebug
+./gradlew testStandardDebugUnitTest assembleDebug
 ```
 
 Os testes apontam cada texto com nome errado, marcador faltando ou forma de plural faltando. Eles também rodam em todo pull request, então você pode deixar isso com o GitHub.

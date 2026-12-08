@@ -55,7 +55,7 @@ class EditActivity : Page() {
             if (info != null) addView(ImageView(context).apply { setImageDrawable(apps.icon(App(component!!, name))) })
             else if (part != null) addView(icon(picture(part), accent), FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
         }, LinearLayout.LayoutParams(dp(32), dp(32)))
-        val silent = part == Part.NOTICES && !Notices.allowed(context)
+        val silent = part == Part.NOTICES && Notices.missing(context)
         if (silent) setOnClickListener { Notices.ask(context) }
         addView(texts(name, if (part?.helper == true) getString(R.string.through_porter) else if (silent) getString(R.string.tap_to_count) else null, if (part == null && info == null) dim else ink),
             LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16) })

@@ -69,7 +69,7 @@ class MainActivity : Page() {
                 BarService.turn(context, it)
                 page.postDelayed({ if (!isDestroyed) show() }, 400)
             }
-            if (Part.NOTICES.id in BarPrefs(context).items && !Notices.allowed(context))
+            if (Part.NOTICES.id in BarPrefs(context).items && Notices.missing(context))
                 row(this, R.drawable.ic_bell, getString(R.string.count_notifications), getString(R.string.count_notifications_more)) { Notices.ask(context) }
             row(this, R.drawable.ic_arrange, getString(R.string.arrange_bar), getString(R.string.arrange_bar_more)) { go(EditActivity::class.java) }
         }

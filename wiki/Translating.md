@@ -33,7 +33,7 @@ You don't have to translate everything. Lines you leave out are shown in English
 ## Check it
 
 ```sh
-./gradlew testDebugUnitTest assembleDebug
+./gradlew testStandardDebugUnitTest assembleDebug
 ```
 
 The tests name every text with a wrong name, a missing placeholder or a missing plural form. They also run on every pull request, so you can let GitHub do it.

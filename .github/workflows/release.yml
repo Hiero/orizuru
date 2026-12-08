@@ -1,4 +1,4 @@
-# Publishes a release with the APK when a version tag (like v0.2.0) is pushed.
+# Publishes a release with both APKs when a version tag (like v0.2.0) is pushed.
 name: Release
 
 on:
@@ -31,9 +31,14 @@ jobs:
         run: |
           # Without the key every release would be signed differently and could not be installed over the last one.
           test -n "$ORIZURU_KEYSTORE" && test -n "$ORIZURU_KEYSTORE_PASSWORD"
-          ./gradlew --no-daemon testDebugUnitTest assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "orizuru-${GITHUB_REF_NAME}.apk"
+          ./gradlew --no-daemon testStandardDebugUnitTest assembleRelease
+          cp app/build/outputs/apk/standard/release/app-standard-release.apk "orizuru-${GITHUB_REF_NAME}.apk"
+          cp app/build/outputs/apk/counter/release/app-counter-release.apk "orizuru-${GITHUB_REF_NAME}-notification-count.apk"
       - uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
-          files: orizuru-${{ github.ref_name }}.apk
+          body: |
+            **Most people want `orizuru-${{ github.ref_name }}.apk`.** The `notification-count` APK also shows the number of notifications on the bar, but Play Protect may block it. [Which one?](https://github.com/Hiero/orizuru/wiki/Installation#the-version-with-the-notification-count)
+          files: |
+            orizuru-${{ github.ref_name }}.apk
+            orizuru-${{ github.ref_name }}-notification-count.apk

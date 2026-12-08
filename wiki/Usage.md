@@ -46,7 +46,7 @@ Hold something on the bar, or open **Arrange the bar** in the settings, to chang
 
 ### Notifications
 
-The bell opens the notifications. To see how many there are, open **Count the notifications** in the settings and allow Orizuru on Android's page. Lasting ones, such as a running download, are not counted.
+The bell opens the notifications. To see how many there are, you need the [version with the notification count](Installation#the-version-with-the-notification-count). There, open **Count the notifications** in the settings and allow Orizuru on Android's page. Lasting ones, such as a running download, are not counted.
 
 ## Wallpaper
 
