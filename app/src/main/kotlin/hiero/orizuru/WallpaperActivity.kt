@@ -117,7 +117,10 @@ class WallpaperActivity : Page() {
         }
         // All screens at the same scale, standing on the same line.
         val gap = dp(12)
-        val scale = minOf((minOf(dp(430), resources.displayMetrics.widthPixels) - dp(32) - gap) / screens.sumOf { it.size.w }.toFloat(), dp(330) / screens.maxOf { it.size.h }.toFloat())
+        // With one screen its preview is all there is to adjust, as large as it can be while the last button stays in sight.
+        val single = screens.size == 1
+        val tall = if (single) (scroll.height - dp(REST)).coerceIn(dp(220), dp(460)) else dp(330)
+        val scale = minOf((minOf(dp(430), resources.displayMetrics.widthPixels) - dp(32) - gap) / screens.sumOf { it.size.w }.toFloat(), tall / screens.maxOf { it.size.h }.toFloat())
         page.addView(LinearLayout(this).apply {
             gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
             screens.forEachIndexed { i, s ->
@@ -130,16 +133,21 @@ class WallpaperActivity : Page() {
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         page.addView(label(if (Screens.incomplete(this)) getString(R.string.adjust_incomplete) else if (screens.size == 1) getString(R.string.adjust_one)
             else if (screens.any { it.follows }) getString(R.string.adjust_together) else getString(R.string.adjust_each), 13f, dim).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        group(getString(R.string.tap_what_matters)).apply {
+        sharpness = label("", 13f, dim)
+        val buttons = LinearLayout(this).apply {
+            addView(pill(getString(R.string.automatic)) { framings.putAll(p.sketch.frames(screens)); changed() }, LinearLayout.LayoutParams(0, dp(44), 1f))
+            addView(pill(getString(R.string.other_picture)) { choose() }, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
+        }
+        if (single) {
+            page.addView(sharpness?.apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })
+            page.addView(buttons, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        } else group(getString(R.string.tap_what_matters)).apply {
+            // The whole picture shows how the screens share it.
             val w = minOf(dp(430), resources.displayMetrics.widthPixels) - dp(64)
             val fit = minOf(w / p.size.w.toFloat(), dp(260) / p.size.h.toFloat())
             addView(Whole(context, p).also { views += it }, LinearLayout.LayoutParams((p.size.w * fit).toInt(), (p.size.h * fit).toInt()).apply { gravity = Gravity.CENTER_HORIZONTAL; setMargins(0, dp(10), 0, dp(8)) })
-            sharpness = label("", 13f, dim).apply { setPadding(dp(18), 0, dp(18), dp(8)) }.also { addView(it) }
-            addView(LinearLayout(context).apply {
-                setPadding(dp(16), 0, dp(16), dp(10))
-                addView(pill(getString(R.string.automatic)) { framings.putAll(p.sketch.frames(screens)); changed() }, LinearLayout.LayoutParams(0, dp(44), 1f))
-                addView(pill(getString(R.string.other_picture)) { choose() }, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(8) })
-            })
+            addView(sharpness?.apply { setPadding(dp(18), 0, dp(18), dp(8)) })
+            addView(buttons.apply { setPadding(dp(16), 0, dp(16), dp(10)) })
         }
         group(getString(R.string.use_on)).apply {
             val home = WallpaperManager.FLAG_SYSTEM
@@ -228,5 +236,9 @@ class WallpaperActivity : Page() {
         }
     }
 
-    private companion object { const val PICK = 1 }
+    private companion object {
+        const val PICK = 1
+        /** Everything on the page except the preview of a single screen, in dp. */
+        const val REST = 455
+    }
 }

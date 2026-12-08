@@ -11,8 +11,8 @@ android {
         applicationId = "hiero.orizuru"
         minSdk = 35
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
     // Release builds are signed with the key in ORIZURU_KEYSTORE (a .jks file) and ORIZURU_KEYSTORE_PASSWORD, taken from the environment
     // or ~/.gradle/gradle.properties. One key for every release lets a new APK install over the old one.

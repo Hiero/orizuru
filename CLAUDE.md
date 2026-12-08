@@ -23,6 +23,7 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
   picker stores the picture's color with the wallpaper's id.
 
 ## Good to know
+- The wallpaper page has the whole picture with its outlines only for two screens. With one, the preview says it all (a tester found two views confusing).
 - `Notices` counts notifications only when the open bar asks, and never reads their text. Without the access there is only the bell.
 - `Screens` learns each screen's size when it is seen: two shapes = foldable, one = normal phone.
 - Samsung keeps one wallpaper per screen: the public `setBitmap(.., which)` accepts FLAG_SYSTEM / FLAG_LOCK combined with 4 (inner) or 16 (cover).

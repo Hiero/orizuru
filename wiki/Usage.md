@@ -37,10 +37,10 @@ The bell opens the notifications. To see how many there are, open **Count the no
 ## Wallpaper
 
 1. Open **Choose a wallpaper** in the settings and pick a picture.
-2. Orizuru looks for the important part and frames it for your screens. If it guessed wrong, tap what matters most, or drag and pinch the previews.
+2. Orizuru looks for the important part and frames it for your screens. If it guessed wrong, drag or pinch the preview.
 3. Choose where to use it, then **Set wallpaper**.
 
-On a foldable you see both screens. If one is missing, fold or unfold the phone once so that Orizuru can learn its size. Samsung foldables keep a separate picture for each screen, so you can adjust each one. On others, the cover screen shows the middle of the same picture, and both move together.
+On a foldable you see both screens, and the whole picture below them, where you can tap what matters most. If one is missing, fold or unfold the phone once so that Orizuru can learn its size. Samsung foldables keep a separate picture for each screen, so you can adjust each one. On others, the cover screen shows the middle of the same picture, and both move together.
 
 Orizuru's own colors follow the wallpaper. The rest of the phone keeps its colors.
 
