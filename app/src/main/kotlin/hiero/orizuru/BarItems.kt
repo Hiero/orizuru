@@ -49,7 +49,7 @@ object BarItems {
         return Triple(items.take(first), items.subList(first, end), items.drop(end))
     }
 
-    fun move(items: List<String>, from: Int, to: Int) = items.toMutableList().apply { add(to, removeAt(from)) }.toList()
+    fun <T> move(items: List<T>, from: Int, to: Int) = items.toMutableList().apply { add(to, removeAt(from)) }.toList()
 }
 
 /** The user's choices for the bar, the same for both screens. */

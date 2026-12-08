@@ -129,6 +129,66 @@
     <string name="apps_on_bar">Apps on the bar</string>
     <string name="apps_in_drawer">Apps in the drawer</string>
 
+    <!-- Categories in the drawer, shown as a row of tags -->
+    <string name="category">Category</string>
+    <string name="categories">Categories</string>
+    <string name="categories_more">Groups for the apps in the drawer</string>
+    <plurals name="categories">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+    <!-- The first tag above the search field: the apps without a category, or all apps. A short word. -->
+    <string name="category_main">Main</string>
+    <string name="category_all">All</string>
+    <!-- In a menu: take the app out of its category -->
+    <string name="category_none">No category</string>
+    <string name="category_new">New category</string>
+    <string name="category_new_more">Group the apps in your drawer, like with folders</string>
+    <string name="category_name">Name</string>
+    <!-- An example -->
+    <string name="category_name_hint">Games</string>
+    <string name="category_shown_as">Shown as</string>
+    <string name="category_edit">Change</string>
+    <string name="category_left">Move to the left</string>
+    <string name="category_right">Move to the right</string>
+    <!-- In the menu of an app -->
+    <string name="category_move">Move to a category</string>
+    <string name="category_empty">Nothing here yet. Hold an app in another category to move it here.</string>
+    <string name="category_first">The first category</string>
+    <string name="category_filter">Show all apps in it</string>
+    <!-- Below the switch, when it is on and when it is off -->
+    <string name="category_filter_on">The other categories are filters</string>
+    <string name="category_filter_off">Each app is only in its own category</string>
+    <string name="category_hint">In the drawer, hold an app to choose its category, or drag it onto one. Hold a category to change or move it.</string>
+    <string name="category_delete">Delete the category</string>
+    <!-- %1$s is the name of a category -->
+    <string name="category_delete_question">Delete “%1$s”?</string>
+    <!-- %1$s is the name of the first tag -->
+    <string name="category_delete_more">Its apps go back to “%1$s”.</string>
+    <string name="category_delete_filter">Its apps stay in “%1$s”.</string>
+    <string name="delete">Delete</string>
+    <!-- The pictures for a category, for screen readers -->
+    <string name="sign_home">Home</string>
+    <string name="sign_grid">Grid</string>
+    <string name="sign_star">Star</string>
+    <string name="sign_heart">Heart</string>
+    <string name="sign_game">Games</string>
+    <string name="sign_play">Videos</string>
+    <string name="sign_music">Music</string>
+    <string name="sign_picture">Pictures</string>
+    <string name="sign_camera">Camera</string>
+    <string name="sign_chat">Messages</string>
+    <string name="sign_person">People</string>
+    <string name="sign_book">Books</string>
+    <string name="sign_work">Work</string>
+    <string name="sign_money">Money</string>
+    <string name="sign_cart">Shopping</string>
+    <string name="sign_place">Places</string>
+    <string name="sign_food">Food</string>
+    <string name="sign_tools">Tools</string>
+    <string name="sign_globe">Internet</string>
+    <string name="sign_folder">Folder</string>
+
     <!-- Arranging the bar -->
     <string name="the_bar">The bar</string>
     <string name="bar_items">Items, from top to bottom</string>

@@ -21,6 +21,12 @@ class BackupTest {
         assertEquals(l.levels!!.limits(Level.CPU), Backup.parse(l.format())!!.levels!!.limits(Level.CPU))
     }
 
+    @Test fun categoriesAreOptional() {
+        assertNull(Backup.parse(b.format())!!.categories) // files from before 0.3.0
+        val c = b.copy(categories = Categories(true, Category("Tudo"), listOf(Category("Jogos", Sign.GAME, setOf("a.b/.Main")))))
+        assertEquals(c, Backup.parse(c.format()))
+    }
+
     @Test fun refusesOtherFiles() {
         assertNull(Backup.parse(""))
         assertNull(Backup.parse("hello"))

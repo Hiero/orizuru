@@ -29,7 +29,7 @@ Alguns celulares não informam aos apps as cores de um papel de parede definido 
 
 ## Limites conhecidos
 
-- Sem widgets, pastas, pontos de notificação ou perfil de trabalho
+- Sem widgets, pontos de notificação ou perfil de trabalho. No lugar de pastas, há [categorias](Como-usar#categorias).
 - Disponível em inglês e português do Brasil. [Você pode adicionar outro idioma](Traduzir).
 
 ## Relatar um problema

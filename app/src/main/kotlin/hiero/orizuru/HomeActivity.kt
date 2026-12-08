@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Point
 import android.graphics.drawable.GradientDrawable
@@ -37,6 +38,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -62,6 +64,9 @@ class HomeActivity : Activity() {
     private lateinit var grid: GridLayout
     private lateinit var empty: TextView
     private lateinit var search: EditText
+    private lateinit var tags: LinearLayout
+    private lateinit var tagRow: HorizontalScrollView
+    private var current = 0
     private var insetTop = 0
     private var insetBottom = 0
 
@@ -77,7 +82,7 @@ class HomeActivity : Activity() {
     private fun round(color: Int, radius: Int) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
     private val isOpen get() = drawer.visibility == View.VISIBLE
 
-    private val onPicked = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> if (key == "picked") show() }
+    private val onPicked = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> if (key == "picked" || key == "categories") show() }
     private val onPackages = object : LauncherApps.Callback() {
         private fun changed(pkg: String) { Apps.forget(pkg); load() }
         override fun onPackageRemoved(pkg: String, user: UserHandle) = changed(pkg)
@@ -195,6 +200,8 @@ class HomeActivity : Activity() {
                 override fun afterTextChanged(s: Editable?) { scroll.scrollTo(0, 0); show() }
             })
         }
+        tags = LinearLayout(this)
+        tagRow = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; visibility = View.GONE; addView(tags) }
         drawer = Drawer().apply {
             orientation = LinearLayout.VERTICAL
             background = round(surface, 28)
@@ -203,6 +210,7 @@ class HomeActivity : Activity() {
             setPadding(dp(PADDING), dp(PADDING), dp(PADDING), dp(PADDING))
             visibility = View.GONE
             addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+            addView(tagRow, LinearLayout.LayoutParams(-1, dp(TAGS)).apply { topMargin = dp(GAP) })
             addView(search, LinearLayout.LayoutParams(-1, dp(SEARCH)).apply { topMargin = dp(GAP) })
         }
         root = FrameLayout(this).apply { addView(drawer); setOnDragListener { _, e -> onDrag(e) } }
@@ -215,7 +223,7 @@ class HomeActivity : Activity() {
         val content = if (grid.childCount == 0) dp(CELL) else rows * dp(CELL)
         val size = windowManager.currentWindowMetrics.bounds
         val b = Placement(size.width(), size.height(), resources.displayMetrics.density, layout)
-            .drawer(content + dp(2 * PADDING + SEARCH + GAP), insetTop, insetBottom)
+            .drawer(content + dp(2 * PADDING + SEARCH + GAP + if (tagRow.visibility == View.VISIBLE) TAGS + GAP else 0), insetTop, insetBottom)
         drawer.layoutParams = FrameLayout.LayoutParams(b.width, b.height, Gravity.TOP or Gravity.LEFT).apply { leftMargin = b.x; topMargin = b.y }
         // On a screen narrower than the drawer the columns move together.
         val width = (b.width - dp(2 * PADDING)) / COLUMNS
@@ -238,7 +246,8 @@ class HomeActivity : Activity() {
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(search.windowToken, 0)
         drawer.animate().cancel()
         drawer.visibility = View.GONE
-        search.setText("")
+        current = 0
+        search.setText("") // also shows the first category again
     }
 
     private fun load() {
@@ -253,17 +262,76 @@ class HomeActivity : Activity() {
         val q = search.text.toString().trim()
         if (q.isNotEmpty()) return all.mapNotNull { a -> Order.rank(a.label, q)?.let { it to a } }.sortedBy { it.first }.map { it.second }
         val byKey = all.associateBy { it.key }
-        return apps.picked.mapNotNull { byKey[it] }
+        return apps.categories.shown(current, apps.picked).mapNotNull { byKey[it] }
     }
 
     private fun show() {
+        showTags()
         val list = results()
         grid.removeAllViews()
         list.forEach { a -> grid.addView(cell(a), GridLayout.LayoutParams().apply { width = dp(CELL); height = dp(CELL) }) }
         empty.visibility = if (list.isEmpty() && all.isNotEmpty()) View.VISIBLE else View.GONE
-        empty.text = if (search.text.isNotBlank()) getString(R.string.nothing_found) else getString(R.string.drawer_empty)
-        empty.setOnClickListener { if (search.text.isBlank()) go(Intent(this, PickerActivity::class.java)) }
+        val unused = apps.picked.isEmpty()
+        empty.text = getString(if (search.text.isNotBlank()) R.string.nothing_found else if (unused) R.string.drawer_empty else R.string.category_empty)
+        empty.setOnClickListener { if (search.text.isBlank() && unused) go(Intent(this, PickerActivity::class.java)) }
         place()
+    }
+
+    /** Only with categories, and not while searching, which always looks at all apps. */
+    private fun showTags() {
+        val c = apps.categories
+        current = current.coerceIn(0, c.own.size)
+        tagRow.visibility = if (c.own.isEmpty() || search.text.isNotBlank()) View.GONE else View.VISIBLE
+        tags.removeAllViews()
+        if (c.own.isNotEmpty()) c.tags.forEachIndexed { i, t ->
+            val color = if (i == current) ink else dim
+            val view = t.sign?.let { s -> ImageView(this).apply { setImageResource(s.picture); imageTintList = ColorStateList.valueOf(color) } }
+                ?: TextView(this).apply { text = c.label(context, i); textSize = 14f; gravity = Gravity.CENTER; setTextColor(color) }
+            view.contentDescription = c.label(this, i)
+            view.isSelected = i == current
+            view.background = tagBackground(i)
+            view.setPadding(dp(14), dp(if (t.sign == null) 0 else 8), dp(14), dp(if (t.sign == null) 0 else 8))
+            view.setOnClickListener { choose(i) }
+            view.setOnLongClickListener { tagOptions(i, view); true }
+            tags.addView(view, LinearLayout.LayoutParams(-2, -1).apply { marginEnd = dp(4) })
+        }
+        // It may be outside of the row after a swipe.
+        tagRow.post { tags.getChildAt(current)?.let { v -> if (v.left < tagRow.scrollX || v.right > tagRow.scrollX + tagRow.width) tagRow.smoothScrollTo(v.left - dp(24), 0) } }
+    }
+
+    private fun tagBackground(i: Int) = if (i == current) round(raised, TAGS / 2) else null
+
+    private fun choose(to: Int) {
+        if (to == current || to !in 0..apps.categories.own.size) return
+        val way = if (to > current) 1 else -1
+        current = to
+        scroll.scrollTo(0, 0)
+        show()
+        scroll.translationX = way * dp(36).toFloat()
+        scroll.alpha = 0f
+        scroll.animate().translationX(0f).alpha(1f).setDuration(140).start()
+    }
+
+    private fun tagOptions(i: Int, anchor: View) = menu(anchor, listOfNotNull(
+        getString(R.string.category_edit) to { open(CategoryActivity.edit(this, i)) },
+        if (i > 1) getString(R.string.category_left) to { shift(i, i - 1) } else null,
+        if (i > 0 && i < apps.categories.own.size) getString(R.string.category_right) to { shift(i, i + 1) } else null,
+        getString(R.string.categories) to { open(Intent(this, CategoriesActivity::class.java)) },
+    ))
+
+    /** The shown category stays the same one. */
+    private fun shift(from: Int, to: Int) {
+        if (current == from) current = to else if (current == to) current = from
+        apps.categories = apps.categories.move(from, to)
+    }
+
+    private fun categoryOptions(app: App, anchor: View) {
+        if (!anchor.isAttachedToWindow) return
+        val c = apps.categories
+        anchor.background = round(accent, 18)
+        menu(anchor, c.tags.indices.filter { it != c.of(app.key) }.map { i ->
+            (if (i == 0 && c.filter) getString(R.string.category_none) else c.label(this, i)) to { apps.categories = apps.categories.put(app.key, i) }
+        }.filter { c.own.isNotEmpty() } + (getString(R.string.category_new) to { open(CategoryActivity.new(this, app.key)) })) { anchor.background = null }
     }
 
     private fun cell(app: App) = LinearLayout(this).apply {
@@ -361,8 +429,28 @@ class HomeActivity : Activity() {
         return cells().firstOrNull { dragX - at[0] >= it.left && dragX - at[0] < it.right && y - at[1] >= it.top && y - at[1] < it.bottom }
     }
 
+    /** The tag that the floating icon touches, or -1. */
+    private fun targetTag(): Int {
+        if (tagRow.visibility != View.VISIBLE) return -1
+        val at = IntArray(2).also { tagRow.getLocationInWindow(it) }
+        if (dragX < at[0] || dragX >= at[0] + tagRow.width) return -1
+        if (dragY - dp(LIFT) < at[1] || dragY - dp(LIFT + ICON) >= at[1] + tagRow.height) return -1
+        tags.getLocationInWindow(at)
+        return (0 until tags.childCount).firstOrNull { i -> tags.getChildAt(i).let { dragX - at[0] >= it.left && dragX - at[0] < it.right } } ?: -1
+    }
+
     private var lifting: App? = null
-    private fun mark() = target().let { t -> cells().forEach { it.background = if (it === t && it.tag !== lifting) round(accent, 18) else null } }
+    private fun mark() {
+        val tag = targetTag()
+        val t = if (tag < 0) target() else null
+        cells().forEach { it.background = if (it === t && it.tag !== lifting) round(accent, 18) else null }
+        for (i in 0 until tags.childCount) tags.getChildAt(i).background = if (i == tag) round(accent, TAGS / 2) else tagBackground(i)
+    }
+    private fun unmark() {
+        scrollStep = 0
+        cells().forEach { it.background = null }
+        for (i in 0 until tags.childCount) tags.getChildAt(i).background = tagBackground(i)
+    }
 
     private fun onDrag(e: DragEvent): Boolean {
         val app = e.localState as? App ?: return false
@@ -373,13 +461,16 @@ class HomeActivity : Activity() {
                 val at = IntArray(2).also { scroll.getLocationInWindow(it) }
                 val icon = dragY - dp(LIFT + ICON / 2) - at[1]
                 val before = scrollStep
-                scrollStep = if (icon < dp(30)) -dp(5) else if (icon > scroll.height - dp(30)) dp(5) else 0
+                scrollStep = if (targetTag() >= 0) 0 else if (icon < dp(30)) -dp(5) else if (icon > scroll.height - dp(30)) dp(5) else 0
                 if (before == 0 && scrollStep != 0) scroll.postOnAnimation(autoScroll)
                 mark()
             }
-            DragEvent.ACTION_DROP -> (target()?.tag as? App)?.let { apps.picked = Order.move(apps.picked, app.key, it.key) }
-            DragEvent.ACTION_DRAG_EXITED -> { scrollStep = 0; cells().forEach { it.background = null } }
-            DragEvent.ACTION_DRAG_ENDED -> { scrollStep = 0; lifting = null; cells().forEach { it.background = null } }
+            DragEvent.ACTION_DROP -> targetTag().let { tag ->
+                if (tag >= 0) apps.categories = apps.categories.put(app.key, tag)
+                else (target()?.tag as? App)?.let { apps.picked = Order.move(apps.picked, app.key, it.key) }
+            }
+            DragEvent.ACTION_DRAG_EXITED -> unmark()
+            DragEvent.ACTION_DRAG_ENDED -> { lifting = null; unmark() }
         }
         return true
     }
@@ -405,6 +496,7 @@ class HomeActivity : Activity() {
             else getString(R.string.drawer_add) to { apps.picked = apps.picked + app.key },
             if (BarItems.app(app.key) in bar.items) getString(R.string.bar_remove) to { bar.items = bar.items - BarItems.app(app.key) }
             else getString(R.string.bar_add) to { bar.items = BarItems.mergeApps(bar.items, listOf(app.key), setOf(app.key)) },
+            if (app.key in apps.picked) getString(R.string.category_move) to { categoryOptions(app, anchor) } else null,
             getString(R.string.app_info) to { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))) },
             // Android asks before it does it.
             if (apps.removable(pkg)) getString(R.string.uninstall) to { open(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))) } else null,
@@ -427,13 +519,15 @@ class HomeActivity : Activity() {
         }
     }
 
-    /** Pulling it down closes it: from anywhere when the list is at its top, and always from the search field. */
+    /** Pulling it down closes it: from anywhere when the list is at its top, and always from the search field. Swiping the list sideways shows the next category. */
     @SuppressLint("ViewConstructor")
     private inner class Drawer : LinearLayout(this) {
         private val slop = ViewConfiguration.get(context).scaledTouchSlop
         private var x0 = 0f
         private var y0 = 0f
         private var allowed = false
+        private var sideways = false
+        private var inList = false
         private var speed: VelocityTracker? = null
 
         private fun track(e: MotionEvent) {
@@ -451,6 +545,8 @@ class HomeActivity : Activity() {
                     val down = e.rawY - y0
                     // A little earlier than the list, which would keep the touch.
                     if (allowed && lifting == null && down > slop * 0.8f && down > abs(e.rawX - x0)) return true
+                    val side = abs(e.rawX - x0)
+                    if (inList && tagRow.visibility == View.VISIBLE && lifting == null && side > slop && side > 1.5f * abs(down)) { sideways = true; return true }
                 }
             }
             return false
@@ -459,6 +555,8 @@ class HomeActivity : Activity() {
         private fun begin(e: MotionEvent) {
             x0 = e.rawX; y0 = e.rawY
             allowed = !scroll.canScrollVertically(-1) || e.y > scroll.bottom
+            inList = e.y <= scroll.bottom
+            sideways = false
             speed?.recycle()
             speed = VelocityTracker.obtain()
             track(e)
@@ -467,6 +565,10 @@ class HomeActivity : Activity() {
         @SuppressLint("ClickableViewAccessibility")
         override fun onTouchEvent(e: MotionEvent): Boolean {
             track(e)
+            if (sideways) {
+                if (e.actionMasked == MotionEvent.ACTION_UP && abs(e.rawX - x0) > dp(40)) choose(current + if (e.rawX < x0) 1 else -1)
+                return true
+            }
             val down = if (allowed) maxOf(0f, e.rawY - y0) else 0f
             when (e.actionMasked) {
                 MotionEvent.ACTION_MOVE -> translationY = down
@@ -499,6 +601,7 @@ class HomeActivity : Activity() {
         private const val LIFT = 28
         private const val PADDING = 14
         private const val SEARCH = 46
+        private const val TAGS = 38
         private const val GAP = 10
     }
 }

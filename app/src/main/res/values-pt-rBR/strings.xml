@@ -111,6 +111,58 @@
     <string name="apps_on_bar">Apps na barra</string>
     <string name="apps_in_drawer">Apps na gaveta</string>
 
+    <!-- Categories in the drawer, shown as a row of tags -->
+    <string name="category">Categoria</string>
+    <string name="categories">Categorias</string>
+    <string name="categories_more">Grupos para os apps da gaveta</string>
+    <plurals name="categories">
+        <item quantity="one">%1$d categoria</item>
+        <item quantity="other">%1$d categorias</item>
+    </plurals>
+    <string name="category_main">Principal</string>
+    <string name="category_all">Todos</string>
+    <string name="category_none">Sem categoria</string>
+    <string name="category_new">Nova categoria</string>
+    <string name="category_new_more">Agrupe os apps da gaveta, como em pastas</string>
+    <string name="category_name">Nome</string>
+    <string name="category_name_hint">Jogos</string>
+    <string name="category_shown_as">Mostrar como</string>
+    <string name="category_edit">Alterar</string>
+    <string name="category_left">Mover para a esquerda</string>
+    <string name="category_right">Mover para a direita</string>
+    <string name="category_move">Mover para uma categoria</string>
+    <string name="category_empty">Nada aqui ainda. Segure um app em outra categoria para movê-lo para cá.</string>
+    <string name="category_first">A primeira categoria</string>
+    <string name="category_filter">Mostrar todos os apps nela</string>
+    <string name="category_filter_on">As outras categorias são filtros</string>
+    <string name="category_filter_off">Cada app fica só na própria categoria</string>
+    <string name="category_hint">Na gaveta, segure um app para escolher a categoria dele, ou arraste-o até uma. Segure uma categoria para alterá-la ou movê-la.</string>
+    <string name="category_delete">Excluir a categoria</string>
+    <string name="category_delete_question">Excluir “%1$s”?</string>
+    <string name="category_delete_more">Os apps dela voltam para “%1$s”.</string>
+    <string name="category_delete_filter">Os apps dela continuam em “%1$s”.</string>
+    <string name="delete">Excluir</string>
+    <string name="sign_home">Início</string>
+    <string name="sign_grid">Grade</string>
+    <string name="sign_star">Estrela</string>
+    <string name="sign_heart">Coração</string>
+    <string name="sign_game">Jogos</string>
+    <string name="sign_play">Vídeos</string>
+    <string name="sign_music">Música</string>
+    <string name="sign_picture">Imagens</string>
+    <string name="sign_camera">Câmera</string>
+    <string name="sign_chat">Mensagens</string>
+    <string name="sign_person">Pessoas</string>
+    <string name="sign_book">Livros</string>
+    <string name="sign_work">Trabalho</string>
+    <string name="sign_money">Dinheiro</string>
+    <string name="sign_cart">Compras</string>
+    <string name="sign_place">Lugares</string>
+    <string name="sign_food">Comida</string>
+    <string name="sign_tools">Ferramentas</string>
+    <string name="sign_globe">Internet</string>
+    <string name="sign_folder">Pasta</string>
+
     <!-- Arranging the bar -->
     <string name="the_bar">A barra</string>
     <string name="bar_items">Itens, de cima para baixo</string>

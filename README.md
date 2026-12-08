@@ -17,7 +17,7 @@ An Android launcher with an empty home screen. Your apps are one swipe up, and a
 ## What it does
 
 - **An empty home screen:** only your wallpaper
-- **A drawer with the apps you choose,** in the order you choose. The search finds all the others.
+- **A drawer with the apps you choose,** in the order you choose, and in categories if you like. The search finds all the others.
 - **A bar over any app,** opened with a swipe from the edge: apps, clock, battery, RAM, network speed, free storage, notifications, flashlight and volume
 - **One layout for both screens of a foldable:** same order, same sizes, same distance from your thumb
 - **A wallpaper picker that frames one picture for both screens** around its important part

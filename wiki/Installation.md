@@ -30,7 +30,7 @@ Install the new APK over the old one. Your settings stay.
 
 ## Move to another phone
 
-**Save the layout** in the settings writes your drawer, bar, handle and colors to a file. **Load a layout** reads it on the other phone, and asks before it replaces anything. The wallpaper is not in the file.
+**Save the layout** in the settings writes your drawer with its categories, bar, handle and colors to a file. **Load a layout** reads it on the other phone, and asks before it replaces anything. The wallpaper is not in the file.
 
 ## Remove
 

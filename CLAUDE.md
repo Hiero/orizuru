@@ -30,6 +30,7 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
   Elsewhere the cover shows the middle of the main wallpaper (`Screen.follows`, seen on an emulated Pixel Fold with Android 15).
 - `SetupActivity` has the home role last, because Android leaves the page when the home app changes.
 - `Restarts`: after 4 starts without a clean end in 2 minutes the bar stays off.
-- `Backup` files from before `numberColors` existed must still load.
+- `Backup` files from before `numberColors` and `categories` existed must still load.
+- `Categories` (pure, unit tested) only says which app belongs where; the order is always the drawer's (`Apps.picked`). `Sign` ids are saved: never rename them.
 - Android hides the bar over its Settings app. Don't test it there.
 - Emulated foldable: `cmd device_state state 0` / `2` folds and unfolds; `screencap` needs `-d <display id>`.

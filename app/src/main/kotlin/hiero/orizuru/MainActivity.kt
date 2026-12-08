@@ -78,6 +78,8 @@ class MainActivity : Page() {
                 try { packageManager.getActivityInfo(ComponentName.unflattenFromString(k)!!, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
             }
             row(this, R.drawable.ic_grid, getString(R.string.choose_apps), count(R.plurals.apps, n)) { go(PickerActivity::class.java) }
+            val own = Apps(context).categories.own.size
+            row(this, R.drawable.ic_tag, getString(R.string.categories), if (own == 0) getString(R.string.categories_more) else count(R.plurals.categories, own)) { go(CategoriesActivity::class.java) }
         }
         group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.choose_wallpaper_more)) { go(WallpaperActivity::class.java) } }
         // Nothing to do for someone who already uses it.

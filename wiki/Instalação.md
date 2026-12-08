@@ -30,7 +30,7 @@ Instale o novo APK por cima do antigo. Suas configurações continuam.
 
 ## Mudar para outro celular
 
-**Salvar o layout**, nas configurações, grava a gaveta, a barra, a alça e as cores em um arquivo. **Carregar um layout** lê esse arquivo no outro celular, e pergunta antes de substituir qualquer coisa. O papel de parede não fica no arquivo.
+**Salvar o layout**, nas configurações, grava a gaveta com as categorias, a barra, a alça e as cores em um arquivo. **Carregar um layout** lê esse arquivo no outro celular, e pergunta antes de substituir qualquer coisa. O papel de parede não fica no arquivo.
 
 ## Remover
 

@@ -76,7 +76,11 @@ class Apps(private val ctx: Context) {
     /** The apps in the drawer, in the user's order. */
     var picked: List<String>
         get() = lines("picked")
-        set(v) = prefs.edit().putString("picked", v.joinToString("\n")).apply()
+        set(v) = prefs.edit().putString("picked", v.joinToString("\n")).putString("categories", categories.only(v).json().toString()).apply()
+
+    var categories: Categories
+        get() = Categories.parse(prefs.getString("categories", null))
+        set(v) = prefs.edit().putString("categories", v.json().toString()).apply()
 
     /** False until the user has confirmed a list once. */
     val chosen get() = prefs.contains("picked")
