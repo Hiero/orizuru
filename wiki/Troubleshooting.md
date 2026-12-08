@@ -1,5 +1,8 @@
 # Troubleshooting
 
+**Play Protect says "App scan recommended".**
+Google hasn't seen this version before. This is normal for a new app from outside the Play Store. Tap **Scan app**, and the installation can go on after the scan.
+
 **Play Protect says "App blocked to protect your device".**
 This can happen with Orizuru 0.3.0 or older, and with the [version with the notification count](Installation#the-version-with-the-notification-count). Use the normal version, from 0.3.1 on. If that one is blocked too, please [open an issue](https://github.com/Hiero/orizuru/issues).
 

@@ -1,5 +1,8 @@
 # Solução de problemas
 
+**O Play Protect recomenda verificar o app.**
+O Google ainda não conhece esta versão. Isso é normal para um app novo de fora da Play Store. Toque na opção de verificar o app, e a instalação pode continuar depois da verificação.
+
 **O Play Protect diz que o app foi bloqueado para proteger o dispositivo.**
 Isso pode acontecer com o Orizuru 0.3.0 ou mais antigo, e com a [versão com a contagem de notificações](Instalação#a-versão-com-a-contagem-de-notificações). Use a versão normal, a partir da 0.3.1. Se ela também for bloqueada, [abra uma issue](https://github.com/Hiero/orizuru/issues).
 
