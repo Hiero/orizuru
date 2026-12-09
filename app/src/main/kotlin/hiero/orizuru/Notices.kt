@@ -54,6 +54,7 @@ class Notices : NotificationListenerService() {
         fun text(n: Int?) = when { n == null || n <= 0 -> ""; n > 99 -> "99+"; else -> "$n" }
 
         fun ask(c: Context) {
+            Access.NOTICES.trying(c)
             val page = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, me(c).flattenToString())
             // Not every phone has the page for one app.
             listOf(page, Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)).firstOrNull {

@@ -56,7 +56,10 @@ class EditActivity : Page() {
             else if (part != null) addView(icon(picture(part), accent), FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
         }, LinearLayout.LayoutParams(dp(32), dp(32)))
         val silent = part == Part.NOTICES && Notices.missing(context)
-        if (silent) setOnClickListener { Notices.ask(context) }
+        if (silent) setOnClickListener {
+            if (!Access.NOTICES.tried(context)) Notices.ask(context)
+            else menu(this, listOf(getString(R.string.count_notifications) to { Notices.ask(context) }, getString(R.string.blocked) to { unblock() }))
+        }
         addView(texts(name, if (part?.helper == true) getString(R.string.through_porter) else if (silent) getString(R.string.tap_to_count) else null, if (part == null && info == null) dim else ink),
             LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16) })
         addView(icon(R.drawable.ic_close, dim).apply {

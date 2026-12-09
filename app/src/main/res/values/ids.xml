@@ -1,0 +1,5 @@
+<resources>
+    <item name="picker_icon" type="id" />
+    <item name="picker_name" type="id" />
+    <item name="picker_tick" type="id" />
+</resources>

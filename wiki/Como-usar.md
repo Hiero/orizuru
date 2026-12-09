@@ -16,7 +16,7 @@
 - **Segure um app sem mover** para ver as opções, como remover da gaveta, adicionar à barra ou desinstalar.
 - Puxe a gaveta para baixo para fechá-la.
 
-Escolha os apps nas configurações, em **Escolher apps**.
+Escolha os apps nas configurações, em **Escolher apps**. O botão no alto, à direita, alterna entre lista e blocos.
 
 ### Categorias
 
@@ -62,7 +62,7 @@ As cores do Orizuru acompanham o papel de parede. O resto do celular mantém as 
 
 O Android não deixa apps comuns lerem esses valores. O Orizuru pode obtê-los pelo [Porter](https://github.com/d4rken-org/porter), um app separado:
 
-1. Instale o Porter e inicie-o, seguindo as instruções dele.
+1. Instale o Porter e inicie-o. [Configurar o Porter](Configurar-o-Porter) mostra cada passo.
 2. Nas configurações do Orizuru, em **Leituras de CPU e GPU**, permita o Orizuru no Porter.
 3. Adicione **CPU**, **GPU** ou **Temperatura da CPU** à barra.
 

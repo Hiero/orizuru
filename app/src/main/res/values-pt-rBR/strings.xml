@@ -12,6 +12,8 @@
     <string name="not_chosen">Não selecionado</string>
     <string name="ticked">Marcado</string>
     <string name="not_ticked">Não marcado</string>
+    <string name="show_list">Mostrar em lista</string>
+    <string name="show_tiles">Mostrar em blocos</string>
     <string name="one_moment">Um momento…</string>
     <string name="cannot_open">Não foi possível abrir: %1$s</string>
     <plurals name="apps">
@@ -96,8 +98,17 @@
     <string name="porter_ready">Conectado</string>
     <string name="porter_allow">Permitir o Orizuru no Porter</string>
     <string name="porter_allow_more">O Porter está em execução, mas o Orizuru ainda não pode usá-lo</string>
-    <string name="porter_stopped">Não instalado ou não iniciado. Todo o resto funciona sem ele.</string>
-    <string name="porter_incompatible">Esta versão não é compatível com o Orizuru</string>
+    <string name="porter_missing">Não instalado. Toque para ver como configurar. Todo o resto funciona sem ele.</string>
+    <string name="porter_stopped">Ele não está em execução. Depois de reiniciar o celular, pode ser preciso iniciá-lo de novo.</string>
+    <string name="porter_open">Abrir o Porter</string>
+    <string name="porter_how">Como configurar o Porter</string>
+    <string name="porter_how_more">Abre o guia no navegador</string>
+    <string name="porter_incompatible">Esta versão não é compatível com o Orizuru. Toque para ver como configurar.</string>
+    <string name="porter_guide">https://github.com/Hiero/orizuru/wiki/Configurar-o-Porter</string>
+    <string name="blocked">O Android bloqueou?</string>
+    <string name="blocked_more">Se apareceu uma mensagem de acesso negado, toque aqui</string>
+    <string name="blocked_title">Permitir configurações restritas</string>
+    <string name="blocked_steps">O Android bloqueia algumas permissões para apps que não vêm de uma loja. Para permiti-las no Orizuru:\n\n1. Abra as informações do app com o botão abaixo.\n2. Toque nos três pontos no alto e em \"Permitir configurações restritas\".\n3. Volte aqui e ative a permissão de novo.\n\nNão há três pontos? Toque uma vez no botão cinza da permissão, feche a mensagem do Android e tente de novo.</string>
     <string name="help">Ajuda</string>
     <string name="setup">Configuração guiada</string>
     <string name="setup_more">Os primeiros passos de novo. Nada é redefinido.</string>
@@ -261,5 +272,5 @@
     <string name="setup_count">Contar as notificações na barra</string>
     <string name="setup_count_more">Opcional. Permita o Orizuru na página de acesso às notificações do Android. Nada sai deste celular.</string>
     <string name="setup_readings">CPU e GPU na barra</string>
-    <string name="setup_readings_more">Opcional, com o app separado Porter. Veja nas configurações.</string>
+    <string name="setup_readings_more">Opcional, com o app separado Porter. Toque para ver como configurar.</string>
 </resources>

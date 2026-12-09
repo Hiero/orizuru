@@ -34,5 +34,8 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
 - `Restarts`: after 4 starts without a clean end in 2 minutes the bar stays off.
 - `Backup` files from before `numberColors` and `categories` existed must still load.
 - `Categories` (pure, unit tested) only says which app belongs where; the order is always the drawer's (`Apps.picked`). `Sign` ids are saved: never rename them.
+- `Access`: Android refuses overlay, usage and notification access to downloaded APKs until "Allow restricted settings" in App info, and that menu only exists
+  after its refusal message was shown. Test: `appops set hiero.orizuru ACCESS_RESTRICTED_SETTINGS deny`, then tap the grey switch.
+- `porter_guide` in strings.xml points to the wiki page `Setting-up-Porter` / `Configurar-o-Porter`: never rename those pages.
 - Android hides the bar over its Settings app. Don't test it there.
 - Emulated foldable: `cmd device_state state 0` / `2` folds and unfolds; `screencap` needs `-d <display id>`.

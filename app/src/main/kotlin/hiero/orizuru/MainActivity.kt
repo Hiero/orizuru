@@ -4,7 +4,6 @@ import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -62,15 +61,18 @@ class MainActivity : Page() {
         page.removeAllViews()
         header("Orizuru")
         group(getString(R.string.bar)).apply {
-            if (!allowed) row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.overlay_more)) {
-                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
+            if (!allowed) {
+                row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.overlay_more)) { askOverlay() }
+                blocked(this, Access.OVERLAY)
             } else switch(this, R.drawable.ic_bar, getString(R.string.show_bar),
                 if (BarService.running) getString(R.string.bar_on) else if (BarService.failing(context)) getString(R.string.bar_off_failing) else getString(R.string.bar_off), BarService.running) {
                 BarService.turn(context, it)
                 page.postDelayed({ if (!isDestroyed) show() }, 400)
             }
-            if (Part.NOTICES.id in BarPrefs(context).items && Notices.missing(context))
+            if (Part.NOTICES.id in BarPrefs(context).items && Notices.missing(context)) {
                 row(this, R.drawable.ic_bell, getString(R.string.count_notifications), getString(R.string.count_notifications_more)) { Notices.ask(context) }
+                blocked(this, Access.NOTICES)
+            }
             row(this, R.drawable.ic_arrange, getString(R.string.arrange_bar), getString(R.string.arrange_bar_more)) { go(EditActivity::class.java) }
         }
         group(getString(R.string.drawer)).apply {
@@ -90,14 +92,21 @@ class MainActivity : Page() {
             }
         }
         group(getString(R.string.readings)).apply {
+            val porter = packageManager.getLaunchIntentForPackage("eu.darken.porter") // null: not installed
             val ask = { scope.launch {
-                if (!Helper.ask()) Toast.makeText(context, getString(R.string.porter_silent), Toast.LENGTH_LONG).show()
+                if (!Helper.ask()) {
+                    Toast.makeText(context, getString(R.string.porter_silent), Toast.LENGTH_LONG).show()
+                    porter?.let { open(it) }
+                }
             }; Unit }
             when (helperState) {
                 Helper.State.READY -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_ready))
                 Helper.State.NOT_ALLOWED -> row(this, R.drawable.ic_cpu, getString(R.string.porter_allow), getString(R.string.porter_allow_more), ask)
-                Helper.State.STOPPED -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_stopped))
-                Helper.State.INCOMPATIBLE -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_incompatible))
+                Helper.State.STOPPED -> if (porter == null) row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_missing)) { porterGuide() } else {
+                    row(this, R.drawable.ic_cpu, getString(R.string.porter_open), getString(R.string.porter_stopped)) { open(porter) }
+                    row(this, R.drawable.ic_book, getString(R.string.porter_how), getString(R.string.porter_how_more)) { porterGuide() }
+                }
+                Helper.State.INCOMPATIBLE -> row(this, R.drawable.ic_cpu, "Porter", getString(R.string.porter_incompatible)) { porterGuide() }
             }
         }
         group(getString(R.string.help)).apply { row(this, R.drawable.ic_play, getString(R.string.setup), getString(R.string.setup_more)) { go(SetupActivity::class.java) } }

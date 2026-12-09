@@ -79,8 +79,10 @@ class SetupActivity : Page() {
             if (!apps.chosen) {
                 if (apps.mayCount) row(this, R.drawable.ic_check, getString(R.string.suggested), getString(R.string.suggested_more))
                 else row(this, R.drawable.ic_clock, getString(R.string.suggest), getString(R.string.suggest_more)) {
+                    Access.USAGE.trying(context)
                     open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.fromParts("package", packageName, null)), Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
+                if (!apps.mayCount) blocked(this, Access.USAGE)
             }
             row(this, R.drawable.ic_grid, getString(R.string.choose_apps), if (apps.chosen) count(R.plurals.apps_chosen, apps.picked.size) else getString(R.string.some_ticked)) {
                 startActivity(Intent(this@SetupActivity, PickerActivity::class.java))
@@ -93,8 +95,9 @@ class SetupActivity : Page() {
         text(getString(R.string.setup_bar))
         val allowed = Settings.canDrawOverlays(this)
         group().apply {
-            if (!allowed) row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.setup_overlay_more)) {
-                open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
+            if (!allowed) {
+                row(this, R.drawable.ic_layers, getString(R.string.overlay), getString(R.string.setup_overlay_more)) { askOverlay() }
+                blocked(this, Access.OVERLAY)
             } else switch(this, R.drawable.ic_bar, getString(R.string.show_bar), if (BarService.running) getString(R.string.setup_bar_on) else getString(R.string.bar_off), BarService.running) {
                 BarService.turn(context, it)
                 page.postDelayed({ if (!isDestroyed) show() }, 400)
@@ -124,13 +127,13 @@ class SetupActivity : Page() {
         group().apply {
             row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.setup_wallpaper_more)) { startActivity(Intent(this@SetupActivity, WallpaperActivity::class.java)) }
             if (Notices.allowed(context)) row(this, R.drawable.ic_check, getString(R.string.setup_counting))
-            else if (Notices.missing(context)) row(this, R.drawable.ic_bell, getString(R.string.setup_count), getString(R.string.setup_count_more)) { Notices.ask(context) }
-            row(this, R.drawable.ic_cpu, getString(R.string.setup_readings), getString(R.string.setup_readings_more))
+            else if (Notices.missing(context)) {
+                row(this, R.drawable.ic_bell, getString(R.string.setup_count), getString(R.string.setup_count_more)) { Notices.ask(context) }
+                blocked(this, Access.NOTICES)
+            }
+            row(this, R.drawable.ic_cpu, getString(R.string.setup_readings), getString(R.string.setup_readings_more)) { porterGuide() }
         }
     }
-
-    /** Not every phone has the page for one app. */
-    private fun open(vararg pages: Intent) { pages.firstOrNull { try { startActivity(it); true } catch (e: android.content.ActivityNotFoundException) { false } } }
 
     companion object {
         private val TITLES = listOf(R.string.welcome, R.string.your_apps, R.string.the_bar, R.string.extras, R.string.home_screen)

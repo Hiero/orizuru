@@ -9,8 +9,8 @@ This can happen with Orizuru 0.3.0 or older, and with the [version with the noti
 **The bar doesn't open over some screens.**
 Android hides such bars on the lock screen, in its own settings, on permission questions, and in apps that ask for it, such as some banking apps. This is a protection, and Orizuru doesn't work around it.
 
-**Android says "Restricted setting" or a permission can't be turned on.**
-Android can block some permissions for apps that were not installed from a store. Open Android's page about Orizuru (**App info**), tap the three dots at the top, choose **Allow restricted settings**, then try again.
+**Android says "Restricted setting" or "App was denied access", or a permission can't be turned on.**
+Android can block some permissions for apps that were not installed from a store. Tap the grey switch once, so that Android shows its message, and close it. Back in Orizuru, tap **Did Android block it?** and open the **App info**. Tap the three dots at the top, choose **Allow restricted settings**, then turn the permission on. The three dots are only there after Android has shown its message.
 
 **The bell shows no number.**
 Only the version with the notification count shows one. There, either there are no notifications to count, or Orizuru has no notification access. See [Usage](Usage#notifications).
@@ -28,7 +28,7 @@ Samsung's Edge panel uses the same place. Turn it off, or put Orizuru's handle o
 If it stops several times within two minutes, it stays off. Turn it on again in the settings. If it keeps happening, please report it.
 
 **CPU, GPU or temperature show "–".**
-Porter isn't running, Orizuru isn't allowed in it, or your phone doesn't offer that reading. See [Usage](Usage#cpu-and-gpu-optional).
+Porter isn't running, Orizuru isn't allowed in it, or your phone doesn't offer that reading. See [Setting up Porter](Setting-up-Porter).
 
 **The colors don't match the wallpaper.**
 Some phones don't tell apps the colors of a wallpaper that was set elsewhere. Set it with Orizuru's own picker.

@@ -21,6 +21,9 @@
     <string name="not_chosen">Not chosen</string>
     <string name="ticked">Ticked</string>
     <string name="not_ticked">Not ticked</string>
+    <!-- A button that changes how the apps are shown -->
+    <string name="show_list">Show as a list</string>
+    <string name="show_tiles">Show as tiles</string>
     <string name="one_moment">One moment…</string>
     <!-- %1$s is Android's own message -->
     <string name="cannot_open">Could not open it: %1$s</string>
@@ -114,8 +117,19 @@
     <string name="porter_ready">Connected</string>
     <string name="porter_allow">Allow Orizuru in Porter</string>
     <string name="porter_allow_more">Porter is running, but Orizuru can\'t use it yet</string>
-    <string name="porter_stopped">Not installed or not running. Everything else works without it.</string>
-    <string name="porter_incompatible">This version doesn\'t fit Orizuru</string>
+    <string name="porter_missing">Not installed. Tap to see how to set it up. Everything else works without it.</string>
+    <string name="porter_stopped">It isn\'t running. After a restart of the phone it may have to be started again.</string>
+    <string name="porter_open">Open Porter</string>
+    <string name="porter_how">How to set up Porter</string>
+    <string name="porter_how_more">Opens the guide in your browser</string>
+    <string name="porter_incompatible">This version doesn\'t fit Orizuru. Tap to see how to set it up.</string>
+    <!-- The wiki page about it. Leave this out of a translation if the wiki has no page in your language. -->
+    <string name="porter_guide">https://github.com/Hiero/orizuru/wiki/Setting-up-Porter</string>
+    <!-- Help for when Android refuses a permission because Orizuru was not installed from a store. Use the words of Android's own pages in your language. -->
+    <string name="blocked">Did Android block it?</string>
+    <string name="blocked_more">If you saw a message that access was denied, tap here</string>
+    <string name="blocked_title">Allow restricted settings</string>
+    <string name="blocked_steps">Android blocks some permissions for apps that don\'t come from a store. To allow them for Orizuru:\n\n1. Open the app info with the button below.\n2. Tap the three dots at the top, then \"Allow restricted settings\".\n3. Come back here and turn the permission on again.\n\nNo three dots? Tap the grey switch of the permission once, close Android\'s message and try again.</string>
     <string name="help">Help</string>
     <string name="setup">Guided setup</string>
     <string name="setup_more">The first steps again. Nothing is reset.</string>
@@ -300,5 +314,5 @@
     <string name="setup_count">Count the notifications on the bar</string>
     <string name="setup_count_more">Optional. Allow Orizuru on Android\'s page for notification access. Nothing leaves this phone.</string>
     <string name="setup_readings">CPU and GPU on the bar</string>
-    <string name="setup_readings_more">Optional, with the separate app Porter. See the settings.</string>
+    <string name="setup_readings_more">Optional, with the separate app Porter. Tap to see how to set it up.</string>
 </resources>

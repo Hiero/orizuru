@@ -1,23 +1,28 @@
 package hiero.orizuru
 
 import android.os.Bundle
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AbsListView
 import android.widget.BaseAdapter
+import android.widget.FrameLayout
+import android.widget.GridView
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ListView
 import android.widget.TextView
 import kotlin.concurrent.thread
 
-/** Ticks for every app, for the drawer or (extra "bar") for the bar. Nothing changes until Done. */
+/** Ticks for every app, as a list or as tiles, for the drawer or (extra "bar") for the bar. Nothing changes until Done. */
 class PickerActivity : Page() {
     private val apps by lazy { Apps(this) }
     private val forBar by lazy { intent.getBooleanExtra("bar", false) }
     private var all = emptyList<App>()
     private var ticked = mutableSetOf<String>()
     private lateinit var count: TextView
+    private lateinit var list: GridView
+    private lateinit var swap: ImageView
 
     override val scrolls = false // the list does
 
@@ -26,35 +31,73 @@ class PickerActivity : Page() {
         override fun getItem(i: Int) = all[i]
         override fun getItemId(i: Int) = i.toLong()
         override fun getView(i: Int, old: View?, parent: ViewGroup): View {
-            val row = old as? LinearLayout ?: LinearLayout(this@PickerActivity).apply {
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(16), dp(10), dp(16), dp(10))
-                addView(ImageView(context), LinearLayout.LayoutParams(dp(40), dp(40)))
-                addView(label("", 16f, ink), LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16); marginEnd = dp(8) })
-                // Samsung's CheckBox is invisible on this background.
-                addView(icon(R.drawable.ic_check, Ink.on(accent)).apply { setPadding(dp(5), dp(5), dp(5), dp(5)) }, LinearLayout.LayoutParams(dp(26), dp(26)))
-            }
-            (row.getChildAt(0) as ImageView).setImageDrawable(apps.icon(all[i]))
-            (row.getChildAt(1) as TextView).text = all[i].label
+            val cell = old ?: if (apps.tiles) tile() else line()
             val on = all[i].key in ticked
-            row.stateDescription = if (on) getString(R.string.ticked) else getString(R.string.not_ticked)
-            (row.getChildAt(2) as ImageView).apply {
+            cell.findViewById<ImageView>(R.id.picker_icon).setImageDrawable(apps.icon(all[i]))
+            cell.findViewById<TextView>(R.id.picker_name).text = all[i].label
+            cell.stateDescription = if (on) getString(R.string.ticked) else getString(R.string.not_ticked)
+            cell.findViewById<ImageView>(R.id.picker_tick).apply {
                 imageAlpha = if (on) 255 else 0
-                background = round(if (on) accent else 0, 13).apply { if (!on) setStroke(dp(2), dim) }
+                // An empty circle on every tile would cover the icons.
+                background = round(if (on) accent else 0, 13).apply { if (!on && !apps.tiles) setStroke(dp(2), dim) }
             }
-            return row
+            if (apps.tiles) cell.background = if (on) round(lifted, 18) else null
+            return cell
         }
+    }
+
+    // Samsung's CheckBox is invisible on this background.
+    private fun tick(padding: Int) = icon(R.drawable.ic_check, Ink.on(accent)).apply { id = R.id.picker_tick; setPadding(dp(padding), dp(padding), dp(padding), dp(padding)) }
+
+    private fun line() = LinearLayout(this).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(16), dp(10), dp(16), dp(10))
+        addView(ImageView(context).apply { id = R.id.picker_icon }, LinearLayout.LayoutParams(dp(40), dp(40)))
+        addView(label("", 16f, ink).apply { id = R.id.picker_name }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16); marginEnd = dp(8) })
+        addView(tick(5), LinearLayout.LayoutParams(dp(26), dp(26)))
+    }
+
+    /** Like the drawer's icons. */
+    private fun tile() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        layoutParams = AbsListView.LayoutParams(-1, dp(94))
+        addView(FrameLayout(context).apply {
+            addView(ImageView(context).apply { id = R.id.picker_icon }, FrameLayout.LayoutParams(dp(50), dp(50), Gravity.CENTER))
+            addView(tick(4), FrameLayout.LayoutParams(dp(22), dp(22), Gravity.TOP or Gravity.END))
+        }, LinearLayout.LayoutParams(dp(62), dp(56)))
+        addView(label("", 12f, ink).apply {
+            id = R.id.picker_name
+            gravity = Gravity.CENTER
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            setPadding(dp(4), dp(3), dp(4), 0)
+        }, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    /** One grid for both: the list is a grid with one column. */
+    private fun arrange() {
+        val first = list.firstVisiblePosition
+        val edge = dp(if (apps.tiles) 8 else 0)
+        list.numColumns = if (apps.tiles) 4 else 1
+        list.setPadding(edge, edge, edge, edge)
+        list.horizontalSpacing = edge / 2
+        list.verticalSpacing = edge / 2
+        list.adapter = rows // also forgets the old kind of cells
+        list.setSelection(first)
+        swap.setImageResource(if (apps.tiles) R.drawable.ic_list else R.drawable.ic_grid)
+        swap.contentDescription = getString(if (apps.tiles) R.string.show_list else R.string.show_tiles)
     }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        val list = ListView(this).apply {
-            divider = null
+        list = GridView(this).apply {
+            clipToPadding = false
+            isDrawSelectorOnTop = true // the ticked tiles have a background
             background = round(raised, 24)
             clipToOutline = true
             isVerticalScrollBarEnabled = false
             selector = ripple()
-            adapter = rows
             setOnItemClickListener { _, _, i, _ ->
                 all[i].key.let { if (!ticked.remove(it)) ticked.add(it) }
                 rows.notifyDataSetChanged()
@@ -68,9 +111,19 @@ class PickerActivity : Page() {
         }
         fun ready(on: Boolean) { done.isEnabled = on; done.alpha = if (on) 1f else 0.4f }
         ready(false)
-        count = label("", 14f, dim).apply { setPadding(dp(8), 0, 0, dp(14)) }
+        count = label("", 14f, dim).apply { setPadding(dp(8), 0, 0, 0) }
+        swap = icon(R.drawable.ic_grid, ink).apply {
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            background = ripple(round(raised, 22))
+            setOnClickListener { apps.tiles = !apps.tiles; arrange() }
+        }
+        arrange()
         header(if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
-        page.addView(count)
+        page.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(count, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(swap, LinearLayout.LayoutParams(dp(44), dp(44)))
+        }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
         page.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         page.addView(done, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(12) })
         val saved = state?.getStringArrayList("ticked")
@@ -85,7 +138,7 @@ class PickerActivity : Page() {
             runOnUiThread {
                 all = start + (found - start.toSet())
                 ticked = (saved ?: start.map { it.key }).toMutableSet()
-                rows.notifyDataSetChanged()
+                arrange() // only telling the grid about them leaves the first row too high
                 ready(true)
                 count()
             }

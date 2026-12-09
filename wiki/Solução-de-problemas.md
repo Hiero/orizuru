@@ -9,8 +9,8 @@ Isso pode acontecer com o Orizuru 0.3.0 ou mais antigo, e com a [versão com a c
 **A barra não abre sobre algumas telas.**
 O Android esconde barras assim na tela de bloqueio, nas configurações dele, em pedidos de permissão e em apps que pedem isso, como alguns apps de banco. É uma proteção, e o Orizuru não tenta contorná-la.
 
-**O Android mostra "Configuração restrita", ou não dá para ativar uma permissão.**
-O Android pode bloquear algumas permissões para apps que não foram instalados por uma loja. Abra a página do Android sobre o Orizuru (**Informações do app**), toque nos três pontos no alto, escolha **Permitir configurações restritas** e tente de novo.
+**O Android mostra "Configuração restrita" ou "Acesso negado ao app", ou não dá para ativar uma permissão.**
+O Android pode bloquear algumas permissões para apps que não foram instalados por uma loja. Toque uma vez no botão cinza, para o Android mostrar a mensagem dele, e feche-a. De volta ao Orizuru, toque em **O Android bloqueou?** e abra as **Informações do app**. Toque nos três pontos no alto, escolha **Permitir configurações restritas** e ative a permissão. Os três pontos só aparecem depois que o Android mostrou a mensagem.
 
 **O sino não mostra nenhum número.**
 Só a versão com a contagem de notificações mostra um. Nela, ou não há notificações para contar, ou o Orizuru não tem acesso às notificações. Veja [Como usar](Como-usar#notificações).
@@ -28,7 +28,7 @@ O painel Edge da Samsung usa o mesmo lugar. Desative-o, ou coloque a alça do Or
 Se ela parar várias vezes em dois minutos, fica desativada. Ative-a de novo nas configurações. Se continuar acontecendo, relate o problema.
 
 **CPU, GPU ou temperatura mostram "–".**
-O Porter não está em execução, o Orizuru não tem permissão nele, ou o seu celular não oferece essa leitura. Veja [Como usar](Como-usar#cpu-e-gpu-opcional).
+O Porter não está em execução, o Orizuru não tem permissão nele, ou o seu celular não oferece essa leitura. Veja [Configurar o Porter](Configurar-o-Porter).
 
 **As cores não combinam com o papel de parede.**
 Alguns celulares não informam aos apps as cores de um papel de parede definido em outro lugar. Defina-o pelo próprio Orizuru.

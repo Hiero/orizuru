@@ -82,6 +82,11 @@ class Apps(private val ctx: Context) {
         get() = Categories.parse(prefs.getString("categories", null))
         set(v) = prefs.edit().putString("categories", v.json().toString()).apply()
 
+    /** How the page for choosing apps shows them. */
+    var tiles: Boolean
+        get() = prefs.getBoolean("tiles", false)
+        set(v) = prefs.edit().putBoolean("tiles", v).apply()
+
     /** False until the user has confirmed a list once. */
     val chosen get() = prefs.contains("picked")
 

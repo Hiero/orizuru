@@ -4,7 +4,9 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Canvas
 import android.graphics.Color
@@ -14,7 +16,9 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -144,6 +148,24 @@ abstract class Page : Activity() {
         row.background = ripple()
         row.setOnClickListener { action() }
     }
+
+    /** The first of [pages] that this phone has. */
+    protected fun open(vararg pages: Intent) { pages.firstOrNull { try { startActivity(it); true } catch (e: ActivityNotFoundException) { false } } }
+
+    protected fun askOverlay() {
+        Access.OVERLAY.trying(this)
+        open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
+    }
+
+    /** Below the row that asks for [access], once that was tried. */
+    protected fun blocked(to: LinearLayout, access: Access) {
+        if (access.tried(this)) row(to, R.drawable.ic_lock, getString(R.string.blocked), getString(R.string.blocked_more)) { unblock() }
+    }
+
+    protected fun unblock() { ask(getString(R.string.blocked_title), getString(R.string.blocked_steps), getString(R.string.app_info)) { open(Access.appInfo(this)) } }
+
+    /** Opens the wiki in the browser: Orizuru itself has no internet access. */
+    protected fun porterGuide() = open(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.porter_guide))))
 
     protected fun switch(to: LinearLayout, picture: Int, title: String, more: String?, on: Boolean, changed: (Boolean) -> Unit) {
         val row = line(to, picture, title, more)

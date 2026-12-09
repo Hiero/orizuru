@@ -16,7 +16,7 @@
 - **Hold an app without moving** for its options, such as removing it from the drawer, adding it to the bar, or uninstalling it.
 - Pull the drawer down to close it.
 
-Choose the apps in the settings, under **Choose apps**.
+Choose the apps in the settings, under **Choose apps**. The button at the top right switches between a list and tiles.
 
 ### Categories
 
@@ -62,7 +62,7 @@ Orizuru's own colors follow the wallpaper. The rest of the phone keeps its color
 
 Android doesn't let ordinary apps read these. Orizuru can get them through [Porter](https://github.com/d4rken-org/porter), a separate app:
 
-1. Install Porter and start it, following its own instructions.
+1. Install Porter and start it. [Setting up Porter](Setting-up-Porter) shows every step.
 2. In Orizuru's settings, under **CPU and GPU readings**, allow Orizuru in Porter.
 3. Add **CPU**, **GPU** or **CPU temperature** to the bar.
 
