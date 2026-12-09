@@ -47,7 +47,7 @@ Orizuru was developed with the help of AI coding assistants and tested on a real
 
 Orizuru is free software under the [GNU General Public License v3.0](LICENSE) or any later version, and comes without any warranty. You may use, change and share it, and anyone who shares a changed version must share its source under the same license.
 
-The optional CPU and GPU readings use the [Porter SDK](https://github.com/d4rken-org/porter-api) (MIT).
+The optional CPU and GPU readings and the lock with two taps use the [Porter SDK](https://github.com/d4rken-org/porter-api) (MIT).
 
 Wallpaper in the pictures: M45 The Pleiades. Credit: [Davide De Martin & the ESA/ESO/NASA Photoshop FITS Liberator](https://esahubble.org/projects/fits_liberator/fitsimages/davidedemartin_5/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped. It is not part of the app.
 

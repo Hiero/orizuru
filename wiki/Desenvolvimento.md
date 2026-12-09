@@ -22,7 +22,7 @@ Isso compila duas versões: `standard`, e `counter`, com a [contagem de notifica
 - **`Placement`** decide onde tudo fica. Ele mede em dp a partir de baixo e do lado escolhido, nunca em porcentagem, para que as duas telas pareçam iguais.
 - **`Screens`** aprende o tamanho de cada tela quando a vê. Dois formatos indicam um dobrável.
 - **`Framing`** encontra a parte importante de uma imagem, e **`Tones`** cria cores legíveis a partir dela.
-- **`ReadingsService`** funciona pelo Porter e devolve as leituras de CPU e GPU.
+- **`ReadingsService`** funciona pelo Porter e devolve as leituras de CPU e GPU e pode desligar a tela.
 - **Os textos** ficam em `app/src/main/res/values/strings.xml`, com um arquivo para cada tradução. Veja [Traduzir](Traduzir).
 
 O `CLAUDE.md` tem as regras que o código segue e os motivos delas (em inglês).

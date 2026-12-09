@@ -16,7 +16,7 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
   One file per language, found by itself (`generateLocaleConfig`); other languages may have gaps. `LanguagesTest` checks them. How-to: `wiki/Translating.md`.
 - No feature may need a PC, adb or root. Only permissions that can be given on the phone itself. No internet permission, no accessibility service.
 - One layout for both screens. `Placement` (pure, unit tested) measures in dp from the bottom and the chosen side, never in percent.
-- CPU / GPU only through the optional Porter helper (`ReadingsService`: fixed readings, no commands). Unknown values show "–", never an estimate.
+- CPU / GPU and two taps to lock only through the optional Porter helper (`ReadingsService`: fixed readings and `lock`, no other commands; raise its version in `Helper` with every change). Unknown values show "–", never an estimate.
   Readings are taken only while the bar is open.
 - The home role sits on the disabled alias `.Home`, enabled when the user asks for it: a new home candidate can make Android forget the default.
 - Settings pages extend `Page` (`row`, `switch`, `slider`, `choice`, `pill`, `ask`), all menus are `Menu`. No stock dialogs or buttons.

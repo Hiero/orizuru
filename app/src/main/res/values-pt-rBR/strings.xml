@@ -93,7 +93,7 @@
     <string name="home_screen">Tela inicial</string>
     <string name="try_home">Experimentar a tela inicial</string>
     <string name="use_home">Usar como app de início</string>
-    <string name="readings">Leituras de CPU e GPU</string>
+    <string name="readings">Com o Porter (opcional)</string>
     <string name="porter_silent">O Porter não vai perguntar de novo. Permita o Orizuru na lista de apps do Porter.</string>
     <string name="porter_ready">Conectado</string>
     <string name="porter_allow">Permitir o Orizuru no Porter</string>
@@ -288,4 +288,9 @@
     <string name="favorites_full">Cabem até %1$d apps</string>
     <string name="favorites_remove">Remover dos favoritos</string>
     <string name="favorites_add">Adicionar aos favoritos</string>
+
+    <string name="taps_lock">Dois toques bloqueiam o celular</string>
+    <string name="taps_lock_more">Em um lugar vazio da tela inicial. Precisa do Porter.</string>
+    <string name="taps_lock_waiting">O Porter ainda não está pronto. Veja abaixo.</string>
+    <string name="taps_failed">Não foi possível bloquear. Verifique se o Porter está ativo.</string>
 </resources>

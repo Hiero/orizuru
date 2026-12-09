@@ -84,18 +84,21 @@ class MainActivity : Page() {
             val own = Apps(context).categories.own.size
             row(this, R.drawable.ic_tag, getString(R.string.categories), if (own == 0) getString(R.string.categories_more) else count(R.plurals.categories, own)) { go(CategoriesActivity::class.java) }
         }
-        group(getString(R.string.favorites)).apply {
-            val f = Apps(context).favorites
+        group(getString(R.string.home_screen)).apply {
+            val apps = Apps(context)
+            val f = apps.favorites
             row(this, R.drawable.ic_star, getString(R.string.favorites_row), if (f.show == Favorites.Show.NEVER) getString(R.string.favorites_row_more) else getString(f.show.label)) { go(FavoritesActivity::class.java) }
-        }
-        group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.choose_wallpaper_more)) { go(WallpaperActivity::class.java) } }
-        // Nothing to do for someone who already uses it.
-        if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) group(getString(R.string.home_screen)).apply {
-            row(this, R.drawable.ic_play, getString(R.string.try_home)) { go(HomeActivity::class.java) }
-            row(this, R.drawable.ic_home, getString(R.string.use_home)) {
-                SetupActivity.becomeHome(context)
+            switch(this, R.drawable.ic_lock, getString(R.string.taps_lock), getString(if (apps.tapsLock && helperState != Helper.State.READY) R.string.taps_lock_waiting else R.string.taps_lock_more), apps.tapsLock) {
+                apps.tapsLock = it
+                page.postDelayed({ if (!isDestroyed) show() }, 200)
+            }
+            // Nothing to do for someone who already uses it.
+            if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) {
+                row(this, R.drawable.ic_play, getString(R.string.try_home)) { go(HomeActivity::class.java) }
+                row(this, R.drawable.ic_home, getString(R.string.use_home)) { SetupActivity.becomeHome(context) }
             }
         }
+        group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.choose_wallpaper_more)) { go(WallpaperActivity::class.java) } }
         group(getString(R.string.readings)).apply {
             val porter = packageManager.getLaunchIntentForPackage("eu.darken.porter") // null: not installed
             val ask = { scope.launch {

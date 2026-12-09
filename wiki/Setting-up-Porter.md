@@ -2,9 +2,9 @@
 
 [Português (Brasil)](Configurar-o-Porter)
 
-Only needed for **CPU**, **GPU** and **CPU temperature** on the bar. Everything else in Orizuru works without it.
+Only needed for **CPU**, **GPU** and **CPU temperature** on the bar, and for **Two taps lock the phone**. Everything else in Orizuru works without it.
 
-Android doesn't let ordinary apps read these values. [Porter](https://porter.darken.eu) is a separate, free app that can give Orizuru this access. You need no PC and no root, only Wi-Fi, and about five minutes the first time.
+Android doesn't let ordinary apps do these things. [Porter](https://porter.darken.eu) is a separate, free app that can give Orizuru this access. You need no PC and no root, only Wi-Fi, and about five minutes the first time.
 
 ## 1. Install Porter
 
@@ -28,12 +28,13 @@ Android doesn't let ordinary apps read these values. [Porter](https://porter.dar
 
 ## 4. Allow Orizuru
 
-1. In Orizuru's settings, under **CPU and GPU readings**, tap **Allow Orizuru in Porter** and confirm.
+1. In Orizuru's settings, under **With Porter (optional)**, tap **Allow Orizuru in Porter** and confirm.
 2. Open **Arrange the bar** and add **CPU**, **GPU** or **CPU temperature**.
+3. If you like, turn on **Two taps lock the phone**.
 
 ## After the phone restarts
 
-Porter stops when the phone restarts, and the readings show "–". Open Porter and tap **Start** again, with Wi-Fi on. You don't have to pair again. Porter's settings also have an option to start by itself, which doesn't work on every phone.
+Porter stops when the phone restarts, the readings show "–", and two taps don't lock. Open Porter and tap **Start** again, with Wi-Fi on. You don't have to pair again. Porter's settings also have an option to start by itself, which doesn't work on every phone.
 
 ## If something doesn't work
 
@@ -44,4 +45,4 @@ Porter stops when the phone restarts, and the readings show "–". Open Porter a
 
 ## Good to know
 
-Debugging access is powerful. Only allow apps you trust in Porter, and never give a pairing code to anyone. Orizuru only uses it for [a fixed set of readings](Privacy-and-Permissions). Some apps, such as some banking apps, don't like developer options being on. If one complains, turn them off again. The readings then stop, and the rest of Orizuru keeps working.
+Debugging access is powerful. Only allow apps you trust in Porter, and never give a pairing code to anyone. Orizuru only uses it for [a fixed set of readings and to turn the screen off](Privacy-and-Permissions). Some apps, such as some banking apps, don't like developer options being on. If one complains, turn them off again. The readings then stop, and the rest of Orizuru keeps working.

@@ -341,7 +341,7 @@ class BarService : Service() {
         bar = null
         sampler?.quitSafely()
         sampler = null
-        Helper.disconnect()
+        Helper.disconnect(BarService)
     }
 
     private fun go(start: Intent) {
@@ -368,7 +368,7 @@ class BarService : Service() {
         if (values.isEmpty()) return
         val levels = choices.levels
         val meters = Meters(this, values.keys.toSet())
-        if (meters.usesHelper) Helper.connect()
+        if (meters.usesHelper) Helper.connect(BarService)
         val h = Handler(HandlerThread("readings").also { it.start(); sampler = it }.looper)
         var quick = 12
         h.post(object : Runnable {

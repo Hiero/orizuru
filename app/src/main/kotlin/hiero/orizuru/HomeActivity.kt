@@ -49,6 +49,9 @@ import android.widget.TextView
 import android.widget.Toast
 import java.util.concurrent.Executors
 import kotlin.math.abs
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * The wallpaper and nothing else, unless the user wants a few favorites on it. Swiping up shows the drawer with the picked apps. Folding the phone doesn't restart this
@@ -61,7 +64,7 @@ class HomeActivity : Activity() {
     private val bar by lazy { BarPrefs(this) }
     private val layout get() = bar.layout
 
-    private lateinit var root: FrameLayout
+    private lateinit var root: Root
     private lateinit var drawer: LinearLayout
     private lateinit var dock: LinearLayout
     private lateinit var gestures: GestureDetector
@@ -111,6 +114,7 @@ class HomeActivity : Activity() {
         hideStatusBar()
         gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             private var used = false
+            private var closing = false
             override fun onDown(e: MotionEvent): Boolean { used = false; return true }
             override fun onScroll(from: MotionEvent?, e: MotionEvent, dx: Float, dy: Float): Boolean {
                 val up = (from ?: return false).rawY - e.rawY
@@ -118,7 +122,16 @@ class HomeActivity : Activity() {
                 if (!used && up < -dp(40)) { used = true; if (isOpen) close() else Notices.open(this@HomeActivity) }
                 return true
             }
-            override fun onSingleTapUp(e: MotionEvent): Boolean { if (isOpen) close(); return true }
+            override fun onSingleTapUp(e: MotionEvent): Boolean { closing = isOpen; if (isOpen) close(); return true }
+            // When the second finger leaves, so that a tap and a swipe don't count. Nor does a tap that closed the drawer.
+            override fun onDoubleTapEvent(e: MotionEvent): Boolean {
+                if (e.actionMasked == MotionEvent.ACTION_DOWN) { x = e.rawX; y = e.rawY }
+                val still = abs(e.rawX - x) < dp(16) && abs(e.rawY - y) < dp(16) && e.eventTime - e.downTime < ViewConfiguration.getLongPressTimeout()
+                if (e.actionMasked == MotionEvent.ACTION_UP && still && !closing && !isOpen) lock()
+                return true
+            }
+            private var x = 0f
+            private var y = 0f
             override fun onLongPress(e: MotionEvent) { if (!isOpen) homeOptions(e.x, e.y) }
         })
         root.setOnTouchListener { _, e -> gestures.onTouchEvent(e) }
@@ -144,13 +157,25 @@ class HomeActivity : Activity() {
         Palette.refresh(this) // another app may have set a wallpaper
         place() // the side may have changed
         resumed = true
+        root.removeCallbacks(rest)
+        if (apps.tapsLock) Helper.connect(this) else Helper.disconnect(this)
         seen()
         if (BarService.failing(this)) Toast.makeText(this, getString(R.string.bar_failed), Toast.LENGTH_LONG).show()
     }
 
     override fun onPause() {
         resumed = false
+        root.postDelayed(rest, 30_000)
         super.onPause()
+    }
+
+    private val scope = MainScope()
+
+    /** The helper needs a moment to start, so it stays for short visits to other apps. */
+    private val rest = Runnable { Helper.disconnect(this) }
+
+    private fun lock() {
+        if (apps.tapsLock) scope.launch { if (!Helper.lock()) Toast.makeText(this@HomeActivity, getString(R.string.taps_failed), Toast.LENGTH_LONG).show() }
     }
 
     /** Only here: other apps keep theirs. A swipe down from the top edge shows it for a moment. */
@@ -185,6 +210,9 @@ class HomeActivity : Activity() {
     override fun onDestroy() {
         Palette.forget(onColors)
         unregisterReceiver(onScreen)
+        root.removeCallbacks(rest)
+        Helper.disconnect(this)
+        scope.cancel()
         dock.removeCallbacks(fade)
         apps.prefs.unregisterOnSharedPreferenceChangeListener(onPicked)
         getSystemService(LauncherApps::class.java).unregisterCallback(onPackages)
@@ -293,7 +321,7 @@ class HomeActivity : Activity() {
                 addView(icon, FrameLayout.LayoutParams(dp(FAVORITE_ICON), dp(FAVORITE_ICON), Gravity.CENTER))
                 contentDescription = app.label
                 setOnClickListener { launch(app) }
-                setOnLongClickListener { favoriteOptions(app, this); true }
+                setOnLongClickListener { root.forget(); favoriteOptions(app, this); true }
                 setIcon(icon, app)
             }, LinearLayout.LayoutParams(0, -1, 1f))
         }
@@ -343,6 +371,7 @@ class HomeActivity : Activity() {
             if (at > 0) getString(R.string.category_left) to { move(at - 1) } else null,
             if (at < keys.lastIndex) getString(R.string.category_right) to { move(at + 1) } else null,
             getString(R.string.favorites_remove) to { apps.favorites = apps.favorites.remove(app.key) },
+            getString(R.string.app_info) to { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", app.component.packageName, null))) },
             getString(R.string.favorites) to { open(Intent(this, FavoritesActivity::class.java)) },
         )) { anchor.background = null; stay() }
     }
@@ -623,7 +652,8 @@ class HomeActivity : Activity() {
         private val slop = ViewConfiguration.get(context).scaledTouchSlop
         private var down: MotionEvent? = null
 
-        private fun forget() { down?.recycle(); down = null }
+        /** The rest of this touch is no swipe, as after a long press: its old start would count as one on the home screen too. */
+        fun forget() { down?.recycle(); down = null }
 
         override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
             when (e.actionMasked) {

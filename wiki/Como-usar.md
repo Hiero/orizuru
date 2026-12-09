@@ -6,6 +6,7 @@
 |---|---|
 | Deslizar para cima | abrir a gaveta |
 | Deslizar para baixo | abrir as notificações |
+| Tocar duas vezes em um lugar vazio | bloquear o celular, se você [ativou isso](#dois-toques-para-bloquear-opcional) |
 | Segurar um lugar vazio | mudar o papel de parede, a barra, a gaveta ou as configurações |
 | Deslizar a partir da alça, na borda | abrir a barra |
 
@@ -17,7 +18,13 @@ Até cinco apps podem ficar à espera na tela inicial. Abra **Apps na tela inici
 - **Ao desbloquear:** eles aparecem quando você vê a tela inicial pela primeira vez depois de desbloquear, e somem após uns cinco segundos.
 - **Sempre:** eles ficam lá.
 
-Segure um deles para movê-lo ou removê-lo. Eles ficam do mesmo lado que a alça da barra.
+Segure um deles para movê-lo, removê-lo ou abrir as informações do app. Eles ficam onde a gaveta abre, no mesmo lugar nas duas telas.
+
+### Dois toques para bloquear (opcional)
+
+Ative **Dois toques bloqueiam o celular** nas configurações. Isso precisa do [Porter](Configurar-o-Porter), porque o Android não deixa apps comuns fazerem isso sem pedir o seu PIN depois. Assim, a sua digital continua funcionando.
+
+Para acordar o celular com dois toques, procure essa opção nas configurações do próprio Android. Apps não conseguem fazer isso.
 
 ## Gaveta
 
@@ -73,7 +80,7 @@ As cores do Orizuru acompanham o papel de parede. O resto do celular mantém as 
 O Android não deixa apps comuns lerem esses valores. O Orizuru pode obtê-los pelo [Porter](https://github.com/d4rken-org/porter), um app separado:
 
 1. Instale o Porter e inicie-o. [Configurar o Porter](Configurar-o-Porter) mostra cada passo.
-2. Nas configurações do Orizuru, em **Leituras de CPU e GPU**, permita o Orizuru no Porter.
+2. Nas configurações do Orizuru, em **Com o Porter (opcional)**, permita o Orizuru no Porter.
 3. Adicione **CPU**, **GPU** ou **Temperatura da CPU** à barra.
 
 Depois que o celular reinicia, pode ser preciso iniciar o Porter de novo. Até lá, esses itens mostram "–". A leitura da GPU precisa de um chip Qualcomm Snapdragon. Todo o resto funciona sem o Porter.

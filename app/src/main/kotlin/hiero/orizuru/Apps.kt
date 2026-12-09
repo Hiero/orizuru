@@ -88,6 +88,11 @@ class Apps(private val ctx: Context) {
         get() = try { Favorites.of(JSONObject(prefs.getString("favorites", "{}")!!)) } catch (e: JSONException) { Favorites() }
         set(v) = prefs.edit().putString("favorites", v.json().toString()).apply()
 
+    /** Two taps on the empty home screen lock the phone, through the helper. */
+    var tapsLock: Boolean
+        get() = prefs.getBoolean("tapsLock", false)
+        set(v) = prefs.edit().putBoolean("tapsLock", v).apply()
+
     /** How the page for choosing apps shows them. */
     var tiles: Boolean
         get() = prefs.getBoolean("tiles", false)

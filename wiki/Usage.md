@@ -6,6 +6,7 @@
 |---|---|
 | Swipe up | open the drawer |
 | Swipe down | open the notifications |
+| Tap an empty place twice | lock the phone, if you [turned it on](#two-taps-to-lock-optional) |
 | Hold an empty place | change the wallpaper, the bar, the drawer or the settings |
 | Swipe in from the handle at the edge | open the bar |
 
@@ -17,7 +18,13 @@ Up to five apps can wait on the home screen. Open **Apps on the home screen** in
 - **After unlocking:** they are there when you first see the home screen after unlocking, and fade after about five seconds.
 - **Always:** they stay.
 
-Hold one to move or remove it. They are on the same side as the bar's handle.
+Hold one to move or remove it, or to open its app info. They are where the drawer opens, in the same place on both screens.
+
+### Two taps to lock (optional)
+
+Turn on **Two taps lock the phone** in the settings. It needs [Porter](Setting-up-Porter), because Android doesn't let ordinary apps do this without asking for your PIN afterwards. This way your fingerprint keeps working.
+
+To wake the phone with two taps, look for such an option in Android's own settings. Apps can't do that.
 
 ## Drawer
 
@@ -73,7 +80,7 @@ Orizuru's own colors follow the wallpaper. The rest of the phone keeps its color
 Android doesn't let ordinary apps read these. Orizuru can get them through [Porter](https://github.com/d4rken-org/porter), a separate app:
 
 1. Install Porter and start it. [Setting up Porter](Setting-up-Porter) shows every step.
-2. In Orizuru's settings, under **CPU and GPU readings**, allow Orizuru in Porter.
+2. In Orizuru's settings, under **With Porter (optional)**, allow Orizuru in Porter.
 3. Add **CPU**, **GPU** or **CPU temperature** to the bar.
 
 After the phone restarts, Porter may have to be started again. Until then these show "–". The GPU reading needs a Qualcomm Snapdragon chip. Everything else works without Porter.

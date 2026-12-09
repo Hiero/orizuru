@@ -37,6 +37,7 @@ class PlacementTest {
             assertEquals(a.width to a.height, b.width to b.height)
             assertEquals(2376 - a.y - a.height, 2160 - b.y - b.height)
             if (side == Side.LEFT) assertEquals(a.x, b.x) else assertEquals(968 - a.x - a.width, 1856 - b.x - b.width)
+            assertEquals(484f, a.x + a.width / 2f, 2f) // the middle of the cover screen
         }
         assertTrue(Placement(720, 1280, 2f, BarLayout()).favorites(5, 0).let { it.x >= 0 && it.x + it.width <= 720 })
     }

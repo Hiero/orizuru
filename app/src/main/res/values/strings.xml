@@ -111,7 +111,7 @@
     <string name="home_screen">Home screen</string>
     <string name="try_home">Try the home screen</string>
     <string name="use_home">Use it as the home app</string>
-    <string name="readings">CPU and GPU readings</string>
+    <string name="readings">With Porter (optional)</string>
     <!-- Porter is the name of another app -->
     <string name="porter_silent">Porter won\'t ask again. Allow Orizuru in Porter\'s app list.</string>
     <string name="porter_ready">Connected</string>
@@ -331,4 +331,10 @@
     <string name="favorites_full">Up to %1$d apps fit</string>
     <string name="favorites_remove">Remove from the favorites</string>
     <string name="favorites_add">Add to the favorites</string>
+
+    <string name="taps_lock">Two taps lock the phone</string>
+    <string name="taps_lock_more">On an empty place of the home screen. Needs Porter.</string>
+    <string name="taps_lock_waiting">Porter isn\'t ready yet. See below.</string>
+    <!-- A short message: at most two lines -->
+    <string name="taps_failed">Couldn\'t lock. Check that Porter is running.</string>
 </resources>

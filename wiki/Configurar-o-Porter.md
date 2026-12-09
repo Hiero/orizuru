@@ -2,9 +2,9 @@
 
 [English](Setting-up-Porter)
 
-Só é necessário para **CPU**, **GPU** e **Temperatura da CPU** na barra. Todo o resto do Orizuru funciona sem ele.
+Só é necessário para **CPU**, **GPU** e **Temperatura da CPU** na barra, e para **Dois toques bloqueiam o celular**. Todo o resto do Orizuru funciona sem ele.
 
-O Android não deixa apps comuns lerem esses valores. O [Porter](https://porter.darken.eu) é um app separado e gratuito que pode dar esse acesso ao Orizuru. Não precisa de PC nem de root, só de Wi-Fi e de uns cinco minutos na primeira vez.
+O Android não deixa apps comuns fazerem essas coisas. O [Porter](https://porter.darken.eu) é um app separado e gratuito que pode dar esse acesso ao Orizuru. Não precisa de PC nem de root, só de Wi-Fi e de uns cinco minutos na primeira vez.
 
 ## 1. Instale o Porter
 
@@ -28,12 +28,13 @@ O Android não deixa apps comuns lerem esses valores. O [Porter](https://porter.
 
 ## 4. Permita o Orizuru
 
-1. Nas configurações do Orizuru, em **Leituras de CPU e GPU**, toque em **Permitir o Orizuru no Porter** e confirme.
+1. Nas configurações do Orizuru, em **Com o Porter (opcional)**, toque em **Permitir o Orizuru no Porter** e confirme.
 2. Abra **Organizar a barra** e adicione **CPU**, **GPU** ou **Temperatura da CPU**.
+3. Se quiser, ative **Dois toques bloqueiam o celular**.
 
 ## Depois de reiniciar o celular
 
-O Porter para quando o celular reinicia, e as leituras mostram "–". Abra o Porter e toque em **Iniciar** de novo, com o Wi-Fi ligado. Não é preciso parear outra vez. As configurações do Porter também têm uma opção para ele iniciar sozinho, que não funciona em todos os celulares.
+O Porter para quando o celular reinicia, as leituras mostram "–", e os dois toques não bloqueiam. Abra o Porter e toque em **Iniciar** de novo, com o Wi-Fi ligado. Não é preciso parear outra vez. As configurações do Porter também têm uma opção para ele iniciar sozinho, que não funciona em todos os celulares.
 
 ## Se algo não funcionar
 
@@ -44,4 +45,4 @@ O Porter para quando o celular reinicia, e as leituras mostram "–". Abra o Por
 
 ## Bom saber
 
-O acesso de depuração é poderoso. No Porter, permita apenas apps em que você confia, e nunca passe um código de pareamento a ninguém. O Orizuru só o usa para [um conjunto fixo de leituras](Privacidade-e-permissões). Alguns apps, como alguns de banco, não gostam das opções do desenvolvedor ativadas. Se um deles reclamar, desative-as de novo. As leituras param, e o resto do Orizuru continua funcionando.
+O acesso de depuração é poderoso. No Porter, permita apenas apps em que você confia, e nunca passe um código de pareamento a ninguém. O Orizuru só o usa para [um conjunto fixo de leituras e para desligar a tela](Privacidade-e-permissões). Alguns apps, como alguns de banco, não gostam das opções do desenvolvedor ativadas. Se um deles reclamar, desative-as de novo. As leituras param, e o resto do Orizuru continua funcionando.

@@ -22,7 +22,7 @@ This builds two versions: `standard`, and `counter` with the [notification count
 - **`Placement`** decides where everything goes. It measures in dp from the bottom and the chosen side, never in percent, so that both screens feel the same.
 - **`Screens`** learns the size of each screen when it sees it. Two shapes make a foldable.
 - **`Framing`** finds the important part of a picture, and **`Tones`** makes readable colors from it.
-- **`ReadingsService`** runs through Porter and returns the CPU and GPU readings.
+- **`ReadingsService`** runs through Porter and returns the CPU and GPU readings and can turn the screen off.
 - **The texts** are in `app/src/main/res/values/strings.xml`, with one file for each translation. See [Translating](Translating).
 
 `CLAUDE.md` has the rules the code follows and the reasons for them.
