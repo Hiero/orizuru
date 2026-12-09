@@ -154,7 +154,15 @@ abstract class Page : Activity() {
 
     protected fun askOverlay() {
         Access.OVERLAY.trying(this)
+        BarService.turn(this, true) // it starts when the user comes back with the permission
         open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null)))
+    }
+
+    /** For pages with the bar's switch, when they are shown: the permission may be new. [show] follows once the bar runs. */
+    protected fun startBar(show: () -> Unit) {
+        if (BarService.running || !BarService.wanted(this)) return
+        BarService.startIfWanted(this)
+        page.postDelayed({ if (!isDestroyed) show() }, 400)
     }
 
     /** Below the row that asks for [access], once that was tried. */

@@ -31,6 +31,7 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
 - Samsung keeps one wallpaper per screen: the public `setBitmap(.., which)` accepts FLAG_SYSTEM / FLAG_LOCK combined with 4 (inner) or 16 (cover).
   Elsewhere the cover shows the middle of the main wallpaper (`Screen.follows`, seen on an emulated Pixel Fold with Android 15).
 - `SetupActivity` has the home role last, because Android leaves the page when the home app changes.
+- The bar is on by default and starts as soon as the overlay permission is there (`BarService.wanted`). A separate switch to find first left testers without a bar.
 - `Restarts`: after 4 starts without a clean end in 2 minutes the bar stays off.
 - `Backup` files from before `numberColors` and `categories` existed must still load.
 - `Categories` (pure, unit tested) only says which app belongs where; the order is always the drawer's (`Apps.picked`). `Sign` ids are saved: never rename them.

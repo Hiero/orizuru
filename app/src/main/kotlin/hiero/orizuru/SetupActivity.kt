@@ -30,6 +30,7 @@ class SetupActivity : Page() {
     override fun onResume() {
         super.onResume()
         show()
+        startBar(::show)
     }
 
     override fun finish() {

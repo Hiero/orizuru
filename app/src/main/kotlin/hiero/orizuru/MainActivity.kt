@@ -27,6 +27,7 @@ class MainActivity : Page() {
     override fun onResume() {
         super.onResume()
         show()
+        startBar(::show)
     }
 
     override fun onDestroy() {

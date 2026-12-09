@@ -415,8 +415,11 @@ class BarService : Service() {
             return ok
         }
 
+        /** On unless the user turned it off: giving the permission is enough to get the bar. */
+        fun wanted(c: Context) = prefs(c).getBoolean("on", true) && !failing(c) && Settings.canDrawOverlays(c)
+
         fun startIfWanted(c: Context) {
-            if (running || failing(c) || !prefs(c).getBoolean("on", false) || !Settings.canDrawOverlays(c)) return
+            if (running || !wanted(c)) return
             try { c.startForegroundService(Intent(c, BarService::class.java)) } catch (e: Exception) { Log.w(TAG, "bar start", e) }
         }
 
