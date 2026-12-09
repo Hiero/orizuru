@@ -16,7 +16,7 @@ An Android launcher with an empty home screen. Your apps are one swipe up, and a
 
 ## What it does
 
-- **An empty home screen:** only your wallpaper
+- **An empty home screen:** only your wallpaper. If you like, up to five favorites after unlocking, and two taps to lock (with the separate app Porter).
 - **A drawer with the apps you choose,** in the order you choose, and in categories if you like. The search finds all the others.
 - **A bar over any app,** opened with a swipe from the edge: apps, clock, battery, RAM, network speed, free storage, notifications, flashlight and volume
 - **One layout for both screens of a foldable:** same order, same sizes, same distance from your thumb
