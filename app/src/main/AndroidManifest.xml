@@ -71,6 +71,11 @@
             android:theme="@style/Page" />
 
         <activity
+            android:name=".FavoritesActivity"
+            android:exported="false"
+            android:theme="@style/Page" />
+
+        <activity
             android:name=".PickerActivity"
             android:exported="false"
             android:theme="@style/Page" />

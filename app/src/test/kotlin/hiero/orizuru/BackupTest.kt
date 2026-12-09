@@ -27,6 +27,14 @@ class BackupTest {
         assertEquals(c, Backup.parse(c.format()))
     }
 
+    @Test fun favoritesAreOptional() {
+        assertNull(Backup.parse(b.format())!!.favorites) // files from before 0.4.0
+        val f = b.copy(favorites = Favorites(Favorites.Show.UNLOCK, listOf("a.b/.Main", "c/.D")))
+        assertEquals(f, Backup.parse(f.format()))
+        val many = b.copy(favorites = Favorites(Favorites.Show.ALWAYS, (1..9).map { "a/.M$it" } + "no app"))
+        assertEquals((1..5).map { "a/.M$it" }, Backup.parse(many.format())!!.favorites!!.keys)
+    }
+
     @Test fun refusesOtherFiles() {
         assertNull(Backup.parse(""))
         assertNull(Backup.parse("hello"))

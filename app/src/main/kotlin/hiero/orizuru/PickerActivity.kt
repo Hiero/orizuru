@@ -12,12 +12,14 @@ import android.widget.GridView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import kotlin.concurrent.thread
 
-/** Ticks for every app, as a list or as tiles, for the drawer or (extra "bar") for the bar. Nothing changes until Done. */
+/** Ticks for every app, as a list or as tiles, for the drawer or (extra "bar" or "favorites") for the bar or the home screen. Nothing changes until Done. */
 class PickerActivity : Page() {
     private val apps by lazy { Apps(this) }
     private val forBar by lazy { intent.getBooleanExtra("bar", false) }
+    private val forFavorites by lazy { intent.getBooleanExtra("favorites", false) }
     private var all = emptyList<App>()
     private var ticked = mutableSetOf<String>()
     private lateinit var count: TextView
@@ -99,14 +101,22 @@ class PickerActivity : Page() {
             isVerticalScrollBarEnabled = false
             selector = ripple()
             setOnItemClickListener { _, _, i, _ ->
-                all[i].key.let { if (!ticked.remove(it)) ticked.add(it) }
+                val key = all[i].key
+                if (!ticked.remove(key)) {
+                    if (forFavorites && ticked.size >= Favorites.MOST) {
+                        Toast.makeText(context, getString(R.string.favorites_full, Favorites.MOST), Toast.LENGTH_SHORT).show()
+                        return@setOnItemClickListener
+                    }
+                    ticked.add(key)
+                }
                 rows.notifyDataSetChanged()
                 count()
             }
         }
         val done = pill(getString(R.string.done), true) {
             val keys = all.map { it.key }
-            if (forBar) bar.items = BarItems.mergeApps(bar.items, keys, ticked) else { apps.picked = Order.merge(apps.picked, keys, ticked); bar.fill(apps.picked) }
+            if (forFavorites) apps.favorites = apps.favorites.let { it.copy(keys = Order.merge(it.keys, keys, ticked).take(Favorites.MOST)) }
+            else if (forBar) bar.items = BarItems.mergeApps(bar.items, keys, ticked) else { apps.picked = Order.merge(apps.picked, keys, ticked); bar.fill(apps.picked) }
             finish()
         }
         fun ready(on: Boolean) { done.isEnabled = on; done.alpha = if (on) 1f else 0.4f }
@@ -118,7 +128,7 @@ class PickerActivity : Page() {
             setOnClickListener { apps.tiles = !apps.tiles; arrange() }
         }
         arrange()
-        header(if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
+        header(if (forFavorites) getString(R.string.favorites) else if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
         page.addView(LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(count, LinearLayout.LayoutParams(0, -2, 1f))
@@ -131,8 +141,8 @@ class PickerActivity : Page() {
             val found = apps.load()
             found.forEach { apps.icon(it) }
             // Ticked ones first: the user's own order, or the most used for the first list.
-            val own = forBar || apps.chosen
-            val place = if (forBar) bar.items.mapNotNull(BarItems::appKey) else if (own) apps.picked else apps.suggested(found.map { it.component.packageName }.toSet())
+            val own = forFavorites || forBar || apps.chosen
+            val place = if (forFavorites) apps.favorites.keys else if (forBar) bar.items.mapNotNull(BarItems::appKey) else if (own) apps.picked else apps.suggested(found.map { it.component.packageName }.toSet())
             fun at(a: App) = place.indexOf(if (own) a.key else a.component.packageName)
             val start = found.filter { at(it) >= 0 }.sortedBy(::at)
             runOnUiThread {

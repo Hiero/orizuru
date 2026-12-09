@@ -57,6 +57,13 @@ class Placement(private val width: Int, private val height: Int, private val den
         return Box(fromSide(w, margin), last - h, w, h)
     }
 
+    /** The row of [count] favorites: low, on the thumb's side, above the [bottom] inset. On a narrow screen the icons move together. */
+    fun favorites(count: Int, bottom: Int): Box {
+        val margin = px(DRAWER_MARGIN)
+        val w = px(count * FAVORITE).coerceAtMost(width - 2 * margin)
+        return Box(fromSide(w, margin), height - maxOf(bottom + px(16), px(FAVORITES_BOTTOM)) - px(FAVORITE), w, px(FAVORITE))
+    }
+
     /** A menu of [w] x [h] pixels next to [anchor] without covering it: to its right, else to its left, else below or above. */
     fun beside(anchor: Box, w: Int, h: Int, top: Int, bottom: Int): Box {
         val gap = px(6)
@@ -76,6 +83,8 @@ class Placement(private val width: Int, private val height: Int, private val den
         const val DRAWER_WIDTH = 400
         const val DRAWER_MARGIN = 15
         const val DRAWER_BOTTOM = 32
+        const val FAVORITE = 72
+        const val FAVORITES_BOTTOM = 48
         /** Fits both screens, so the same rows are visible on both. */
         const val DRAWER_HEIGHT = 750
         /** Fits both screens, like the drawer. */

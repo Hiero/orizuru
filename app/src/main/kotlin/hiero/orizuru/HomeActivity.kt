@@ -2,9 +2,12 @@ package hiero.orizuru
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -48,7 +51,7 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 
 /**
- * The wallpaper and nothing else. Swiping up shows the drawer with the picked apps. Folding the phone doesn't restart this
+ * The wallpaper and nothing else, unless the user wants a few favorites on it. Swiping up shows the drawer with the picked apps. Folding the phone doesn't restart this
  * activity, so an open drawer keeps its search text and scroll position.
  */
 class HomeActivity : Activity() {
@@ -60,6 +63,9 @@ class HomeActivity : Activity() {
 
     private lateinit var root: FrameLayout
     private lateinit var drawer: LinearLayout
+    private lateinit var dock: LinearLayout
+    private lateinit var gestures: GestureDetector
+    private var resumed = false
     private lateinit var scroll: ScrollView
     private lateinit var grid: GridLayout
     private lateinit var empty: TextView
@@ -82,7 +88,10 @@ class HomeActivity : Activity() {
     private fun round(color: Int, radius: Int) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
     private val isOpen get() = drawer.visibility == View.VISIBLE
 
-    private val onPicked = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> if (key == "picked" || key == "categories") show() }
+    private val onPicked = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> if (key == "picked" || key == "categories") show() else if (key == "favorites") fillDock() }
+    private val onScreen = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) = if (i.action == Intent.ACTION_SCREEN_OFF) { Unlock.waiting = true; showDock() } else seen(true)
+    }
     private val onPackages = object : LauncherApps.Callback() {
         private fun changed(pkg: String) { Apps.forget(pkg); load() }
         override fun onPackageRemoved(pkg: String, user: UserHandle) = changed(pkg)
@@ -100,7 +109,7 @@ class HomeActivity : Activity() {
         window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS }
         build()
         hideStatusBar()
-        val gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+        gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             private var used = false
             override fun onDown(e: MotionEvent): Boolean { used = false; return true }
             override fun onScroll(from: MotionEvent?, e: MotionEvent, dx: Float, dy: Float): Boolean {
@@ -121,6 +130,7 @@ class HomeActivity : Activity() {
             i
         }
         Palette.listen(onColors)
+        registerReceiver(onScreen, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_USER_PRESENT) }, RECEIVER_NOT_EXPORTED)
         apps.prefs.registerOnSharedPreferenceChangeListener(onPicked)
         getSystemService(LauncherApps::class.java).registerCallback(onPackages, Handler(Looper.getMainLooper()))
         load()
@@ -133,7 +143,14 @@ class HomeActivity : Activity() {
         Screens.see(this)
         Palette.refresh(this) // another app may have set a wallpaper
         place() // the side may have changed
+        resumed = true
+        seen()
         if (BarService.failing(this)) Toast.makeText(this, getString(R.string.bar_failed), Toast.LENGTH_LONG).show()
+    }
+
+    override fun onPause() {
+        resumed = false
+        super.onPause()
     }
 
     /** Only here: other apps keep theirs. A swipe down from the top edge shows it for a moment. */
@@ -144,7 +161,7 @@ class HomeActivity : Activity() {
 
     override fun onWindowFocusChanged(on: Boolean) {
         super.onWindowFocusChanged(on)
-        if (on) hideStatusBar()
+        if (on) { hideStatusBar(); seen() } // the focus comes when the lock screen has gone
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -167,6 +184,8 @@ class HomeActivity : Activity() {
 
     override fun onDestroy() {
         Palette.forget(onColors)
+        unregisterReceiver(onScreen)
+        dock.removeCallbacks(fade)
         apps.prefs.unregisterOnSharedPreferenceChangeListener(onPicked)
         getSystemService(LauncherApps::class.java).unregisterCallback(onPackages)
         worker.shutdownNow()
@@ -213,7 +232,8 @@ class HomeActivity : Activity() {
             addView(tagRow, LinearLayout.LayoutParams(-1, dp(TAGS)).apply { topMargin = dp(GAP) })
             addView(search, LinearLayout.LayoutParams(-1, dp(SEARCH)).apply { topMargin = dp(GAP) })
         }
-        root = FrameLayout(this).apply { addView(drawer); setOnDragListener { _, e -> onDrag(e) } }
+        dock = LinearLayout(this).apply { visibility = View.GONE }
+        root = Root().apply { addView(dock); addView(drawer); setOnDragListener { _, e -> onDrag(e) } }
         setContentView(root)
     }
 
@@ -228,6 +248,8 @@ class HomeActivity : Activity() {
         // On a screen narrower than the drawer the columns move together.
         val width = (b.width - dp(2 * PADDING)) / COLUMNS
         cells().forEach { c -> if (c.layoutParams.width != width) c.layoutParams = c.layoutParams.also { it.width = width } }
+        val f = Placement(size.width(), size.height(), resources.displayMetrics.density, layout).favorites(dock.childCount, insetBottom)
+        dock.layoutParams = FrameLayout.LayoutParams(f.width, f.height, Gravity.TOP or Gravity.LEFT).apply { leftMargin = f.x; topMargin = f.y }
         if (menu != null) drawer.post { menu?.follow() }
     }
 
@@ -235,6 +257,7 @@ class HomeActivity : Activity() {
         if (isOpen) return
         scroll.scrollTo(0, 0)
         drawer.visibility = View.VISIBLE
+        showDock()
         drawer.requestFocus()
         drawer.alpha = 0f
         drawer.translationY = dp(40).toFloat()
@@ -246,6 +269,7 @@ class HomeActivity : Activity() {
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(search.windowToken, 0)
         drawer.animate().cancel()
         drawer.visibility = View.GONE
+        showDock()
         current = 0
         search.setText("") // also shows the first category again
     }
@@ -254,8 +278,73 @@ class HomeActivity : Activity() {
         if (worker.isShutdown) return
         worker.execute {
             val list = apps.load()
-            runOnUiThread { all = list; show() }
+            runOnUiThread { all = list; show(); fillDock() }
         }
+    }
+
+    // The favorites on the home screen.
+
+    private fun fillDock() {
+        val byKey = all.associateBy { it.key }
+        dock.removeAllViews()
+        apps.favorites.keys.mapNotNull { byKey[it] }.forEach { app ->
+            dock.addView(FrameLayout(this).apply {
+                val icon = ImageView(context)
+                addView(icon, FrameLayout.LayoutParams(dp(FAVORITE_ICON), dp(FAVORITE_ICON), Gravity.CENTER))
+                contentDescription = app.label
+                setOnClickListener { launch(app) }
+                setOnLongClickListener { favoriteOptions(app, this); true }
+                setIcon(icon, app)
+            }, LinearLayout.LayoutParams(0, -1, 1f))
+        }
+        place()
+        showDock()
+    }
+
+    private val fade = Runnable { staying = false; dock.animate().alpha(0f).setDuration(600).withEndAction { showDock() }.start() }
+    private var staying = false
+
+    /**
+     * The home screen is visible and may be unlocked: from now on the favorites stay for a moment. [unlocked] is Android's message about it, which
+     * can come while the keyguard still counts as locked.
+     */
+    private fun seen(unlocked: Boolean = false) {
+        if (!resumed || !Unlock.waiting || !unlocked && getSystemService(KeyguardManager::class.java).isKeyguardLocked) return
+        Unlock.waiting = false
+        stay()
+    }
+
+    private fun stay() {
+        if (apps.favorites.show != Favorites.Show.UNLOCK) return
+        staying = true
+        showDock()
+        dock.removeCallbacks(fade)
+        dock.postDelayed(fade, Unlock.STAY)
+    }
+
+    private fun showDock() {
+        val on = !isOpen && dock.childCount > 0 && when (apps.favorites.show) {
+            Favorites.Show.NEVER -> false
+            Favorites.Show.UNLOCK -> Unlock.waiting || staying
+            Favorites.Show.ALWAYS -> true
+        }
+        dock.animate().cancel()
+        dock.alpha = 1f
+        dock.visibility = if (on) View.VISIBLE else View.GONE
+    }
+
+    private fun favoriteOptions(app: App, anchor: View) {
+        val keys = apps.favorites.keys
+        val at = keys.indexOf(app.key)
+        fun move(to: Int) { apps.favorites = apps.favorites.copy(keys = BarItems.move(keys, at, to)) }
+        dock.removeCallbacks(fade)
+        anchor.background = round(accent, 18) // like in the drawer
+        menu(anchor, listOfNotNull(
+            if (at > 0) getString(R.string.category_left) to { move(at - 1) } else null,
+            if (at < keys.lastIndex) getString(R.string.category_right) to { move(at + 1) } else null,
+            getString(R.string.favorites_remove) to { apps.favorites = apps.favorites.remove(app.key) },
+            getString(R.string.favorites) to { open(Intent(this, FavoritesActivity::class.java)) },
+        )) { anchor.background = null; stay() }
     }
 
     private fun results(): List<App> {
@@ -353,6 +442,10 @@ class HomeActivity : Activity() {
         val hold = Hold(this, icon, app)
         setOnTouchListener(hold)
         setOnLongClickListener { if (search.text.isNotBlank()) options(app, this) else hold.begin(); true }
+        setIcon(icon, app)
+    }
+
+    private fun setIcon(icon: ImageView, app: App) {
         val ready = apps.cachedIcon(app)
         if (ready != null) icon.setImageDrawable(ready)
         else if (!worker.isShutdown) worker.execute { apps.icon(app).let { d -> runOnUiThread { icon.setImageDrawable(d) } } }
@@ -496,6 +589,11 @@ class HomeActivity : Activity() {
             else getString(R.string.drawer_add) to { apps.picked = apps.picked + app.key },
             if (BarItems.app(app.key) in bar.items) getString(R.string.bar_remove) to { bar.items = bar.items - BarItems.app(app.key) }
             else getString(R.string.bar_add) to { bar.items = BarItems.mergeApps(bar.items, listOf(app.key), setOf(app.key)) },
+            apps.favorites.let { f ->
+                if (f.show == Favorites.Show.NEVER) null
+                else if (app.key in f.keys) getString(R.string.favorites_remove) to { apps.favorites = f.remove(app.key) }
+                else if (!f.full) getString(R.string.favorites_add) to { apps.favorites = f.add(app.key) } else null
+            },
             if (app.key in apps.picked) getString(R.string.category_move) to { categoryOptions(app, anchor) } else null,
             getString(R.string.app_info) to { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))) },
             // Android asks before it does it.
@@ -516,6 +614,29 @@ class HomeActivity : Activity() {
                 getString(R.string.change_wallpaper) to { open(Intent(this, WallpaperActivity::class.java)) },
                 getString(R.string.orizuru_settings) to { open(Intent(this, MainActivity::class.java)) },
             )) { root.removeView(spot) }
+        }
+    }
+
+    /** Swipes on the home screen also work when they start on a favorite. */
+    @SuppressLint("ViewConstructor")
+    private inner class Root : FrameLayout(this) {
+        private val slop = ViewConfiguration.get(context).scaledTouchSlop
+        private var down: MotionEvent? = null
+
+        private fun forget() { down?.recycle(); down = null }
+
+        override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> { forget(); if (!isOpen && dock.visibility == View.VISIBLE) down = MotionEvent.obtain(e) }
+                MotionEvent.ACTION_MOVE -> down?.let { d ->
+                    if (abs(e.rawY - d.rawY) <= slop && abs(e.rawX - d.rawX) <= slop) return false
+                    gestures.onTouchEvent(d) // they have not seen the start
+                    forget()
+                    return true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> forget()
+            }
+            return false
         }
     }
 
@@ -597,6 +718,7 @@ class HomeActivity : Activity() {
         private const val WAIT = 700L
         private const val CELL = 94
         private const val ICON = 50
+        private const val FAVORITE_ICON = 54
         /** Gap between the finger and an icon being moved. */
         private const val LIFT = 28
         private const val PADDING = 14

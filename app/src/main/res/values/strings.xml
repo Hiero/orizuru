@@ -315,4 +315,20 @@
     <string name="setup_count_more">Optional. Allow Orizuru on Android\'s page for notification access. Nothing leaves this phone.</string>
     <string name="setup_readings">CPU and GPU on the bar</string>
     <string name="setup_readings_more">Optional, with the separate app Porter. Tap to see how to set it up.</string>
+
+    <!-- Favorites: a few apps on the home screen itself. "Never", "After unlocking" and "Always" stand next to each other, so keep them short. -->
+    <string name="favorites">Favorites</string>
+    <string name="favorites_row">Apps on the home screen</string>
+    <string name="favorites_row_more">Up to five, ready to tap after unlocking</string>
+    <string name="favorites_when">Show them</string>
+    <string name="favorites_never">Never</string>
+    <string name="favorites_unlock">After unlocking</string>
+    <string name="favorites_always">Always</string>
+    <string name="favorites_never_more">The home screen stays empty.</string>
+    <string name="favorites_unlock_more">They are there when you first see the home screen after unlocking, and fade after a few seconds.</string>
+    <string name="favorites_always_more">They stay on the home screen.</string>
+    <string name="favorites_hold">On the home screen, hold one to move or remove it.</string>
+    <string name="favorites_full">Up to %1$d apps fit</string>
+    <string name="favorites_remove">Remove from the favorites</string>
+    <string name="favorites_add">Add to the favorites</string>
 </resources>

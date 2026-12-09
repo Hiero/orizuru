@@ -21,6 +21,11 @@ class ScreensTest {
         assertTrue(Screens.roles(known, true).none { it.follows })
     }
 
+    @Test fun aSmallOuterDisplayDoesNotCount() {
+        assertTrue(Screens.usable(cover, inner) && Screens.usable(inner, cover))
+        assertFalse(Screens.usable(Size(1080, 2640), Size(720, 748)))
+    }
+
     @Test fun onlySamsungHasOneWallpaperPerScreen() = Screens.roles(listOf(inner, cover), false).let { (c, i) ->
         assertTrue(c.follows && c.mode == 0)
         assertFalse(i.follows || i.mode != 0)

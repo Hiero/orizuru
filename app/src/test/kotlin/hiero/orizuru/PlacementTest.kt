@@ -29,6 +29,18 @@ class PlacementTest {
         assertEquals(968 - a.x - a.width, 1856 - b.x - b.width)
     }
 
+    @Test fun favoritesAreTheSameOnBothScreens() {
+        for (side in Side.entries) for (count in 1..Favorites.MOST) {
+            val l = BarLayout(side = side)
+            val a = cover(l).favorites(count, 0)
+            val b = inner(l).favorites(count, 0)
+            assertEquals(a.width to a.height, b.width to b.height)
+            assertEquals(2376 - a.y - a.height, 2160 - b.y - b.height)
+            if (side == Side.LEFT) assertEquals(a.x, b.x) else assertEquals(968 - a.x - a.width, 1856 - b.x - b.width)
+        }
+        assertTrue(Placement(720, 1280, 2f, BarLayout()).favorites(5, 0).let { it.x >= 0 && it.x + it.width <= 720 })
+    }
+
     @Test fun drawerIsTheSameOnBothScreens() {
         for (side in Side.entries) for (content in listOf(500, 9000)) {
             val l = BarLayout(side = side)

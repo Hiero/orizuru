@@ -84,6 +84,10 @@ class MainActivity : Page() {
             val own = Apps(context).categories.own.size
             row(this, R.drawable.ic_tag, getString(R.string.categories), if (own == 0) getString(R.string.categories_more) else count(R.plurals.categories, own)) { go(CategoriesActivity::class.java) }
         }
+        group(getString(R.string.favorites)).apply {
+            val f = Apps(context).favorites
+            row(this, R.drawable.ic_star, getString(R.string.favorites_row), if (f.show == Favorites.Show.NEVER) getString(R.string.favorites_row_more) else getString(f.show.label)) { go(FavoritesActivity::class.java) }
+        }
         group(getString(R.string.wallpaper)).apply { row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.choose_wallpaper_more)) { go(WallpaperActivity::class.java) } }
         // Nothing to do for someone who already uses it.
         if (!getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) group(getString(R.string.home_screen)).apply {

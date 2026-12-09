@@ -127,6 +127,7 @@ class SetupActivity : Page() {
         text(getString(R.string.setup_extras))
         group().apply {
             row(this, R.drawable.ic_picture, getString(R.string.choose_wallpaper), getString(R.string.setup_wallpaper_more)) { startActivity(Intent(this@SetupActivity, WallpaperActivity::class.java)) }
+            row(this, R.drawable.ic_star, getString(R.string.favorites_row), getString(R.string.favorites_row_more)) { startActivity(Intent(this@SetupActivity, FavoritesActivity::class.java)) }
             if (Notices.allowed(context)) row(this, R.drawable.ic_check, getString(R.string.setup_counting))
             else if (Notices.missing(context)) {
                 row(this, R.drawable.ic_bell, getString(R.string.setup_count), getString(R.string.setup_count_more)) { Notices.ask(context) }

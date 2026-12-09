@@ -2,7 +2,9 @@ package hiero.orizuru
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.hardware.display.DisplayManager
 import android.os.Build
+import android.util.Log
 import android.view.Display
 import android.view.Surface
 import android.view.WindowManager
@@ -15,7 +17,7 @@ import kotlin.math.abs
 data class Screen(val label: Int, val size: Size, val mode: Int = 0, val follows: Boolean = false)
 
 /**
- * The phone's screens. Android only tells the size of the one in use, so each one is remembered when it has been seen. A phone whose
+ * The phone's screens. Each one is remembered when it has been seen, and a foldable's other one may be known before ([hidden]). A phone whose
  * main display has had two different shapes is a foldable; all others have one screen.
  */
 object Screens {
@@ -48,11 +50,28 @@ object Screens {
         val turned = display.rotation == Surface.ROTATION_90 || display.rotation == Surface.ROTATION_270
         val before = known(c)
         val now = add(before, if (turned) Size(b.height(), b.width()) else Size(b.width(), b.height()))
-        if (now.toSet() != before.toSet()) prefs(c).edit().putString("sizes", now.joinToString(",") { "${it.w}x${it.h}" }).apply()
+        val other = if (now.size < 2 && folds(c)) hidden(c, display)?.takeIf { usable(now.last(), it) } else null
+        val all = other?.let { add(listOf(it), now.last()) } ?: now
+        if (all.toSet() != before.toSet()) prefs(c).edit().putString("sizes", all.joinToString(",") { "${it.w}x${it.h}" }).apply()
     }
+
+    /**
+     * The built-in display that is off while the phone is folded or open. Android lists it for this category, which is not documented, and some
+     * phones may not; then the screen is learned when it is used. Other built-in displays have the same name, a monitor has its own.
+     */
+    private fun hidden(c: Context, main: Display): Size? = try {
+        c.getSystemService(DisplayManager::class.java).getDisplays("android.hardware.display.category.ALL_INCLUDING_DISABLED")
+            .firstOrNull { it.displayId != main.displayId && it.name == main.name }?.mode?.let { Size(it.physicalWidth, it.physicalHeight) }
+    } catch (e: RuntimeException) { Log.w(TAG, "other display", e); null }
+
+    /** Not the small outer display of a phone that folds to a square: it has no home screen of ours. */
+    fun usable(seen: Size, other: Size) = minOf(seen.longest(), other.longest()) >= 0.7f * maxOf(seen.longest(), other.longest())
+    private fun Size.longest() = maxOf(w, h)
+
+    private fun folds(c: Context) = c.packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)
 
     fun of(c: Context) = roles(known(c), Build.MANUFACTURER.equals("samsung", true))
 
     /** True for a phone that folds but has only shown one of its screens so far. */
-    fun incomplete(c: Context) = known(c).size < 2 && c.packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)
+    fun incomplete(c: Context) = known(c).size < 2 && folds(c)
 }

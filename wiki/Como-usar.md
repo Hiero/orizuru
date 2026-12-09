@@ -9,6 +9,16 @@
 | Segurar um lugar vazio | mudar o papel de parede, a barra, a gaveta ou as configurações |
 | Deslizar a partir da alça, na borda | abrir a barra |
 
+### Favoritos (opcional)
+
+Até cinco apps podem ficar à espera na tela inicial. Abra **Apps na tela inicial** nas configurações e escolha quando mostrá-los:
+
+- **Nunca:** a tela inicial continua vazia. É assim que o Orizuru começa.
+- **Ao desbloquear:** eles aparecem quando você vê a tela inicial pela primeira vez depois de desbloquear, e somem após uns cinco segundos.
+- **Sempre:** eles ficam lá.
+
+Segure um deles para movê-lo ou removê-lo. Eles ficam do mesmo lado que a alça da barra.
+
 ## Gaveta
 
 - Ela mostra só os apps que você escolheu. **Pesquisar todos os apps** encontra qualquer app do celular.
@@ -54,7 +64,7 @@ O sino abre as notificações. Para ver quantas são, você precisa da [versão 
 2. O Orizuru procura a parte importante e a enquadra nas suas telas. Se ele errar, arraste a prévia ou use dois dedos para ampliar.
 3. Toque em **Definir papel de parede**. Logo acima, você ainda pode mudar onde a imagem será usada.
 
-Em um dobrável você vê as duas telas e, abaixo delas, a imagem inteira, onde pode tocar no que mais importa. Se faltar uma, dobre ou desdobre o celular uma vez para o Orizuru conhecer o tamanho dela. Os dobráveis da Samsung guardam uma imagem para cada tela, então você pode ajustar cada uma. Nos outros, a tela externa mostra o meio da mesma imagem, e as duas se movem juntas.
+Em um dobrável você vê as duas telas e, abaixo delas, a imagem inteira, onde pode tocar no que mais importa. Se faltar uma, o seu celular não a informa aos apps enquanto ela está desligada. Dobre ou desdobre o celular uma vez, e o Orizuru aprende o tamanho dela. Os dobráveis da Samsung guardam uma imagem para cada tela, então você pode ajustar cada uma. Nos outros, a tela externa mostra o meio da mesma imagem, e as duas se movem juntas.
 
 As cores do Orizuru acompanham o papel de parede. O resto do celular mantém as cores dele.
 

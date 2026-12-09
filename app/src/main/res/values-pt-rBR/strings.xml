@@ -273,4 +273,19 @@
     <string name="setup_count_more">Opcional. Permita o Orizuru na página de acesso às notificações do Android. Nada sai deste celular.</string>
     <string name="setup_readings">CPU e GPU na barra</string>
     <string name="setup_readings_more">Opcional, com o app separado Porter. Toque para ver como configurar.</string>
+
+    <string name="favorites">Favoritos</string>
+    <string name="favorites_row">Apps na tela inicial</string>
+    <string name="favorites_row_more">Até cinco, prontos para tocar ao desbloquear</string>
+    <string name="favorites_when">Mostrar</string>
+    <string name="favorites_never">Nunca</string>
+    <string name="favorites_unlock">Ao desbloquear</string>
+    <string name="favorites_always">Sempre</string>
+    <string name="favorites_never_more">A tela inicial continua vazia.</string>
+    <string name="favorites_unlock_more">Eles aparecem quando você vê a tela inicial pela primeira vez depois de desbloquear, e somem após alguns segundos.</string>
+    <string name="favorites_always_more">Eles ficam na tela inicial.</string>
+    <string name="favorites_hold">Na tela inicial, segure um deles para movê-lo ou removê-lo.</string>
+    <string name="favorites_full">Cabem até %1$d apps</string>
+    <string name="favorites_remove">Remover dos favoritos</string>
+    <string name="favorites_add">Adicionar aos favoritos</string>
 </resources>

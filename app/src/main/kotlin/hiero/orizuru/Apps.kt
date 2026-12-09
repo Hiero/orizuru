@@ -17,6 +17,8 @@ import android.telecom.TelecomManager
 import java.text.Collator
 import java.text.Normalizer
 import java.util.concurrent.ConcurrentHashMap
+import org.json.JSONException
+import org.json.JSONObject
 
 /** One launcher icon. [key] is its activity, so an app with two icons has two entries. */
 class App(val component: ComponentName, val label: String) {
@@ -81,6 +83,10 @@ class Apps(private val ctx: Context) {
     var categories: Categories
         get() = Categories.parse(prefs.getString("categories", null))
         set(v) = prefs.edit().putString("categories", v.json().toString()).apply()
+
+    var favorites: Favorites
+        get() = try { Favorites.of(JSONObject(prefs.getString("favorites", "{}")!!)) } catch (e: JSONException) { Favorites() }
+        set(v) = prefs.edit().putString("favorites", v.json().toString()).apply()
 
     /** How the page for choosing apps shows them. */
     var tiles: Boolean

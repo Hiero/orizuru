@@ -9,6 +9,16 @@
 | Hold an empty place | change the wallpaper, the bar, the drawer or the settings |
 | Swipe in from the handle at the edge | open the bar |
 
+### Favorites (optional)
+
+Up to five apps can wait on the home screen. Open **Apps on the home screen** in the settings and choose when to show them:
+
+- **Never:** the home screen stays empty. This is how Orizuru starts.
+- **After unlocking:** they are there when you first see the home screen after unlocking, and fade after about five seconds.
+- **Always:** they stay.
+
+Hold one to move or remove it. They are on the same side as the bar's handle.
+
 ## Drawer
 
 - It shows only the apps you chose. **Search all apps** finds every app on the phone.
@@ -54,7 +64,7 @@ The bell opens the notifications. To see how many there are, you need the [versi
 2. Orizuru looks for the important part and frames it for your screens. If it guessed wrong, drag or pinch the preview.
 3. Tap **Set wallpaper**. Just above it you can still change where the picture is used.
 
-On a foldable you see both screens, and the whole picture below them, where you can tap what matters most. If one is missing, fold or unfold the phone once so that Orizuru can learn its size. Samsung foldables keep a separate picture for each screen, so you can adjust each one. On others, the cover screen shows the middle of the same picture, and both move together.
+On a foldable you see both screens, and the whole picture below them, where you can tap what matters most. If one is missing, your phone doesn't tell apps about it while it is off. Fold or unfold the phone once, and Orizuru learns its size. Samsung foldables keep a separate picture for each screen, so you can adjust each one. On others, the cover screen shows the middle of the same picture, and both move together.
 
 Orizuru's own colors follow the wallpaper. The rest of the phone keeps its colors.
 

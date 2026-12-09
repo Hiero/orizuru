@@ -27,13 +27,15 @@ bar opened from an edge handle over any app. Tested on a Galaxy Z Fold6; other p
 ## Good to know
 - The wallpaper page has the whole picture with its outlines only for two screens. With one, the preview says it all (a tester found two views confusing).
 - `Notices` counts notifications only when the open bar asks, and never reads their text. Without the access, and in `standard`, there is only the bell.
-- `Screens` learns each screen's size when it is seen: two shapes = foldable, one = normal phone.
+- `Screens` learns each screen's size when it is seen, and a foldable's other one from Android's list of switched-off displays (undocumented category, so learning stays as the fallback). Two shapes = foldable, one = normal phone.
 - Samsung keeps one wallpaper per screen: the public `setBitmap(.., which)` accepts FLAG_SYSTEM / FLAG_LOCK combined with 4 (inner) or 16 (cover).
   Elsewhere the cover shows the middle of the main wallpaper (`Screen.follows`, seen on an emulated Pixel Fold with Android 15).
 - `SetupActivity` has the home role last, because Android leaves the page when the home app changes.
 - The bar is on by default and starts as soon as the overlay permission is there (`BarService.wanted`). A separate switch to find first left testers without a bar.
 - `Restarts`: after 4 starts without a clean end in 2 minutes the bar stays off.
-- `Backup` files from before `numberColors` and `categories` existed must still load.
+- `Favorites`: off by default, the empty home screen is the standard. With `UNLOCK` the row is made visible when the screen goes off (`Unlock`), and its time starts with USER_PRESENT,
+  which can come while `isKeyguardLocked` is still true. Test with a PIN (`locksettings set-pin`).
+- `Backup` files from before `numberColors`, `categories` and `favorites` existed must still load.
 - `Categories` (pure, unit tested) only says which app belongs where; the order is always the drawer's (`Apps.picked`). `Sign` ids are saved: never rename them.
 - `Access`: Android refuses overlay, usage and notification access to downloaded APKs until "Allow restricted settings" in App info, and that menu only exists
   after its refusal message was shown. Test: `appops set hiero.orizuru ACCESS_RESTRICTED_SETTINGS deny`, then tap the grey switch.
