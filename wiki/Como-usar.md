@@ -39,8 +39,8 @@ Escolha os apps nas configurações, em **Escolher apps**. O botão no alto, à 
 
 As categorias agrupam os apps da gaveta, como pastas. Elas ficam em uma fileira acima da pesquisa, que só aparece depois que você cria uma.
 
-- **Criar:** segure um app, depois toque em **Mover para uma categoria** e **Nova categoria**. Ou abra **Categorias** nas configurações.
-- **Mover um app:** arraste-o até uma categoria, ou segure-o e escolha **Mover para uma categoria**.
+- **Criar:** segure um app, depois toque em **Mover para uma categoria** e **Nova categoria**. Ou abra **Categorias** nas configurações. Na mesma página, marque os apps que ficam nela; um app de outra categoria passa para esta.
+- **Mover um app:** arraste-o até uma categoria, segure-o e escolha **Mover para uma categoria**, ou marque-o na página da categoria (segure a categoria e depois **Alterar**).
 - **Trocar:** toque em uma categoria, ou deslize os apps para o lado.
 - **Alterar:** segure uma categoria para mudar o nome, mostrar um ícone no lugar do nome ou movê-la. A primeira também pode ser alterada, mas continua sendo a primeira.
 - **Excluir:** segure a categoria, escolha **Alterar** e depois **Excluir a categoria**. Os apps dela continuam na gaveta.

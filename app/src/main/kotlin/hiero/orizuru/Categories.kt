@@ -47,6 +47,10 @@ data class Categories(val filter: Boolean = false, val first: Category = Categor
     fun shown(tag: Int, picked: List<String>) = if (own.isEmpty() || tag == 0 && filter) picked else picked.filter { of(it) == tag }
 
     fun put(key: String, tag: Int) = copy(own = own.mapIndexed { i, c -> c.copy(apps = if (i + 1 == tag) c.apps + key else c.apps - key) })
+    /** Of the [picked] apps, the [ticked] ones go into [tag], out of any other; the ones that were in it and aren't ticked go back to the first. */
+    fun choose(tag: Int, ticked: Set<String>, picked: List<String>) =
+        if (tag !in 1..own.size) this else picked.fold(this) { c, key -> if (key in ticked) c.put(key, tag) else if (c.of(key) == tag) c.put(key, 0) else c }
+
     fun add(name: String, sign: Sign?) = copy(own = own + Category(clean(name), sign))
     fun remove(tag: Int) = copy(own = own.filterIndexed { i, _ -> i + 1 != tag })
 

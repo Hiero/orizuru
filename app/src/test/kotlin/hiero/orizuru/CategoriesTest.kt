@@ -48,4 +48,17 @@ class CategoriesTest {
         val c = Categories.of(JSONObject("""{"own": [{"name": " "}, 5, {"name": "A", "icon": "unknown", "apps": ["x", "x", ""]}, {"name": "B", "apps": ["x", "y"]}]}"""))
         assertEquals(listOf(Category("A", null, setOf("x")), Category("B", null, setOf("y"))), c.own)
     }
+
+    @Test fun chooseMovesTickedAppsAndReturnsUnticked() {
+        val picked = listOf("a", "b", "c", "d")
+        val c = Categories(own = listOf(Category("Games", apps = setOf("a", "b")), Category("Work", apps = setOf("c"))))
+        val after = c.choose(2, setOf("a", "c", "d"), picked)
+        assertEquals(setOf("b"), after.own[0].apps) // "a" moved out of Games
+        assertEquals(setOf("a", "c", "d"), after.own[1].apps)
+        val back = after.choose(2, setOf("d"), picked)
+        assertEquals(0, back.of("a")) // unticked: back to the first
+        assertEquals(1, back.of("b")) // another category's app is left alone
+        assertEquals(c, c.choose(0, setOf("a"), picked)) // the first has no list
+        assertEquals(c, c.choose(5, setOf("a"), picked))
+    }
 }

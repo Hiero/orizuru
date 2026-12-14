@@ -39,8 +39,8 @@ Choose the apps in the settings, under **Choose apps**. The button at the top ri
 
 Categories group the apps in the drawer, like folders. They are a row of tags above the search field, and you only see it once you have made one.
 
-- **Make one:** hold an app, then **Move to a category** and **New category**. Or open **Categories** in the settings.
-- **Move an app:** drag it onto a tag, or hold it and choose **Move to a category**.
+- **Make one:** hold an app, then **Move to a category** and **New category**. Or open **Categories** in the settings. Tick the apps that go in it on the same page; an app from another category moves over.
+- **Move an app:** drag it onto a tag, hold it and choose **Move to a category**, or tick it on the category's page (hold the tag, then **Change**).
 - **Switch:** tap a tag, or swipe the apps sideways.
 - **Change a tag:** hold it to rename it, show an icon instead of the name, or move it. The first tag can be changed too, but stays first.
 - **Delete one:** hold it, choose **Change**, then **Delete the category**. Its apps stay in the drawer.

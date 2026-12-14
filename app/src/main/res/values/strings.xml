@@ -162,6 +162,11 @@
     <!-- An example -->
     <string name="category_name_hint">Games</string>
     <string name="category_shown_as">Shown as</string>
+    <!-- Above the list of the drawer's apps on a category's page; ticked ones are in the category -->
+    <string name="category_apps">Apps in it</string>
+    <!-- Under an app in that list that is in another category; ticking it moves it. %1$s is that category's name -->
+    <string name="category_now_in">Now in “%1$s”</string>
+    <string name="category_no_apps">Your drawer has no apps yet.</string>
     <string name="category_edit">Change</string>
     <string name="category_left">Move to the left</string>
     <string name="category_right">Move to the right</string>

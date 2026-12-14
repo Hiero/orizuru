@@ -11,7 +11,9 @@ import android.view.Gravity
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
+import kotlin.concurrent.thread
 
 /** The drawer's categories and what the first one shows. */
 class CategoriesActivity : Page() {
@@ -43,13 +45,15 @@ class CategoriesActivity : Page() {
     }
 }
 
-/** The name and the picture of one category, or of a new one. Nothing changes until Done. */
+/** The name, the picture and the apps of one category, or of a new one. Nothing changes until Done. */
 class CategoryActivity : Page() {
     private val apps by lazy { Apps(this) }
     private val index by lazy { intent.getIntExtra("tag", NEW) }
     private var sign: Sign? = null
     private lateinit var name: EditText
     private lateinit var signs: LinearLayout
+    /** Null for the first category, which holds the apps without one. */
+    private var chosen: MutableSet<String>? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -84,6 +88,10 @@ class CategoryActivity : Page() {
         signs = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), dp(6), dp(10), dp(6)) }
         group(getString(R.string.category_shown_as)).addView(signs)
         showSigns()
+        if (index != 0) {
+            chosen = (state?.getStringArrayList("apps") ?: if (index == NEW) listOfNotNull(intent.getStringExtra("app")) else all.own[index - 1].apps).toMutableSet()
+            showApps(all, group(getString(R.string.category_apps)))
+        }
         ready()
         page.addView(done, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(24) })
         if (index > 0) page.addView(pill(getString(R.string.category_delete)) {
@@ -100,13 +108,51 @@ class CategoryActivity : Page() {
         if (!::name.isInitialized) return
         out.putString("name", name.text.toString())
         out.putString("sign", sign?.id.orEmpty())
+        chosen?.let { out.putStringArrayList("apps", ArrayList(it)) }
     }
 
     private fun save() {
         val now = apps.categories
-        apps.categories = if (index != NEW) now.change(index, name.text.toString(), sign)
-            else now.add(name.text.toString(), sign).let { c -> intent.getStringExtra("app")?.let { c.put(it, c.own.size) } ?: c }
+        val named = if (index != NEW) now.change(index, name.text.toString(), sign) else now.add(name.text.toString(), sign)
+        val tag = if (index != NEW) index else named.own.size
+        apps.categories = chosen?.let { named.choose(tag, it, apps.picked) } ?: named
         finish()
+    }
+
+    /** The drawer's apps in its order, with a tick for the ones in this category. An app from another category moves here. */
+    private fun showApps(all: Categories, to: LinearLayout) {
+        val picked = apps.picked
+        if (picked.isEmpty()) return note(to, getString(R.string.category_no_apps))
+        thread {
+            val found = apps.load().associateBy { it.key }
+            val list = picked.mapNotNull(found::get)
+            list.forEach { apps.icon(it) }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                for (app in list) {
+                    val other = all.of(app.key).takeIf { it != 0 && it != index }
+                    val tick = icon(R.drawable.ic_check, Ink.on(accent)).apply { setPadding(dp(5), dp(5), dp(5), dp(5)) }
+                    val row = LinearLayout(this).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        setPadding(dp(16), dp(10), dp(16), dp(10))
+                        background = ripple()
+                        addView(ImageView(context).apply { setImageDrawable(apps.icon(app)) }, LinearLayout.LayoutParams(dp(40), dp(40)))
+                        addView(texts(app.label, other?.let { getString(R.string.category_now_in, all.label(context, it)) }),
+                            LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16); marginEnd = dp(8) })
+                        addView(tick, LinearLayout.LayoutParams(dp(26), dp(26)))
+                    }
+                    fun paint() {
+                        val on = app.key in chosen!!
+                        tick.imageAlpha = if (on) 255 else 0
+                        tick.background = round(if (on) accent else 0, 13).apply { if (!on) setStroke(dp(2), dim) }
+                        row.stateDescription = getString(if (on) R.string.ticked else R.string.not_ticked)
+                    }
+                    paint()
+                    row.setOnClickListener { chosen!!.let { if (!it.remove(app.key)) it.add(app.key) }; paint() }
+                    to.addView(row, LinearLayout.LayoutParams(-1, -2))
+                }
+            }
+        }
     }
 
     /** The name, or one of the pictures instead of it. */

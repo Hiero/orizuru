@@ -138,6 +138,9 @@
     <string name="category_name">Nome</string>
     <string name="category_name_hint">Jogos</string>
     <string name="category_shown_as">Mostrar como</string>
+    <string name="category_apps">Apps nela</string>
+    <string name="category_now_in">Agora em “%1$s”</string>
+    <string name="category_no_apps">Sua gaveta ainda não tem apps.</string>
     <string name="category_edit">Alterar</string>
     <string name="category_left">Mover para a esquerda</string>
     <string name="category_right">Mover para a direita</string>
