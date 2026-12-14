@@ -21,11 +21,14 @@ class Placement(private val width: Int, private val height: Int, private val den
     private fun px(dp: Int) = (dp * density).toInt()
     private fun fromSide(size: Int, margin: Int) = if (layout.side == Side.LEFT) margin else width - size - margin
 
-    /** The strip that reacts to touches. Android only lets an app keep 200 dp of an edge from the Back gesture. */
-    fun handle(): Box {
+    /**
+     * The strip that reacts to touches. Android only lets an app keep 200 dp of an edge from the Back gesture.
+     * Stays below the [top] inset when the screen is too short for the chosen height, as in landscape.
+     */
+    fun handle(top: Int = 0): Box {
         val w = px(TOUCH_WIDTH)
         val h = px(layout.handleLength.coerceIn(60, MAX_LENGTH))
-        return Box(fromSide(w, 0), (height - px(layout.handleBottom) - h).coerceIn(0, height - h), w, h)
+        return Box(fromSide(w, 0), (height - px(layout.handleBottom) - h).coerceIn(0, height - h).coerceAtLeast(minOf(top, height - h)), w, h)
     }
 
     /** The bar for [content] pixels of items: centered on the handle, moved or shortened to stay between [top] and [bottom] insets. */
@@ -41,10 +44,11 @@ class Placement(private val width: Int, private val height: Int, private val den
 
     /**
      * Height of the part of the bar that scrolls, between parts of [above] and [below] pixels that don't: at most [apps] icons of [icon]
-     * pixels, less if the bar would get too tall. Null when not even one icon fits; then the whole bar has to scroll.
+     * pixels, less if the bar would get too tall for [BAR_HEIGHT] or for the screen between the [top] and [bottom] insets.
+     * Null when not even one icon fits, as on a short screen in landscape; then the whole bar has to scroll.
      */
-    fun scrolling(content: Int, above: Int, below: Int, apps: Int, icon: Int): Int? {
-        val room = px(BAR_HEIGHT) - above - below
+    fun scrolling(content: Int, above: Int, below: Int, apps: Int, icon: Int, top: Int, bottom: Int): Int? {
+        val room = minOf(px(BAR_HEIGHT), height - top - bottom - 2 * px(layout.barMargin)) - above - below
         return if (room < icon) null else minOf(content, apps * icon, room)
     }
 

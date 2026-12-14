@@ -117,7 +117,8 @@ class BarService : Service() {
     /** Puts the handle where it belongs on the current screen, and the open bar too. */
     private fun place() {
         val size = Rect(wm.maximumWindowMetrics.bounds)
-        val p = params(placement().handle(), "Orizuru handle")
+        val top = wm.maximumWindowMetrics.windowInsets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()).top
+        val p = params(placement().handle(top), "Orizuru handle")
         Log.i(TAG, "screen ${size.width()}x${size.height()} density $density handle ${p.x},${p.y} ${p.width}x${p.height}")
         val h = handle
         if (h == null) handle = HandleView(ctx).also { wm.addView(it, p) } else wm.updateViewLayout(h, p)
@@ -223,7 +224,8 @@ class BarService : Service() {
             first.addView(text(12f, ink).apply { text = getString(R.string.bar_empty); setOnClickListener { go(Intent(context, EditActivity::class.java)) } }, LinearLayout.LayoutParams(-1, dp(60)))
         val ends = tall(first) to tall(last)
         val apps = tall(middle)
-        val window = placement().scrolling(apps, ends.first + pad, ends.second + pad, choices.number(BarPrefs.Number.APPS), dp(APP))
+        val insets = wm.maximumWindowMetrics.windowInsets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        val window = placement().scrolling(apps, ends.first + pad, ends.second + pad, choices.number(BarPrefs.Number.APPS), dp(APP), insets.top, insets.bottom)
         val panel = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             background = round(surface, 26)
@@ -232,12 +234,10 @@ class BarService : Service() {
             setPadding(0, pad, 0, pad)
             if (window != null) {
                 addView(first, LinearLayout.LayoutParams(-1, ends.first))
-                // Gives way if the screen is shorter than expected, as in landscape.
                 addView(scroller(middle), LinearLayout.LayoutParams(-1, 0, 1f))
                 addView(last, LinearLayout.LayoutParams(-1, ends.second))
             } else addView(scroller(LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; addView(first); addView(middle); addView(last) }), LinearLayout.LayoutParams(-1, -1))
         }
-        val insets = wm.maximumWindowMetrics.windowInsets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
         val b = placement().bar(ends.first + (window ?: apps) + ends.second + 2 * pad, insets.top, insets.bottom)
         // Covers the screen, so the tap that closes the bar doesn't also press something in the app behind it.
         val root = FrameLayout(ctx).apply {

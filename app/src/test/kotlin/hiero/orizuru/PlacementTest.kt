@@ -67,11 +67,25 @@ class PlacementTest {
 
     @Test fun scrollingPartOfTheBar() {
         val icon = 126
-        assertEquals(4 * icon, cover().scrolling(4 * icon, 700, 250, 5, icon)) // all fit
-        assertEquals(5 * icon, cover().scrolling(12 * icon, 700, 250, 5, icon)) // the user's limit
-        assertEquals((850 * density).toInt() - 1500, cover().scrolling(12 * icon, 1200, 300, 5, icon)) // the screen's
-        assertEquals(null, cover().scrolling(12 * icon, 1600, 300, 5, icon))
-        assertEquals(cover().scrolling(12 * icon, 700, 250, 5, icon), inner().scrolling(12 * icon, 700, 250, 5, icon))
+        assertEquals(4 * icon, cover().scrolling(4 * icon, 700, 250, 5, icon, 95, 0)) // all fit
+        assertEquals(5 * icon, cover().scrolling(12 * icon, 700, 250, 5, icon, 95, 0)) // the user's limit
+        assertEquals((850 * density).toInt() - 1500, cover().scrolling(12 * icon, 1200, 300, 5, icon, 95, 0)) // the screen's
+        assertEquals(null, cover().scrolling(12 * icon, 1600, 300, 5, icon, 95, 0))
+        assertEquals(cover().scrolling(12 * icon, 700, 250, 5, icon, 95, 0), inner().scrolling(12 * icon, 700, 250, 5, icon, 95, 0))
+    }
+
+    @Test fun shortScreenScrollsTheWholeBar() {
+        // The cover screen in landscape: the readings alone are taller than the screen.
+        val land = Placement(2376, 968, density, BarLayout())
+        assertEquals(null, land.scrolling(12 * 126, 1000, 300, 5, 126, 70, 0))
+        // Room for one icon or more still keeps the ends in place.
+        assertEquals(968 - 70 - 2 * (8 * density).toInt() - 400 - 200, land.scrolling(12 * 126, 400, 200, 5, 126, 70, 0))
+    }
+
+    @Test fun handleStaysBelowTheStatusBarInLandscape() {
+        val land = Placement(2376, 968, density, BarLayout())
+        assertEquals(70, land.handle(70).y)
+        assertEquals(cover().handle().y, cover().handle(70).y)
     }
 
     @Test fun menuNeverCoversItsIcon() {
