@@ -112,10 +112,15 @@ abstract class Page : Activity() {
         page.addView(label(title, 30f, ink).apply { isAccessibilityHeading = true }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(8), dp(20), dp(8), dp(4)) })
     }
 
-    /** A rounded box for rows, with its name above it. */
-    protected fun group(title: String? = null, to: LinearLayout = page): LinearLayout {
-        if (title != null) to.addView(label(title, 14f, accent).apply { typeface = medium; isAccessibilityHeading = true },
-            LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), dp(22), dp(16), dp(8)) })
+    /** A rounded box for rows, with its name above it, and an [extra] button at the end of the name. */
+    protected fun group(title: String? = null, to: LinearLayout = page, extra: View? = null): LinearLayout {
+        val name = title?.let { label(it, 14f, accent).apply { typeface = medium; isAccessibilityHeading = true } }
+        if (name != null && extra == null) to.addView(name, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), dp(22), dp(16), dp(8)) })
+        else if (name != null) to.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(name, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(extra, LinearLayout.LayoutParams(dp(40), dp(40)))
+        }, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), dp(12), dp(4), dp(4)) })
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = round(raised, 24)
