@@ -88,6 +88,10 @@ class MainActivity : Page() {
             val apps = Apps(context)
             val f = apps.favorites
             row(this, R.drawable.ic_star, getString(R.string.favorites_row), if (f.show == Favorites.Show.NEVER) getString(R.string.favorites_row_more) else getString(f.show.label)) { go(FavoritesActivity::class.java) }
+            val side = apps.sideways?.let { k ->
+                try { ComponentName.unflattenFromString(k)?.let { packageManager.getActivityInfo(it, 0).loadLabel(packageManager).toString() } } catch (e: PackageManager.NameNotFoundException) { null }
+            }
+            row(this, R.drawable.ic_sideways, getString(R.string.sideways), side ?: getString(R.string.sideways_more)) { open(Intent(context, PickerActivity::class.java).putExtra("sideways", true)) }
             switch(this, R.drawable.ic_lock, getString(R.string.taps_lock), getString(if (apps.tapsLock && helperState != Helper.State.READY) R.string.taps_lock_waiting else R.string.taps_lock_more), apps.tapsLock) {
                 apps.tapsLock = it
                 page.postDelayed({ if (!isDestroyed) show() }, 200)

@@ -118,6 +118,8 @@ class HomeActivity : Activity() {
             override fun onDown(e: MotionEvent): Boolean { used = false; return true }
             override fun onScroll(from: MotionEvent?, e: MotionEvent, dx: Float, dy: Float): Boolean {
                 val up = (from ?: return false).rawY - e.rawY
+                val side = abs(e.rawX - from.rawX)
+                if (!used && !isOpen && side > dp(56) && side > 2 * abs(up)) { used = true; sideways() }
                 if (!used && up > dp(40) && !isOpen) { used = true; open() }
                 if (!used && up < -dp(40)) { used = true; if (isOpen) close() else Notices.open(this@HomeActivity) }
                 return true
@@ -173,6 +175,11 @@ class HomeActivity : Activity() {
 
     /** The helper needs a moment to start, so it stays for short visits to other apps. */
     private val rest = Runnable { Helper.disconnect(this) }
+
+    private fun sideways() {
+        val to = apps.sideways?.let(ComponentName::unflattenFromString) ?: return
+        open(apps.launchIntent(App(to, "")))
+    }
 
     private fun lock() {
         if (apps.tapsLock) scope.launch { if (!Helper.lock()) Toast.makeText(this@HomeActivity, getString(R.string.taps_failed), Toast.LENGTH_LONG).show() }

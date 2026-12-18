@@ -15,11 +15,13 @@ import android.widget.TextView
 import android.widget.Toast
 import kotlin.concurrent.thread
 
-/** Ticks for every app, as a list or as tiles, for the drawer or (extra "bar" or "favorites") for the bar or the home screen. Nothing changes until Done. */
+/** Ticks for every app, as a list or as tiles, for the drawer or (extra "bar" or "favorites") for the bar or the home screen.
+ * With the extra "sideways" for the one app a swipe opens: at most one tick. Nothing changes until Done. */
 class PickerActivity : Page() {
     private val apps by lazy { Apps(this) }
     private val forBar by lazy { intent.getBooleanExtra("bar", false) }
     private val forFavorites by lazy { intent.getBooleanExtra("favorites", false) }
+    private val forSideways by lazy { intent.getBooleanExtra("sideways", false) }
     private var all = emptyList<App>()
     private var ticked = mutableSetOf<String>()
     private lateinit var count: TextView
@@ -107,6 +109,7 @@ class PickerActivity : Page() {
                         Toast.makeText(context, getString(R.string.favorites_full, Favorites.MOST), Toast.LENGTH_SHORT).show()
                         return@setOnItemClickListener
                     }
+                    if (forSideways) ticked.clear()
                     ticked.add(key)
                 }
                 rows.notifyDataSetChanged()
@@ -115,7 +118,8 @@ class PickerActivity : Page() {
         }
         val done = pill(getString(R.string.done), true) {
             val keys = all.map { it.key }
-            if (forFavorites) apps.favorites = apps.favorites.let { it.copy(keys = Order.merge(it.keys, keys, ticked).take(Favorites.MOST)) }
+            if (forSideways) apps.sideways = ticked.firstOrNull()
+            else if (forFavorites) apps.favorites = apps.favorites.let { it.copy(keys = Order.merge(it.keys, keys, ticked).take(Favorites.MOST)) }
             else if (forBar) bar.items = BarItems.mergeApps(bar.items, keys, ticked) else { apps.picked = Order.merge(apps.picked, keys, ticked); bar.fill(apps.picked) }
             finish()
         }
@@ -128,7 +132,7 @@ class PickerActivity : Page() {
             setOnClickListener { apps.tiles = !apps.tiles; arrange() }
         }
         arrange()
-        header(if (forFavorites) getString(R.string.favorites) else if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
+        header(if (forSideways) getString(R.string.sideways) else if (forFavorites) getString(R.string.favorites) else if (forBar) getString(R.string.apps_on_bar) else getString(R.string.apps_in_drawer))
         page.addView(LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(count, LinearLayout.LayoutParams(0, -2, 1f))
@@ -141,8 +145,8 @@ class PickerActivity : Page() {
             val found = apps.load()
             found.forEach { apps.icon(it) }
             // Ticked ones first: the user's own order, or the most used for the first list.
-            val own = forFavorites || forBar || apps.chosen
-            val place = if (forFavorites) apps.favorites.keys else if (forBar) bar.items.mapNotNull(BarItems::appKey) else if (own) apps.picked else apps.suggested(found.map { it.component.packageName }.toSet())
+            val own = forSideways || forFavorites || forBar || apps.chosen
+            val place = if (forSideways) listOfNotNull(apps.sideways) else if (forFavorites) apps.favorites.keys else if (forBar) bar.items.mapNotNull(BarItems::appKey) else if (own) apps.picked else apps.suggested(found.map { it.component.packageName }.toSet())
             fun at(a: App) = place.indexOf(if (own) a.key else a.component.packageName)
             val start = found.filter { at(it) >= 0 }.sortedBy(::at)
             runOnUiThread {

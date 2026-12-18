@@ -6,12 +6,13 @@ import org.json.JSONObject
 
 /** The user's layout as a file: the drawer's apps and everything about the bar. Null numbers and colors are the defaults. */
 data class Backup(val picked: List<String>, val items: List<String>, val side: Side, val numbers: Map<BarPrefs.Number, Int>, val color: Int?,
-                  val levels: Levels? = null, val categories: Categories? = null, val favorites: Favorites? = null) {
+                  val levels: Levels? = null, val categories: Categories? = null, val favorites: Favorites? = null, val sideways: String? = null) {
     fun format(): String = JSONObject()
         .put("orizuru", VERSION)
         .put("drawer", JSONArray(picked))
         .apply { categories?.let { put("categories", it.json()) } }
         .apply { favorites?.let { put("favorites", it.json()) } }
+        .apply { sideways?.let { put("sideways", it) } }
         .put("bar", JSONObject().put("items", JSONArray(items)).put("side", side.name).put("color", color?.let { "#%06X".format(it and 0xFFFFFF) } ?: "wallpaper")
             .put("handle", JSONObject().apply { numbers.forEach { (n, v) -> put(n.name, v) } })
             .apply { levels?.let { put("numberColors", it.json()) } })
@@ -36,19 +37,21 @@ data class Backup(val picked: List<String>, val items: List<String>, val side: S
                     bar.optJSONObject("numberColors")?.let(Levels::of), // not in the first files
                     o.optJSONObject("categories")?.let(Categories::of), // since 0.3.0
                     o.optJSONObject("favorites")?.let(Favorites::of), // since 0.4.0
+                    o.optString("sideways").takeIf { it.matches(KEY) }, // since 0.6.0
                 )
             }
         } catch (e: JSONException) { null }
 
         private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }
 
-        fun of(apps: Apps, bar: BarPrefs) = Backup(apps.picked, bar.items, bar.side, BarPrefs.Number.entries.associateWith(bar::number), bar.color, bar.levels, apps.categories, apps.favorites)
+        fun of(apps: Apps, bar: BarPrefs) = Backup(apps.picked, bar.items, bar.side, BarPrefs.Number.entries.associateWith(bar::number), bar.color, bar.levels, apps.categories, apps.favorites, apps.sideways)
     }
 
     fun apply(apps: Apps, bar: BarPrefs) {
         categories?.let { apps.categories = it }
         apps.picked = picked // also forgets categories of apps that are not in it
         favorites?.let { apps.favorites = it }
+        sideways?.let { apps.sideways = it }
         bar.items = items
         bar.side = side
         numbers.forEach { (n, v) -> bar.set(n, v) }

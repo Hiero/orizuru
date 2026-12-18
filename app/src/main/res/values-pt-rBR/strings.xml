@@ -292,6 +292,8 @@
     <string name="favorites_remove">Remover dos favoritos</string>
     <string name="favorites_add">Adicionar aos favoritos</string>
 
+    <string name="sideways">Deslizar para o lado abre um app</string>
+    <string name="sideways_more">Desativado. Escolha um app para abrir ao deslizar para a esquerda ou a direita.</string>
     <string name="taps_lock">Dois toques bloqueiam o celular</string>
     <string name="taps_lock_more">Em um lugar vazio da tela inicial. Precisa do Porter.</string>
     <string name="taps_lock_waiting">O Porter ainda não está pronto. Veja abaixo.</string>

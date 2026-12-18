@@ -6,6 +6,7 @@
 |---|---|
 | Deslizar para cima | abrir a gaveta |
 | Deslizar para baixo | abrir as notificações |
+| Deslizar para a esquerda ou a direita | abrir um app, se você [escolheu um](#deslizar-para-o-lado-opcional) |
 | Tocar duas vezes em um lugar vazio | bloquear o celular, se você [ativou isso](#dois-toques-para-bloquear-opcional) |
 | Segurar um lugar vazio | mudar o papel de parede, a barra, a gaveta ou as configurações |
 | Deslizar a partir da alça, na borda | abrir a barra |
@@ -19,6 +20,10 @@ Até cinco apps podem ficar à espera na tela inicial. Abra **Apps na tela inici
 - **Sempre:** eles ficam lá.
 
 Segure um deles para movê-lo, removê-lo ou abrir as informações do app. Eles ficam onde a gaveta abre, no mesmo lugar nas duas telas.
+
+### Deslizar para o lado (opcional)
+
+Escolha um app em **Deslizar para o lado abre um app** nas configurações. Deslizar para a esquerda ou a direita na tela inicial vazia passa a abrir esse app. Para desativar, desmarque o app.
 
 ### Dois toques para bloquear (opcional)
 

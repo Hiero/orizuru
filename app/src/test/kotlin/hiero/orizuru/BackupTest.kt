@@ -35,6 +35,13 @@ class BackupTest {
         assertEquals((1..5).map { "a/.M$it" }, Backup.parse(many.format())!!.favorites!!.keys)
     }
 
+    @Test fun sidewaysIsOptional() {
+        assertNull(Backup.parse(b.format())!!.sideways) // files from before 0.6.0
+        val s = b.copy(sideways = "a.b/.Main")
+        assertEquals(s, Backup.parse(s.format()))
+        assertNull(Backup.parse(b.copy(sideways = "no app").format())!!.sideways)
+    }
+
     @Test fun refusesOtherFiles() {
         assertNull(Backup.parse(""))
         assertNull(Backup.parse("hello"))

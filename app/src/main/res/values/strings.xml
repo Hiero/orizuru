@@ -337,6 +337,8 @@
     <string name="favorites_remove">Remove from the favorites</string>
     <string name="favorites_add">Add to the favorites</string>
 
+    <string name="sideways">Swipe sideways opens an app</string>
+    <string name="sideways_more">Off. Choose one app for a swipe to the left or right.</string>
     <string name="taps_lock">Two taps lock the phone</string>
     <string name="taps_lock_more">On an empty place of the home screen. Needs Porter.</string>
     <string name="taps_lock_waiting">Porter isn\'t ready yet. See below.</string>

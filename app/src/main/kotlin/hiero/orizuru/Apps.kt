@@ -93,6 +93,11 @@ class Apps(private val ctx: Context) {
         get() = prefs.getBoolean("tapsLock", false)
         set(v) = prefs.edit().putBoolean("tapsLock", v).apply()
 
+    /** The app that a swipe to either side opens on the empty home screen, or null. */
+    var sideways: String?
+        get() = prefs.getString("sideways", null)
+        set(v) = prefs.edit().putString("sideways", v).apply()
+
     /** How the page for choosing apps shows them. */
     var tiles: Boolean
         get() = prefs.getBoolean("tiles", false)

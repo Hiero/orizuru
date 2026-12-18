@@ -6,6 +6,7 @@
 |---|---|
 | Swipe up | open the drawer |
 | Swipe down | open the notifications |
+| Swipe left or right | open one app, if you [chose one](#swipe-sideways-optional) |
 | Tap an empty place twice | lock the phone, if you [turned it on](#two-taps-to-lock-optional) |
 | Hold an empty place | change the wallpaper, the bar, the drawer or the settings |
 | Swipe in from the handle at the edge | open the bar |
@@ -19,6 +20,10 @@ Up to five apps can wait on the home screen. Open **Apps on the home screen** in
 - **Always:** they stay.
 
 Hold one to move or remove it, or to open its app info. They are where the drawer opens, in the same place on both screens.
+
+### Swipe sideways (optional)
+
+Choose one app under **Swipe sideways opens an app** in the settings. A swipe to the left or right on the empty home screen then opens it. To turn it off, untick the app.
 
 ### Two taps to lock (optional)
 
